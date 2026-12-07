@@ -1,0 +1,1027 @@
+{
+  "case_id": "9f68b691-ddfc-44b6-88a9-e29b932d4533",
+  "synthetic": true,
+  "mocked": false,
+  "tcp_http": true,
+  "checks": {
+    "frontend_status": 200,
+    "login_ok": true,
+    "case_list_status": 200,
+    "ordinary_trace_admin_status": 403,
+    "upload_status": 201,
+    "parse_job_status": "completed",
+    "investigation_status": "completed",
+    "report_present": true,
+    "upload_validation_span": true,
+    "request_received_span": true
+  },
+  "snapshot": {
+    "case_id": "9f68b691-ddfc-44b6-88a9-e29b932d4533",
+    "title": "第七阶段 HTTP 验收（合成材料）",
+    "revision": 2,
+    "state": {
+      "pending_questions": [
+        "请提供招聘方声称的公司名称、招聘发布平台（如某招聘网站链接或APP名称）、以及是否有对方提供的收款账户、合同截图或聊天记录？这些是核验收费主体与真实性的必要线索。"
+      ],
+      "summary": "调查已收集2条有效线索，当前发现1类风险提示；仍需独立核验主体与具体要求。"
+    },
+    "messages": [
+      {
+        "id": 6,
+        "role": "user",
+        "content": "请核验所上传的招聘要求，保留证据出处。",
+        "created_at": "2026-12-06T13:38:08.838450Z"
+      },
+      {
+        "id": 7,
+        "role": "assistant",
+        "content": "需要补充：请提供招聘方声称的公司名称、招聘发布平台（如某招聘网站链接或APP名称）、以及是否有对方提供的收款账户、合同截图或聊天记录？这些是核验收费主体与真实性的必要线索。",
+        "created_at": "2026-12-06T13:38:31.543976Z"
+      }
+    ],
+    "artifacts": [
+      {
+        "artifact_id": "8f63ce2b-aa83-41f9-a7d8-21e234b16299",
+        "artifact_type": "document",
+        "original_filename": "notice.txt",
+        "mime_type": "text/plain",
+        "file_hash": "982997e5d0acbfdd33bdfef1ea745679e85e30780a18017a988090d91a616f29",
+        "extraction_status": "completed",
+        "extracted_text": "测试招聘材料：要求先交培训费3000元。",
+        "structured_content": {},
+        "extraction_engine": "stdlib email/text",
+        "error": "",
+        "original_available": true,
+        "segments": [
+          {
+            "segment_id": "8d783020-03d8-4d2a-ab55-a3848fcfa892",
+            "text": "测试招聘材料：要求先交培训费3000元。",
+            "page_number": null,
+            "bounding_box": null,
+            "extraction_confidence": null,
+            "paragraph_index": 0,
+            "location": {
+              "body_line": 1
+            }
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "evidence_id": "31d469a6-0f02-4f66-b838-1afbb1c2db04",
+        "artifact_id": "8f63ce2b-aa83-41f9-a7d8-21e234b16299",
+        "content": "测试招聘材料：要求先交培训费3000元。",
+        "source_location": {
+          "segment_id": "8d783020-03d8-4d2a-ab55-a3848fcfa892",
+          "page_number": null,
+          "paragraph_index": 0,
+          "bounding_box": null,
+          "location": {
+            "body_line": 1
+          }
+        },
+        "source_url": "",
+        "verification_status": "extracted_unverified",
+        "active": true
+      },
+      {
+        "evidence_id": "8a5715cf-1acc-4785-b4c3-8f2daa37b970",
+        "artifact_id": null,
+        "content": "请核验所上传的招聘要求，保留证据出处。",
+        "source_location": {
+          "message_revision": 2
+        },
+        "source_url": "",
+        "verification_status": "user_provided",
+        "active": true
+      }
+    ],
+    "reports": [
+      {
+        "id": "380cd1fc-aafb-4295-b4ce-02418ed63e3d",
+        "risk_level": "high",
+        "revision": 2,
+        "content": {
+          "risk_level": "high",
+          "signals": [
+            {
+              "signal_id": "upfront_payment:31d469a6-0f02-4f66-b838-1afbb1c2db04",
+              "category": "upfront_payment",
+              "severity": "high",
+              "description": "材料出现先付款、押金或培训收费要求，需核验收费主体及条件。",
+              "evidence_ids": [
+                "31d469a6-0f02-4f66-b838-1afbb1c2db04"
+              ],
+              "verification_status": "observed_in_material"
+            }
+          ],
+          "meaning": "风险提示不是诈骗定性；未命中规则不代表安全。",
+          "summary": "调查已收集2条有效线索，当前发现1类风险提示；仍需独立核验主体与具体要求。",
+          "confirmed_facts": [
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "31d469a6-0f02-4f66-b838-1afbb1c2db04"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "8a5715cf-1acc-4785-b4c3-8f2daa37b970"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_id": "31d469a6-0f02-4f66-b838-1afbb1c2db04",
+              "content": "测试招聘材料：要求先交培训费3000元。",
+              "verification_status": "extracted_unverified",
+              "artifact_id": "8f63ce2b-aa83-41f9-a7d8-21e234b16299",
+              "source_location": {
+                "segment_id": "8d783020-03d8-4d2a-ab55-a3848fcfa892",
+                "page_number": null,
+                "paragraph_index": 0,
+                "bounding_box": null,
+                "location": {
+                  "body_line": 1
+                }
+              },
+              "original_filename": "notice.txt",
+              "mime_type": "text/plain",
+              "extraction_method": "stdlib email/text",
+              "confidence": null,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "8a5715cf-1acc-4785-b4c3-8f2daa37b970",
+              "content": "请核验所上传的招聘要求，保留证据出处。",
+              "verification_status": "user_provided",
+              "artifact_id": null,
+              "source_location": {
+                "message_revision": 2
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "direct_text",
+              "confidence": null,
+              "invocation_id": null
+            }
+          ],
+          "contradictions": [],
+          "unverified": [
+            "招聘或服务主体的真实身份",
+            "域名归属与声称机构的关系",
+            "材料是否完整、是否有更新版本"
+          ],
+          "recommended_actions": [
+            "核实对方身份及原始发布渠道",
+            "在独立核实前暂停付款和提供敏感凭证",
+            "保留原始聊天、文件与相关记录"
+          ],
+          "clarification_questions": [
+            "请提供招聘方声称的公司名称、招聘发布平台（如某招聘网站链接或APP名称）、以及是否有对方提供的收款账户、合同截图或聊天记录？这些是核验收费主体与真实性的必要线索。"
+          ],
+          "knowledge_sources": [
+            {
+              "document_id": "moe-job-fees-2023",
+              "title": "毕业生求职中的收费与培训贷提示",
+              "source_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202304/t20230420_1056465.html",
+              "published_at": "2023-04-20"
+            },
+            {
+              "document_id": "job-warnings-2023",
+              "title": "招聘陷阱中的证据与主体区分",
+              "source_url": "https://chinajob.mohrss.gov.cn/h5/c/2023-06-12/380039.shtml",
+              "published_at": "2023-06-12"
+            },
+            {
+              "document_id": "moe-job-2024",
+              "title": "招聘来源与承诺核实",
+              "source_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202405/t20240521_1131747.html",
+              "published_at": "2024-05-21"
+            }
+          ],
+          "tool_observations": [
+            {
+              "name": "extract_entities",
+              "status": "completed"
+            },
+            {
+              "name": "classify_scenario",
+              "status": "completed"
+            },
+            {
+              "name": "evaluate_risk_signals",
+              "status": "completed"
+            },
+            {
+              "name": "build_evidence_graph",
+              "status": "completed"
+            },
+            {
+              "name": "record_evidence",
+              "status": "completed"
+            },
+            {
+              "name": "search_anti_fraud_knowledge",
+              "status": "completed"
+            },
+            {
+              "name": "record_evidence",
+              "status": "duplicate_blocked"
+            },
+            {
+              "name": "compare_evidence",
+              "status": "no_explicit_conflict_found"
+            },
+            {
+              "name": "summarize_investigation",
+              "status": "completed"
+            }
+          ],
+          "provisional": true,
+          "execution_mode": "llm_tool_planning"
+        },
+        "created_at": "2026-12-06T13:38:31.538877Z"
+      }
+    ],
+    "jobs": [
+      {
+        "job_id": "0e149332-a6a0-4446-ad57-f5cb38fd25da",
+        "kind": "investigate",
+        "status": "completed",
+        "progress": [
+          {
+            "name": "extract_entities",
+            "status": "completed",
+            "duration_ms": 34,
+            "at": "2026-12-06T13:38:10.196860+00:00"
+          },
+          {
+            "name": "load_case_state",
+            "status": "completed",
+            "duration_ms": 81,
+            "at": "2026-12-06T13:38:10.226692+00:00"
+          },
+          {
+            "name": "retrieve_case_memory",
+            "status": "completed",
+            "duration_ms": 566,
+            "at": "2026-12-06T13:38:10.826209+00:00"
+          },
+          {
+            "name": "llm_reasoning",
+            "status": "completed",
+            "duration_ms": 5466,
+            "at": "2026-12-06T13:38:16.314021+00:00"
+          },
+          {
+            "name": "retrieve_case_memory",
+            "status": "completed",
+            "duration_ms": 24,
+            "at": "2026-12-06T13:38:16.654943+00:00"
+          },
+          {
+            "name": "llm_reasoning",
+            "status": "completed",
+            "duration_ms": 2480,
+            "at": "2026-12-06T13:38:19.162359+00:00"
+          },
+          {
+            "name": "retrieve_case_memory",
+            "status": "completed",
+            "duration_ms": 14,
+            "at": "2026-12-06T13:38:19.270528+00:00"
+          },
+          {
+            "name": "llm_reasoning",
+            "status": "completed",
+            "duration_ms": 5008,
+            "at": "2026-12-06T13:38:24.306659+00:00"
+          },
+          {
+            "name": "duplicate_blocked",
+            "status": "completed",
+            "duration_ms": 16,
+            "at": "2026-12-06T13:38:24.986015+00:00"
+          },
+          {
+            "name": "retrieve_case_memory",
+            "status": "completed",
+            "duration_ms": 26,
+            "at": "2026-12-06T13:38:25.211605+00:00"
+          },
+          {
+            "name": "llm_reasoning",
+            "status": "completed",
+            "duration_ms": 6207,
+            "at": "2026-12-06T13:38:31.448652+00:00"
+          },
+          {
+            "name": "generate_risk_report",
+            "status": "completed",
+            "duration_ms": 31,
+            "at": "2026-12-06T13:38:31.508278+00:00"
+          },
+          {
+            "name": "clarification_persistence",
+            "status": "completed",
+            "duration_ms": 38,
+            "at": "2026-12-06T13:38:31.574556+00:00"
+          }
+        ],
+        "error": "",
+        "retry_count": 0,
+        "result": {
+          "needs_input": true,
+          "questions": [
+            "请提供招聘方声称的公司名称、招聘发布平台（如某招聘网站链接或APP名称）、以及是否有对方提供的收款账户、合同截图或聊天记录？这些是核验收费主体与真实性的必要线索。"
+          ],
+          "risk_level": "high"
+        }
+      },
+      {
+        "job_id": "0a1b11a9-faf9-42b9-b4e1-e6a15067e983",
+        "kind": "parse",
+        "status": "completed",
+        "progress": [
+          {
+            "name": "parse_request",
+            "status": "completed",
+            "duration_ms": 2700,
+            "at": "2026-12-06T13:38:08.734594+00:00"
+          },
+          {
+            "name": "artifact_parsing",
+            "status": "completed",
+            "duration_ms": 1885,
+            "at": "2026-12-06T13:38:08.720677+00:00"
+          }
+        ],
+        "error": "",
+        "retry_count": 0,
+        "result": {
+          "segments": 1,
+          "engine": "stdlib email/text",
+          "duration_ms": 483
+        }
+      }
+    ]
+  },
+  "traces": [
+    {
+      "trace_id": "290b8946-7c0b-40a3-a716-e58edf7cba40",
+      "admin_http": 200,
+      "detail": {
+        "result": "success",
+        "trace": {
+          "trace_id": "290b8946-7c0b-40a3-a716-e58edf7cba40",
+          "username": "demo",
+          "character": "ScamCheck",
+          "input": "Parse artifact=8f63ce2b-aa83-41f9-a7d8-21e234b16299",
+          "output": "Artifact parsing completed.",
+          "status": "success",
+          "model": "",
+          "started_at": "2026-12-06 21:38:06",
+          "ended_at": "2026-12-06 21:38:08",
+          "duration_ms": 2673,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "cost": 0.0,
+          "error": ""
+        },
+        "spans": [
+          {
+            "span_id": "e81a20e5-4600-46a8-a47f-15fb639d2d76",
+            "parent_span_id": null,
+            "metadata": {},
+            "span_type": "tool",
+            "name": "parse_request",
+            "status": "success",
+            "started_at": "2026-12-06 21:38:06",
+            "offset_ms": -41,
+            "duration_ms": 2700,
+            "input": {
+              "count": 1
+            },
+            "output": "Parse request completed.",
+            "model": "",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "error": "",
+            "order": 0
+          },
+          {
+            "span_id": "d85bae21-06e7-46a7-80bc-9bc0557fa271",
+            "parent_span_id": "e81a20e5-4600-46a8-a47f-15fb639d2d76",
+            "metadata": {},
+            "span_type": "tool",
+            "name": "artifact_validation",
+            "status": "success",
+            "started_at": "2026-12-06 21:38:06",
+            "offset_ms": -41,
+            "duration_ms": 70,
+            "input": {
+              "count": 1
+            },
+            "output": "Size, MIME, structure checked before storage.",
+            "model": "",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "error": "",
+            "order": 1
+          },
+          {
+            "span_id": "2b45ad21-ed25-4c3b-b30a-cae447bf72bc",
+            "parent_span_id": "e81a20e5-4600-46a8-a47f-15fb639d2d76",
+            "metadata": {},
+            "span_type": "tool",
+            "name": "artifact_parsing",
+            "status": "success",
+            "started_at": "2026-12-06 21:38:06",
+            "offset_ms": 759,
+            "duration_ms": 1885,
+            "input": {
+              "count": 1
+            },
+            "output": "",
+            "model": "",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "error": "",
+            "order": 1
+          }
+        ]
+      }
+    },
+    {
+      "trace_id": "13cc0d61-836c-4d03-a12c-55731dd0a291",
+      "admin_http": 200,
+      "detail": {
+        "result": "success",
+        "trace": {
+          "trace_id": "13cc0d61-836c-4d03-a12c-55731dd0a291",
+          "username": "demo",
+          "character": "ScamCheck",
+          "input": "ScamCheck case=9f68b691-ddfc-44b6-88a9-e29b932d4533 revision=2",
+          "output": "{\"risk_level\": \"high\", \"needs_input\": true}",
+          "status": "success",
+          "model": "qwen-plus",
+          "started_at": "2026-12-06 21:38:08",
+          "ended_at": "2026-12-06 21:38:31",
+          "duration_ms": 22776,
+          "input_tokens": 8063,
+          "output_tokens": 622,
+          "total_tokens": 8685,
+          "cost": 0.007694,
+          "error": ""
+        },
+        "spans": [
+          {
+            "span_id": "183748f3-0e7b-45ed-9999-eaa385424eff",
+            "parent_span_id": null,
+            "metadata": {},
+            "span_type": "tool",
+            "name": "investigation",
+            "status": "success",
+            "started_at": "2026-12-06 21:38:08",
+            "offset_ms": 7,
+            "duration_ms": 22756,
+            "input": {
+              "count": 1
+            },
+            "output": "Investigation checkpoint/report persisted.",
+            "model": "",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "error": "",
+            "order": 0
+          },
+          {
+            "span_id": "4d67374e-c837-4bdc-a4a8-65c9954f542e",
+            "parent_span_id": "183748f3-0e7b-45ed-9999-eaa385424eff",
+            "metadata": {},
+            "span_type": "tool",
+            "name": "request_received",
+            "status": "success",
+            "started_at": "2026-12-06 21:38:08",
+            "offset_ms": 11,
+            "duration_ms": 0,
+            "input": {
+              "count": 1
+            },
+            "output": "Authenticated, case ownership checked, material committed and job queued.",
+            "model": "",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "error": "",
+            "order": 1
+          },
+          {
+            "span_id": "fffbfe99-2831-4fab-ac75-6b468de140ba",
+            "parent_span_id": "183748f3-0e7b-45ed-9999-eaa385424eff",
+            "metadata": {},
+            "span_type": "retrieval",
+            "name": "load_case_state",
+            "status": "success",
+            "started_at": "2026-12-06 21:38:10",
+            "offset_ms": 1276,
+            "duration_ms": 80,
+            "input": {},
+            "output": "Completed; source contents omitted from trace.",
+            "model": "",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "error": "",
+            "order": 1
+          },
+          {
+            "span_id": "445eccc1-f1e3-446e-a83e-acf14f74d514",
+            "parent_span_id": "183748f3-0e7b-45ed-9999-eaa385424eff",
+            "metadata": {},
+            "span_type": "tool",
+            "name": "extract_entities",
+            "status": "success",
+            "started_at": "2026-12-06 21:38:10",
+            "offset_ms": 1296,
+            "duration_ms": 27,
+            "input": {
+              "dispatch": "framework"
+            },
+            "output": "Completed; source contents omitted from trace.",
+            "model": "",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "error": "",
+            "order": 2
+          },
+          {
+            "span_id": "f32c8d0e-e1b0-4e87-bbfe-5962423472bf",
+            "parent_span_id": "183748f3-0e7b-45ed-9999-eaa385424eff",
+            "metadata": {},
+            "span_type": "tool",
+            "name": "retrieve_case_memory",
+            "status": "success",
+            "started_at": "2026-12-06 21:38:10",
+            "offset_ms": 1389,
+            "duration_ms": 570,
+            "input": {
+              "dispatch": "framework"
+            },
+            "output": "Completed; source contents omitted from trace.",
+            "model": "",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "error": "",
+            "order": 3
+          },
+          {
+            "span_id": "c45e5fce-8284-4a95-a63e-cf9ffe08536c",
+            "parent_span_id": "183748f3-0e7b-45ed-9999-eaa385424eff",
+            "metadata": {
+              "selected_tools": [
+                "extract_entities",
+                "classify_scenario",
+                "evaluate_risk_signals",
+                "build_evidence_graph"
+              ],
+              "needs_input": false,
+              "finish": false
+            },
+            "span_type": "llm",
+            "name": "llm_reasoning",
+            "status": "success",
+            "started_at": "2026-12-06 21:38:10",
+            "offset_ms": 1983,
+            "duration_ms": 5460,
+            "input": {
+              "model": "qwen-plus"
+            },
+            "output": "Completed; source contents omitted from trace.",
+            "model": "qwen-plus",
+            "input_tokens": 1200,
+            "output_tokens": 56,
+            "error": "",
+            "order": 4
+          },
+          {
+            "span_id": "6bd8eb42-e9ca-4c52-bf7a-8cd00064dc41",
+            "parent_span_id": "183748f3-0e7b-45ed-9999-eaa385424eff",
+            "metadata": {
+              "invocation_id": "93571494-0d32-4143-ac0b-7c5579cf49ce",
+              "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "resumed_incomplete": false,
+              "status": "completed",
+              "retry_count": 0,
+              "input_schema": {}
+            },
+            "span_type": "tool",
+            "name": "extract_entities",
+            "status": "success",
+            "started_at": "2026-12-06 21:38:16",
+            "offset_ms": 7496,
+            "duration_ms": 27,
+            "input": {
+              "tool": "extract_entities"
+            },
+            "output": "Result committed; source content omitted.",
+            "model": "",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "error": "",
+            "order": 5
+          },
+          {
+            "span_id": "43ce6105-90b7-4ee4-9e11-e0ef3565cf38",
+            "parent_span_id": "183748f3-0e7b-45ed-9999-eaa385424eff",
+            "metadata": {
+              "invocation_id": "f57ac998-2879-4494-81a2-a476efdc573f",
+              "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "resumed_incomplete": false,
+              "status": "completed",
+              "retry_count": 0,
+              "input_schema": {}
+            },
+            "span_type": "tool",
+            "name": "classify_scenario",
+            "status": "success",
+            "started_at": "2026-12-06 21:38:16",
+            "offset_ms": 7563,
+            "duration_ms": 26,
+            "input": {
+              "tool": "classify_scenario"
+            },
+            "output": "Result committed; source content omitted.",
+            "model": "",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "error": "",
+            "order": 6
+          },
+          {
+            "span_id": "8134c771-e6ea-4f3f-a4a9-a7e0f95d73ab",
+            "parent_span_id": "183748f3-0e7b-45ed-9999-eaa385424eff",
+            "metadata": {
+              "invocation_id": "a4e35c1c-5440-4586-ab2e-c805859b0399",
+              "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "resumed_incomplete": false,
+              "status": "completed",
+              "retry_count": 0,
+              "input_schema": {}
+            },
+            "span_type": "tool",
+            "name": "evaluate_risk_signals",
+            "status": "success",
+            "started_at": "2026-12-06 21:38:16",
+            "offset_ms": 7634,
+            "duration_ms": 33,
+            "input": {
+              "tool": "evaluate_risk_signals"
+            },
+            "output": "Result committed; source content omitted.",
+            "model": "",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "error": "",
+            "order": 7
+          },
+          {
+            "span_id": "5cad7086-d22f-4c9b-9c49-57a76d2bbf13",
+            "parent_span_id": "183748f3-0e7b-45ed-9999-eaa385424eff",
+            "metadata": {
+              "invocation_id": "ace6c67c-a246-4088-965f-a1a3eb3acc41",
+              "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "resumed_incomplete": false,
+              "status": "completed",
+              "retry_count": 0,
+              "input_schema": {}
+            },
+            "span_type": "tool",
+            "name": "build_evidence_graph",
+            "status": "success",
+            "started_at": "2026-12-06 21:38:16",
+            "offset_ms": 7706,
+            "duration_ms": 30,
+            "input": {
+              "tool": "build_evidence_graph"
+            },
+            "output": "Result committed; source content omitted.",
+            "model": "",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "error": "",
+            "order": 8
+          },
+          {
+            "span_id": "1604dcac-a055-430d-bb4b-5ae77e769116",
+            "parent_span_id": "183748f3-0e7b-45ed-9999-eaa385424eff",
+            "metadata": {},
+            "span_type": "tool",
+            "name": "retrieve_case_memory",
+            "status": "success",
+            "started_at": "2026-12-06 21:38:16",
+            "offset_ms": 7764,
+            "duration_ms": 22,
+            "input": {
+              "dispatch": "framework"
+            },
+            "output": "Completed; source contents omitted from trace.",
+            "model": "",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "error": "",
+            "order": 9
+          },
+          {
+            "span_id": "80cd5530-66b5-40e0-8f8c-828189026aaa",
+            "parent_span_id": "183748f3-0e7b-45ed-9999-eaa385424eff",
+            "metadata": {
+              "selected_tools": [
+                "record_evidence"
+              ],
+              "needs_input": false,
+              "finish": false
+            },
+            "span_type": "llm",
+            "name": "llm_reasoning",
+            "status": "success",
+            "started_at": "2026-12-06 21:38:16",
+            "offset_ms": 7813,
+            "duration_ms": 2484,
+            "input": {
+              "model": "qwen-plus"
+            },
+            "output": "Completed; source contents omitted from trace.",
+            "model": "qwen-plus",
+            "input_tokens": 1730,
+            "output_tokens": 94,
+            "error": "",
+            "order": 10
+          },
+          {
+            "span_id": "b6e64512-aa35-42e9-b512-26fc5aaed593",
+            "parent_span_id": "183748f3-0e7b-45ed-9999-eaa385424eff",
+            "metadata": {
+              "invocation_id": "ce157940-a520-4c49-b668-46ca74024f64",
+              "arguments_hash": "e1b0ef04b868c164abe53fa3d9d91e0c8902db97deec2c1739006fc1b864cf53",
+              "resumed_incomplete": false,
+              "status": "completed",
+              "retry_count": 0,
+              "input_schema": {}
+            },
+            "span_type": "tool",
+            "name": "record_evidence",
+            "status": "success",
+            "started_at": "2026-12-06 21:38:19",
+            "offset_ms": 10341,
+            "duration_ms": 26,
+            "input": {
+              "tool": "record_evidence"
+            },
+            "output": "Result committed; source content omitted.",
+            "model": "",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "error": "",
+            "order": 11
+          },
+          {
+            "span_id": "5d2e1676-8ad8-46d7-9e60-0844f31249b1",
+            "parent_span_id": "183748f3-0e7b-45ed-9999-eaa385424eff",
+            "metadata": {},
+            "span_type": "tool",
+            "name": "retrieve_case_memory",
+            "status": "success",
+            "started_at": "2026-12-06 21:38:19",
+            "offset_ms": 10391,
+            "duration_ms": 16,
+            "input": {
+              "dispatch": "framework"
+            },
+            "output": "Completed; source contents omitted from trace.",
+            "model": "",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "error": "",
+            "order": 12
+          },
+          {
+            "span_id": "ddd0eda5-bb8d-4f92-adf4-bae1813bf229",
+            "parent_span_id": "183748f3-0e7b-45ed-9999-eaa385424eff",
+            "metadata": {
+              "selected_tools": [
+                "search_anti_fraud_knowledge",
+                "record_evidence",
+                "compare_evidence",
+                "summarize_investigation"
+              ],
+              "needs_input": false,
+              "finish": false
+            },
+            "span_type": "llm",
+            "name": "llm_reasoning",
+            "status": "success",
+            "started_at": "2026-12-06 21:38:19",
+            "offset_ms": 10428,
+            "duration_ms": 5009,
+            "input": {
+              "model": "qwen-plus"
+            },
+            "output": "Completed; source contents omitted from trace.",
+            "model": "qwen-plus",
+            "input_tokens": 2092,
+            "output_tokens": 209,
+            "error": "",
+            "order": 13
+          },
+          {
+            "span_id": "18835564-447d-4f08-af4f-66e39c59d6f1",
+            "parent_span_id": "183748f3-0e7b-45ed-9999-eaa385424eff",
+            "metadata": {
+              "invocation_id": "a0aa6a0d-68af-454a-85d9-5806913b5d16",
+              "arguments_hash": "1df48003b4ebe71857d5beedfb77ac62c182d809750539eaa04190327fda736f",
+              "resumed_incomplete": false,
+              "status": "completed",
+              "retry_count": 0,
+              "input_schema": {}
+            },
+            "span_type": "tool",
+            "name": "search_anti_fraud_knowledge",
+            "status": "success",
+            "started_at": "2026-12-06 21:38:24",
+            "offset_ms": 15487,
+            "duration_ms": 585,
+            "input": {
+              "tool": "search_anti_fraud_knowledge"
+            },
+            "output": "Result committed; source content omitted.",
+            "model": "",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "error": "",
+            "order": 14
+          },
+          {
+            "span_id": "c96d60d4-5c39-42a3-bfc6-ca8c8a74b532",
+            "parent_span_id": "183748f3-0e7b-45ed-9999-eaa385424eff",
+            "metadata": {},
+            "span_type": "tool",
+            "name": "duplicate_blocked",
+            "status": "success",
+            "started_at": "2026-12-06 21:38:24",
+            "offset_ms": 16097,
+            "duration_ms": 19,
+            "input": {
+              "tool": "record_evidence"
+            },
+            "output": "Completed; source contents omitted from trace.",
+            "model": "",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "error": "",
+            "order": 15
+          },
+          {
+            "span_id": "a5cddf16-aca1-44e9-83c4-e0d22bb698c7",
+            "parent_span_id": "183748f3-0e7b-45ed-9999-eaa385424eff",
+            "metadata": {
+              "invocation_id": "b16d4de1-1c35-4e5d-b1d3-e923dd29cd5d",
+              "arguments_hash": "e1b0ef04b868c164abe53fa3d9d91e0c8902db97deec2c1739006fc1b864cf53",
+              "resumed_incomplete": false,
+              "status": "completed",
+              "retry_count": 0,
+              "input_schema": {}
+            },
+            "span_type": "tool",
+            "name": "compare_evidence",
+            "status": "success",
+            "started_at": "2026-12-06 21:38:25",
+            "offset_ms": 16166,
+            "duration_ms": 31,
+            "input": {
+              "tool": "compare_evidence"
+            },
+            "output": "Result committed; source content omitted.",
+            "model": "",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "error": "",
+            "order": 16
+          },
+          {
+            "span_id": "7d54dbe7-649e-42a6-bebe-1ac264ec7471",
+            "parent_span_id": "183748f3-0e7b-45ed-9999-eaa385424eff",
+            "metadata": {
+              "invocation_id": "58971291-91b6-4e5d-9997-33fe3fe8d36f",
+              "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "resumed_incomplete": false,
+              "status": "completed",
+              "retry_count": 0,
+              "input_schema": {}
+            },
+            "span_type": "tool",
+            "name": "summarize_investigation",
+            "status": "success",
+            "started_at": "2026-12-06 21:38:25",
+            "offset_ms": 16248,
+            "duration_ms": 35,
+            "input": {
+              "tool": "summarize_investigation"
+            },
+            "output": "Result committed; source content omitted.",
+            "model": "",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "error": "",
+            "order": 17
+          },
+          {
+            "span_id": "77b9a800-4635-4781-a560-de9f1c075527",
+            "parent_span_id": "183748f3-0e7b-45ed-9999-eaa385424eff",
+            "metadata": {},
+            "span_type": "tool",
+            "name": "retrieve_case_memory",
+            "status": "success",
+            "started_at": "2026-12-06 21:38:25",
+            "offset_ms": 16313,
+            "duration_ms": 30,
+            "input": {
+              "dispatch": "framework"
+            },
+            "output": "Completed; source contents omitted from trace.",
+            "model": "",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "error": "",
+            "order": 18
+          },
+          {
+            "span_id": "039e2faa-ce16-41fe-b091-82b1c5f37e00",
+            "parent_span_id": "183748f3-0e7b-45ed-9999-eaa385424eff",
+            "metadata": {
+              "selected_tools": [
+                "search_anti_fraud_knowledge",
+                "record_evidence",
+                "compare_evidence",
+                "summarize_investigation"
+              ],
+              "needs_input": true,
+              "finish": false
+            },
+            "span_type": "llm",
+            "name": "llm_reasoning",
+            "status": "success",
+            "started_at": "2026-12-06 21:38:25",
+            "offset_ms": 16372,
+            "duration_ms": 6210,
+            "input": {
+              "model": "qwen-plus"
+            },
+            "output": "Completed; source contents omitted from trace.",
+            "model": "qwen-plus",
+            "input_tokens": 3041,
+            "output_tokens": 263,
+            "error": "",
+            "order": 19
+          },
+          {
+            "span_id": "7aecc111-2133-47dc-b2e8-232977618f70",
+            "parent_span_id": "183748f3-0e7b-45ed-9999-eaa385424eff",
+            "metadata": {},
+            "span_type": "tool",
+            "name": "generate_risk_report",
+            "status": "success",
+            "started_at": "2026-12-06 21:38:31",
+            "offset_ms": 22609,
+            "duration_ms": 30,
+            "input": {
+              "provisional": true
+            },
+            "output": "Completed; source contents omitted from trace.",
+            "model": "",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "error": "",
+            "order": 20
+          },
+          {
+            "span_id": "97a81883-2cf7-4a27-9c18-743dd3cb96a0",
+            "parent_span_id": "183748f3-0e7b-45ed-9999-eaa385424eff",
+            "metadata": {},
+            "span_type": "tool",
+            "name": "clarification_persistence",
+            "status": "success",
+            "started_at": "2026-12-06 21:38:31",
+            "offset_ms": 22668,
+            "duration_ms": 38,
+            "input": {},
+            "output": "Completed; source contents omitted from trace.",
+            "model": "",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "error": "",
+            "order": 21
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+FROM node:24-bookworm-slim AS node-runtime
+
+FROM python:3.14-slim-bookworm
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    DJANGO_SETTINGS_MODULE=backend.settings
+
+WORKDIR /app
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+# MCP stdio tools may use Python, npx or uvx inside this container.
+COPY --from=node-runtime /usr/local/bin/node /usr/local/bin/node
+COPY --from=node-runtime /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
+RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
+    && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
+COPY requirements.txt requirements-mcp.txt requirements-server.txt ./
+RUN python -m pip install --no-cache-dir -r requirements-server.txt uv
+
+RUN groupadd --gid 1000 app \
+    && useradd --uid 1000 --gid app --create-home app \
+    && mkdir -p /data /app/media /app/knowledge /app/staticfiles \
+    && chown -R app:app /data /app/media /app/knowledge /app/staticfiles
+COPY backend/ /app/backend/
+COPY deploy/docker/entrypoint.sh deploy/docker/gunicorn.conf.py deploy/docker/healthcheck.py /app/deploy/docker/
+RUN chmod 755 /app/deploy/docker/entrypoint.sh
+
+USER app
+WORKDIR /app/backend
+EXPOSE 8000
+ENTRYPOINT ["/app/deploy/docker/entrypoint.sh"]
+CMD ["gunicorn", "backend.wsgi:application", "--config", "/app/deploy/docker/gunicorn.conf.py"]

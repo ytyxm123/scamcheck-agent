@@ -1,0 +1,12 @@
+# Python 3.12, separate environment. Frozen installed versions in docs/runtime-versions.json.
+docling
+paddleocr
+paddlepaddle
+paddleocr-mcp
+zxing-cpp
+python-docx
+python-pptx
+openpyxl
+reportlab
+qrcode
+psutil

@@ -1,0 +1,92 @@
+[
+  {
+    "name": "dns_lookup",
+    "description": "Read public DNS A/AAAA/MX/NS/TXT for a case-authorized domain; DNS is not a safety verdict.",
+    "input_schema": {
+      "properties": {
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        }
+      },
+      "required": [
+        "domain"
+      ],
+      "title": "dns_lookupArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "tls_certificate_inspect",
+    "description": "Inspect the public HTTPS certificate at port 443 only; never log in or submit forms.",
+    "input_schema": {
+      "properties": {
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        }
+      },
+      "required": [
+        "domain"
+      ],
+      "title": "tls_certificate_inspectArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "rdap_lookup",
+    "description": "Query public RDAP, retaining missing/rate-limited information as unknown.",
+    "input_schema": {
+      "properties": {
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        }
+      },
+      "required": [
+        "domain"
+      ],
+      "title": "rdap_lookupArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "domain_similarity_check",
+    "description": "Return spelling/punycode cues only. No inference of an official brand domain.",
+    "input_schema": {
+      "properties": {
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "claimed_brand": {
+          "title": "Claimed Brand",
+          "type": "string"
+        }
+      },
+      "required": [
+        "domain",
+        "claimed_brand"
+      ],
+      "title": "domain_similarity_checkArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "qr_payload_decode",
+    "description": "Decode only explicitly granted case images; never open/execute a QR payload.",
+    "input_schema": {
+      "properties": {
+        "artifact_id": {
+          "title": "Artifact Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id"
+      ],
+      "title": "qr_payload_decodeArguments",
+      "type": "object"
+    }
+  }
+]

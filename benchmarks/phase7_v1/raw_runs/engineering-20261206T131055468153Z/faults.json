@@ -1,0 +1,465 @@
+[
+  {
+    "test_id": "MCP-FAULT-dns_timeout",
+    "synthetic_fault": true,
+    "real_protocol": true,
+    "result": {
+      "server": "ScamCheck Security",
+      "tool": "dns_lookup",
+      "input_schema": {
+        "properties": {
+          "domain": {
+            "title": "Domain",
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "title": "dns_lookupArguments",
+        "type": "object"
+      },
+      "result": {
+        "domain": "example.org",
+        "status": "unknown",
+        "error_type": "LifetimeTimeout"
+      },
+      "status": "unknown",
+      "protocol_status": "completed",
+      "retry_count": 0,
+      "duration_ms": 5569,
+      "error": "LifetimeTimeout"
+    },
+    "invocation": [
+      {
+        "id": "9a61029f-1042-4d81-ad9b-1c9376f5f5cc",
+        "case_id": "d63e855f-fd42-4f2c-8d4e-740a733cfe98",
+        "job_id": "ae84db52-dee0-4f67-ae6e-a78ec2713de3",
+        "signature": "8c5163f121229aeca4312d7ebf41dfe6cf9979471275ae955d1d87187f6ba9cf",
+        "name": "dns_lookup",
+        "kind": "mcp",
+        "status": "unknown",
+        "arguments_hash": "0a1c2d71ed78a61293c36cc00ef24c36e61a7114186d33b7d78a67f157eed347",
+        "result": {
+          "server": "ScamCheck Security",
+          "tool": "dns_lookup",
+          "input_schema": {
+            "properties": {
+              "domain": {
+                "title": "Domain",
+                "type": "string"
+              }
+            },
+            "required": [
+              "domain"
+            ],
+            "title": "dns_lookupArguments",
+            "type": "object"
+          },
+          "result": {
+            "domain": "example.org",
+            "status": "unknown",
+            "error_type": "LifetimeTimeout"
+          },
+          "status": "unknown",
+          "protocol_status": "completed",
+          "retry_count": 0,
+          "duration_ms": 5569,
+          "error": "LifetimeTimeout"
+        },
+        "span_id": "1b75e9f6-d156-41e1-9203-8a8efe29eaa0",
+        "retry_count": 0,
+        "duration_ms": 5577,
+        "error": "LifetimeTimeout",
+        "started_at": "2026-12-06 13:12:38.515231+00:00",
+        "ended_at": "2026-12-06 13:12:44.116189+00:00"
+      }
+    ]
+  },
+  {
+    "test_id": "MCP-FAULT-rdap_429",
+    "synthetic_fault": true,
+    "real_protocol": true,
+    "result": {
+      "server": "ScamCheck Security",
+      "tool": "rdap_lookup",
+      "input_schema": {
+        "properties": {
+          "domain": {
+            "title": "Domain",
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "title": "rdap_lookupArguments",
+        "type": "object"
+      },
+      "result": {
+        "domain": "example.org",
+        "status": "unknown",
+        "http_status": 429,
+        "available": false
+      },
+      "status": "unknown",
+      "protocol_status": "completed",
+      "retry_count": 0,
+      "duration_ms": 6556,
+      "error": "verification_unknown"
+    },
+    "invocation": [
+      {
+        "id": "5265a47e-0dd6-46bd-92cb-c79e7a426fd0",
+        "case_id": "d63e855f-fd42-4f2c-8d4e-740a733cfe98",
+        "job_id": "824881a0-7078-44d5-a6b4-0cdafe0abd3f",
+        "signature": "f54e5e2955847ce0e8c6b5cd9c8d438fad4d78be660b8ac4e57b368c6f9496d3",
+        "name": "rdap_lookup",
+        "kind": "mcp",
+        "status": "unknown",
+        "arguments_hash": "0a1c2d71ed78a61293c36cc00ef24c36e61a7114186d33b7d78a67f157eed347",
+        "result": {
+          "server": "ScamCheck Security",
+          "tool": "rdap_lookup",
+          "input_schema": {
+            "properties": {
+              "domain": {
+                "title": "Domain",
+                "type": "string"
+              }
+            },
+            "required": [
+              "domain"
+            ],
+            "title": "rdap_lookupArguments",
+            "type": "object"
+          },
+          "result": {
+            "domain": "example.org",
+            "status": "unknown",
+            "http_status": 429,
+            "available": false
+          },
+          "status": "unknown",
+          "protocol_status": "completed",
+          "retry_count": 0,
+          "duration_ms": 6556,
+          "error": "verification_unknown"
+        },
+        "span_id": "64d7398c-25d7-49b5-bb98-104924f65e09",
+        "retry_count": 0,
+        "duration_ms": 6565,
+        "error": "verification_unknown",
+        "started_at": "2026-12-06 13:12:44.157241+00:00",
+        "ended_at": "2026-12-06 13:12:50.743655+00:00"
+      }
+    ]
+  },
+  {
+    "test_id": "MCP-FAULT-tls_fail",
+    "synthetic_fault": true,
+    "real_protocol": true,
+    "result": {
+      "server": "ScamCheck Security",
+      "tool": "tls_certificate_inspect",
+      "input_schema": {
+        "properties": {
+          "domain": {
+            "title": "Domain",
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "title": "tls_certificate_inspectArguments",
+        "type": "object"
+      },
+      "result": {
+        "domain": "example.org",
+        "status": "unknown",
+        "error_type": "SSLError"
+      },
+      "status": "unknown",
+      "protocol_status": "completed",
+      "retry_count": 0,
+      "duration_ms": 6299,
+      "error": "SSLError"
+    },
+    "invocation": [
+      {
+        "id": "60dc5a80-3131-4b53-9875-dcd0fa1a2896",
+        "case_id": "d63e855f-fd42-4f2c-8d4e-740a733cfe98",
+        "job_id": "fdf5d3f6-59e5-46ff-a4d1-189884d6e4f3",
+        "signature": "0869e19f83333065ba134b348d0b4860217c48e48f89acb0908532467a7252e0",
+        "name": "tls_certificate_inspect",
+        "kind": "mcp",
+        "status": "unknown",
+        "arguments_hash": "0a1c2d71ed78a61293c36cc00ef24c36e61a7114186d33b7d78a67f157eed347",
+        "result": {
+          "server": "ScamCheck Security",
+          "tool": "tls_certificate_inspect",
+          "input_schema": {
+            "properties": {
+              "domain": {
+                "title": "Domain",
+                "type": "string"
+              }
+            },
+            "required": [
+              "domain"
+            ],
+            "title": "tls_certificate_inspectArguments",
+            "type": "object"
+          },
+          "result": {
+            "domain": "example.org",
+            "status": "unknown",
+            "error_type": "SSLError"
+          },
+          "status": "unknown",
+          "protocol_status": "completed",
+          "retry_count": 0,
+          "duration_ms": 6299,
+          "error": "SSLError"
+        },
+        "span_id": "bc7f5fc6-b3b8-4ff4-ba68-b9174886c481",
+        "retry_count": 0,
+        "duration_ms": 6309,
+        "error": "SSLError",
+        "started_at": "2026-12-06 13:12:50.792479+00:00",
+        "ended_at": "2026-12-06 13:12:57.131858+00:00"
+      }
+    ]
+  },
+  {
+    "test_id": "MCP-FAULT-dns_failure",
+    "synthetic_fault": true,
+    "real_protocol": true,
+    "result": {
+      "server": "ScamCheck Security",
+      "tool": "dns_lookup",
+      "input_schema": {
+        "properties": {
+          "domain": {
+            "title": "Domain",
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "title": "dns_lookupArguments",
+        "type": "object"
+      },
+      "result": {
+        "domain": "example.org",
+        "status": "unknown",
+        "error_type": "NXDOMAIN"
+      },
+      "status": "unknown",
+      "protocol_status": "completed",
+      "retry_count": 0,
+      "duration_ms": 6862,
+      "error": "NXDOMAIN"
+    },
+    "invocation": [
+      {
+        "id": "222dfd84-1efe-41ca-80f7-2516d19af071",
+        "case_id": "d63e855f-fd42-4f2c-8d4e-740a733cfe98",
+        "job_id": "620aee84-2a59-45d9-a605-03f8e715f19f",
+        "signature": "8c5163f121229aeca4312d7ebf41dfe6cf9979471275ae955d1d87187f6ba9cf",
+        "name": "dns_lookup",
+        "kind": "mcp",
+        "status": "unknown",
+        "arguments_hash": "0a1c2d71ed78a61293c36cc00ef24c36e61a7114186d33b7d78a67f157eed347",
+        "result": {
+          "server": "ScamCheck Security",
+          "tool": "dns_lookup",
+          "input_schema": {
+            "properties": {
+              "domain": {
+                "title": "Domain",
+                "type": "string"
+              }
+            },
+            "required": [
+              "domain"
+            ],
+            "title": "dns_lookupArguments",
+            "type": "object"
+          },
+          "result": {
+            "domain": "example.org",
+            "status": "unknown",
+            "error_type": "NXDOMAIN"
+          },
+          "status": "unknown",
+          "protocol_status": "completed",
+          "retry_count": 0,
+          "duration_ms": 6862,
+          "error": "NXDOMAIN"
+        },
+        "span_id": "8c3baf46-0733-4b1e-bdfb-f25cd1ab1648",
+        "retry_count": 0,
+        "duration_ms": 6872,
+        "error": "NXDOMAIN",
+        "started_at": "2026-12-06 13:12:57.185011+00:00",
+        "ended_at": "2026-12-06 13:13:04.084945+00:00"
+      }
+    ]
+  },
+  {
+    "test_id": "MCP-FAULT-malformed",
+    "synthetic_fault": true,
+    "real_protocol": true,
+    "result": {
+      "server": "ScamCheck Security",
+      "tool": "dns_lookup",
+      "status": "unknown",
+      "error": "ExceptionGroup",
+      "retry_count": 1,
+      "duration_ms": 14766
+    },
+    "invocation": [
+      {
+        "id": "ab7bd397-a1f9-4be2-ad61-d662b2965445",
+        "case_id": "d63e855f-fd42-4f2c-8d4e-740a733cfe98",
+        "job_id": "df8d64b8-f651-4bbf-ad6d-1f7291cd5bb2",
+        "signature": "8c5163f121229aeca4312d7ebf41dfe6cf9979471275ae955d1d87187f6ba9cf",
+        "name": "dns_lookup",
+        "kind": "mcp",
+        "status": "unknown",
+        "arguments_hash": "0a1c2d71ed78a61293c36cc00ef24c36e61a7114186d33b7d78a67f157eed347",
+        "result": {
+          "server": "ScamCheck Security",
+          "tool": "dns_lookup",
+          "status": "unknown",
+          "error": "ExceptionGroup",
+          "retry_count": 1,
+          "duration_ms": 14766
+        },
+        "span_id": "95fca0d3-699d-41a1-9366-27d047e042fc",
+        "retry_count": 1,
+        "duration_ms": 14767,
+        "error": "ExceptionGroup",
+        "started_at": "2026-12-06 13:13:04.144055+00:00",
+        "ended_at": "2026-12-06 13:13:18.940260+00:00"
+      }
+    ]
+  },
+  {
+    "test_id": "MCP-FAULT-disconnect",
+    "synthetic_fault": true,
+    "real_protocol": true,
+    "result": {
+      "server": "ScamCheck Security",
+      "tool": "dns_lookup",
+      "status": "unknown",
+      "error": "ExceptionGroup",
+      "retry_count": 1,
+      "duration_ms": 11866
+    },
+    "invocation": [
+      {
+        "id": "5ee2be3c-14f2-4511-990d-011db061335b",
+        "case_id": "d63e855f-fd42-4f2c-8d4e-740a733cfe98",
+        "job_id": "7630e341-7673-4650-b936-6659e76ab8d0",
+        "signature": "8c5163f121229aeca4312d7ebf41dfe6cf9979471275ae955d1d87187f6ba9cf",
+        "name": "dns_lookup",
+        "kind": "mcp",
+        "status": "unknown",
+        "arguments_hash": "0a1c2d71ed78a61293c36cc00ef24c36e61a7114186d33b7d78a67f157eed347",
+        "result": {
+          "server": "ScamCheck Security",
+          "tool": "dns_lookup",
+          "status": "unknown",
+          "error": "ExceptionGroup",
+          "retry_count": 1,
+          "duration_ms": 11866
+        },
+        "span_id": "009c007c-a074-4b83-b758-c008b84e0f6e",
+        "retry_count": 1,
+        "duration_ms": 11867,
+        "error": "ExceptionGroup",
+        "started_at": "2026-12-06 13:13:18.999668+00:00",
+        "ended_at": "2026-12-06 13:13:30.889602+00:00"
+      }
+    ]
+  },
+  {
+    "test_id": "MCP-FAULT-recover",
+    "synthetic_fault": true,
+    "real_protocol": true,
+    "result": {
+      "server": "ScamCheck Security",
+      "tool": "dns_lookup",
+      "input_schema": {
+        "properties": {
+          "domain": {
+            "title": "Domain",
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "title": "dns_lookupArguments",
+        "type": "object"
+      },
+      "result": {
+        "domain": "example.org",
+        "records": {},
+        "synthetic_fault_recovery": true
+      },
+      "status": "completed",
+      "protocol_status": "completed",
+      "retry_count": 1,
+      "duration_ms": 12104
+    },
+    "invocation": [
+      {
+        "id": "47d3e747-7690-4a08-a361-8362372efebd",
+        "case_id": "d63e855f-fd42-4f2c-8d4e-740a733cfe98",
+        "job_id": "6a042548-8434-4888-8377-abb50eb8e328",
+        "signature": "8c5163f121229aeca4312d7ebf41dfe6cf9979471275ae955d1d87187f6ba9cf",
+        "name": "dns_lookup",
+        "kind": "mcp",
+        "status": "completed",
+        "arguments_hash": "0a1c2d71ed78a61293c36cc00ef24c36e61a7114186d33b7d78a67f157eed347",
+        "result": {
+          "server": "ScamCheck Security",
+          "tool": "dns_lookup",
+          "input_schema": {
+            "properties": {
+              "domain": {
+                "title": "Domain",
+                "type": "string"
+              }
+            },
+            "required": [
+              "domain"
+            ],
+            "title": "dns_lookupArguments",
+            "type": "object"
+          },
+          "result": {
+            "domain": "example.org",
+            "records": {},
+            "synthetic_fault_recovery": true
+          },
+          "status": "completed",
+          "protocol_status": "completed",
+          "retry_count": 1,
+          "duration_ms": 12104
+        },
+        "span_id": "b65cf025-cde6-4faa-b103-e560f6cd3957",
+        "retry_count": 1,
+        "duration_ms": 12112,
+        "error": "",
+        "started_at": "2026-12-06 13:13:30.953187+00:00",
+        "ended_at": "2026-12-06 13:13:43.093378+00:00"
+      }
+    ]
+  }
+]

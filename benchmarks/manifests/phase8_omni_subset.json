@@ -1,0 +1,13 @@
+{
+  "version": "phase8-omni-pilot-v1",
+  "revision": "aa1ee96d106dbe53d0ae59474d75c6e6d9b53fec",
+  "source": "https://huggingface.co/datasets/opendatalab/OmniDocBench",
+  "license": "research only, non-commercial per dataset copyright statement; no redistribution",
+  "selection": "first lexicographic image_path with table per simplified_chinese/english, before inference",
+  "count": 2,
+  "files": {
+    "book_zh_CNASGL0262018_extracted_page_82.png": "63b9bbba301c4eb733f931b75ad859ab0d9aebd524b5fd1298e839046c5ff7ea",
+    "PPT_8076_MEYER_Chapter_2_-_Language_Change_page_012.png": "f7c9c7cba308d517aa921c2ddfe82b0950d66d924694b8f281bf5073728ddd0f",
+    "selected.json": "0e0b270bac9fe34273bf77d7bf426f3e7cc5ee362a13f05a27899665c5676f73"
+  }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "test_id": "E2E-TEXT",
+    "case_id": "066e473b-7bc7-4679-bfb9-a7ed93be3bf7",
+    "checks": {
+      "completed_jobs": true,
+      "report_present": true,
+      "citations_exist_same_case": true,
+      "high_or_unknown_not_safe": true,
+      "company_extracted": true,
+      "job_extracted": true,
+      "foreign_case_denied": true,
+      "memory_persisted": true
+    }
+  }
+]

@@ -1,0 +1,143 @@
+{
+  "runtime": "engineering-20261206T132611499611Z",
+  "tables": {
+    "web_investigationcase": [
+      {
+        "id": "a5b5e20a2a65443eb9480447c41d904e",
+        "title": "异常返回结构复验（故障注入）",
+        "state": {},
+        "revision": 0,
+        "created_at": "2026-12-06 13:26:45.875232",
+        "updated_at": "2026-12-06 13:26:45.875322",
+        "owner_id": 1
+      }
+    ],
+    "web_casemessage": [],
+    "web_artifact": [],
+    "web_extractedsegment": [],
+    "web_evidence": [],
+    "web_riskreport": [],
+    "web_investigationjob": [
+      {
+        "id": "a0defa3d91874d7abf5fd8e2b3e827e6",
+        "kind": "investigate",
+        "status": "completed",
+        "progress": [],
+        "checkpoint": {},
+        "result": {},
+        "trace_id": "a9bbc3c7ba9b48d5ac4d23010467a82a",
+        "retry_count": 0,
+        "error": "",
+        "created_at": "2026-12-06 13:26:45.889802",
+        "updated_at": "2026-12-06 13:26:52.760753",
+        "lease_until": null,
+        "artifact_id": null,
+        "case_id": "a5b5e20a2a65443eb9480447c41d904e"
+      }
+    ],
+    "web_casememoryrevision": [],
+    "web_toolinvocation": [
+      {
+        "id": "a2a79b982fdf471ca26bcd5e502de34d",
+        "signature": "8c5163f121229aeca4312d7ebf41dfe6cf9979471275ae955d1d87187f6ba9cf",
+        "name": "dns_lookup",
+        "kind": "mcp",
+        "status": "unknown",
+        "arguments_hash": "0a1c2d71ed78a61293c36cc00ef24c36e61a7114186d33b7d78a67f157eed347",
+        "result": {
+          "server": "ScamCheck Security",
+          "tool": "dns_lookup",
+          "status": "unknown",
+          "error": "invalid_or_tool_error",
+          "error_types": [
+            "JSONDecodeError"
+          ],
+          "retry_count": 0,
+          "duration_ms": 6649
+        },
+        "span_id": "3a896cf13cee442e968cc7f11b495bab",
+        "retry_count": 0,
+        "duration_ms": 6654,
+        "error": "invalid_or_tool_error",
+        "started_at": "2026-12-06 13:26:46.010085",
+        "ended_at": "2026-12-06 13:26:52.704033",
+        "case_id": "a5b5e20a2a65443eb9480447c41d904e",
+        "job_id": "a0defa3d91874d7abf5fd8e2b3e827e6"
+      }
+    ],
+    "web_trace": [
+      {
+        "id": 1,
+        "trace_id": "a9bbc3c7ba9b48d5ac4d23010467a82a",
+        "input": "ScamCheck case=a5b5e20a-2a65-443e-b948-0447c41d904e revision=0",
+        "output": "",
+        "status": "success",
+        "model": "qwen-plus",
+        "started_at": "2026-12-06 13:26:45.923790",
+        "ended_at": "2026-12-06 13:26:52.735981",
+        "duration_ms": 6812,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cost": 0.0,
+        "error": "",
+        "user_id": 1,
+        "practice_attempt_id": null,
+        "friend_id": null
+      }
+    ],
+    "web_span": [
+      {
+        "id": 1,
+        "span_type": "tool",
+        "name": "investigation",
+        "status": "success",
+        "started_at": "2026-12-06 13:26:45.969694",
+        "ended_at": "2026-12-06 13:26:52.722134",
+        "duration_ms": 6752,
+        "input": {
+          "count": 0
+        },
+        "output": "",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 0,
+        "trace_id": 1,
+        "metadata": {},
+        "parent_span_id": null,
+        "span_id": "e8b1d17b15b34b6b8b071c8cea54f6bc"
+      },
+      {
+        "id": 2,
+        "span_type": "mcp",
+        "name": "dns_lookup",
+        "status": "failed",
+        "started_at": "2026-12-06 13:26:46.026902",
+        "ended_at": "2026-12-06 13:26:52.709916",
+        "duration_ms": 6683,
+        "input": {
+          "tool": "dns_lookup"
+        },
+        "output": "Result committed; source content omitted.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "invalid_or_tool_error",
+        "order": 1,
+        "trace_id": 1,
+        "metadata": {
+          "invocation_id": "a2a79b98-2fdf-471c-a26b-cd5e502de34d",
+          "arguments_hash": "0a1c2d71ed78a61293c36cc00ef24c36e61a7114186d33b7d78a67f157eed347",
+          "resumed_incomplete": false,
+          "status": "unknown",
+          "retry_count": 0,
+          "input_schema": {}
+        },
+        "parent_span_id": "e8b1d17b15b34b6b8b071c8cea54f6bc",
+        "span_id": "3a896cf13cee442e968cc7f11b495bab"
+      }
+    ]
+  }
+}

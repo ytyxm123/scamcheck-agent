@@ -1,0 +1,651 @@
+{
+  "created_at": "2026-12-06T15:17:29.548275+00:00",
+  "browser_run": ".run\\phase9\\browser-20261206T151024883359Z",
+  "browser": {
+    "case_id": "7174b648-20de-4350-a76d-8a49853f5c50",
+    "synthetic": true,
+    "live_model": true,
+    "before_reload_messages": 6,
+    "after_reload_messages": 6,
+    "bound_file_count": 2,
+    "total_files": 3,
+    "assistant_count": 3,
+    "citations": 11,
+    "mobile_horizontal_overflow": false,
+    "page_errors": [],
+    "all_chat_jobs_completed": true
+  },
+  "interaction_run": ".run\\phase9\\interactions-20261206T151504812212Z",
+  "interaction": {
+    "markdown_table": true,
+    "no_script_execution": true,
+    "no_external_image_fetch": true,
+    "rename_persisted": true,
+    "renamed_after_reload": true,
+    "delete_persisted": true,
+    "cancel_status": "cancelled",
+    "partial_content_retained": true,
+    "partial_message_status": "stopped",
+    "partial_after_reload": true,
+    "mobile_no_horizontal_overflow": true
+  },
+  "invocations": [
+    {
+      "name": "qr_payload_decode",
+      "kind": "mcp",
+      "status": "completed",
+      "retry_count": 0,
+      "duration_ms": 1288,
+      "span_id": "9942256572794ec2a1e31fa4d370b36f"
+    },
+    {
+      "name": "extract_entities",
+      "kind": "tool",
+      "status": "completed",
+      "retry_count": 0,
+      "duration_ms": 0,
+      "span_id": "a8adeadd4ba54eaebfa5b97bf1ddb5e9"
+    },
+    {
+      "name": "evaluate_risk_signals",
+      "kind": "tool",
+      "status": "completed",
+      "retry_count": 0,
+      "duration_ms": 1,
+      "span_id": "8e606bb0b5f84b1480ed38f0cd39fdf2"
+    },
+    {
+      "name": "dns_lookup",
+      "kind": "mcp",
+      "status": "completed",
+      "retry_count": 0,
+      "duration_ms": 2250,
+      "span_id": "16d59595390d4a3092bc08b9d10afa36"
+    },
+    {
+      "name": "rdap_lookup",
+      "kind": "mcp",
+      "status": "completed",
+      "retry_count": 0,
+      "duration_ms": 3925,
+      "span_id": "e2c0f3a318e942b6a678a8b0f2cdb945"
+    },
+    {
+      "name": "search_anti_fraud_knowledge",
+      "kind": "tool",
+      "status": "completed",
+      "retry_count": 0,
+      "duration_ms": 242,
+      "span_id": "fa9877edec354ea094412650c3161f33"
+    },
+    {
+      "name": "search_anti_fraud_knowledge",
+      "kind": "tool",
+      "status": "completed",
+      "retry_count": 0,
+      "duration_ms": 119,
+      "span_id": "b6da124cd8704e0482e5240b1cc19aa1"
+    },
+    {
+      "name": "record_evidence",
+      "kind": "tool",
+      "status": "completed",
+      "retry_count": 0,
+      "duration_ms": 1,
+      "span_id": "7f547345172c4705bfda12451f94eee0"
+    },
+    {
+      "name": "search_anti_fraud_knowledge",
+      "kind": "tool",
+      "status": "completed",
+      "retry_count": 0,
+      "duration_ms": 311,
+      "span_id": "63c78758f3c24eb094d0a03255b8c15c"
+    },
+    {
+      "name": "compare_evidence",
+      "kind": "tool",
+      "status": "completed",
+      "retry_count": 0,
+      "duration_ms": 1,
+      "span_id": "789dc17282e14eb5bf23f10747d4c551"
+    },
+    {
+      "name": "record_evidence",
+      "kind": "tool",
+      "status": "completed",
+      "retry_count": 0,
+      "duration_ms": 1,
+      "span_id": "5fc5d48dbe444ca784876fe56465eead"
+    },
+    {
+      "name": "compare_evidence",
+      "kind": "tool",
+      "status": "completed",
+      "retry_count": 0,
+      "duration_ms": 0,
+      "span_id": "f38925c0537f42bf8fdb288dfeb4a559"
+    },
+    {
+      "name": "evaluate_risk_signals",
+      "kind": "tool",
+      "status": "completed",
+      "retry_count": 0,
+      "duration_ms": 0,
+      "span_id": "29c5cebef678486caad163ec457724ce"
+    },
+    {
+      "name": "generate_risk_report",
+      "kind": "tool",
+      "status": "completed",
+      "retry_count": 0,
+      "duration_ms": 4,
+      "span_id": "b2389b4c0dbd42f5876c71cb3522e8be"
+    },
+    {
+      "name": "qr_payload_decode",
+      "kind": "mcp",
+      "status": "completed",
+      "retry_count": 0,
+      "duration_ms": 1280,
+      "span_id": "4e56752e78fd4befbb2f4c837e527047"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "cb02f583cbff41e8a617be9115de9487",
+      "kind": "parse",
+      "status": "completed",
+      "trace_id": "57263f87669b4459a7b118d21e183da4",
+      "message_id": null,
+      "response_message_id": null
+    },
+    {
+      "id": "d023e0802bb24b299db63ec1c028595f",
+      "kind": "parse",
+      "status": "completed",
+      "trace_id": "54585b6156e54bc8a3028ddd20f9eee6",
+      "message_id": null,
+      "response_message_id": null
+    },
+    {
+      "id": "5d6e7fe36ce84fce9b30fde147130c21",
+      "kind": "chat",
+      "status": "completed",
+      "trace_id": "aed0fa07390b4106af60eefd5f2e1554",
+      "message_id": 21,
+      "response_message_id": 22
+    },
+    {
+      "id": "c5c70cdfc78e4373bdf6ad4459a005e8",
+      "kind": "chat",
+      "status": "completed",
+      "trace_id": "73de0f0562fd490baf88f4ea2497e999",
+      "message_id": 23,
+      "response_message_id": 24
+    },
+    {
+      "id": "a7b8613774df479bb95f0f323590d15f",
+      "kind": "parse",
+      "status": "completed",
+      "trace_id": "808027e82d38430fb976e9eba38e7f60",
+      "message_id": null,
+      "response_message_id": null
+    },
+    {
+      "id": "9d5f264ba4954801a0e08695693ee1ff",
+      "kind": "chat",
+      "status": "completed",
+      "trace_id": "2162134029ad4f349dc86929dca8af82",
+      "message_id": 25,
+      "response_message_id": 26
+    }
+  ],
+  "spans": [
+    {
+      "name": "parse_request",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "f31656352a284ea7aa358f27ba931714",
+      "parent_span_id": null,
+      "duration_ms": 23381
+    },
+    {
+      "name": "artifact_parsing",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "d47f30550abd4b76bf16a14281f63b16",
+      "parent_span_id": "f31656352a284ea7aa358f27ba931714",
+      "duration_ms": 23373
+    },
+    {
+      "name": "PaddleOCR.ocr",
+      "span_type": "mcp",
+      "status": "success",
+      "span_id": "0e7858dd46f143e0aa44429e285ae670",
+      "parent_span_id": "d47f30550abd4b76bf16a14281f63b16",
+      "duration_ms": 22046
+    },
+    {
+      "name": "qr_payload_decode",
+      "span_type": "mcp",
+      "status": "success",
+      "span_id": "9942256572794ec2a1e31fa4d370b36f",
+      "parent_span_id": "d47f30550abd4b76bf16a14281f63b16",
+      "duration_ms": 1292
+    },
+    {
+      "name": "parse_request",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "46f76db0783248a3bf3b4cb9430b45b0",
+      "parent_span_id": null,
+      "duration_ms": 15871
+    },
+    {
+      "name": "artifact_parsing",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "196827fc83a54e84b6cde347a560e3a6",
+      "parent_span_id": "46f76db0783248a3bf3b4cb9430b45b0",
+      "duration_ms": 15865
+    },
+    {
+      "name": "investigation",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "9da993a12f0341f3baf9963e242c32e0",
+      "parent_span_id": null,
+      "duration_ms": 46778
+    },
+    {
+      "name": "load_case_state",
+      "span_type": "retrieval",
+      "status": "success",
+      "span_id": "36cf431a5ce04a0c8b4703dbfd7643ad",
+      "parent_span_id": "9da993a12f0341f3baf9963e242c32e0",
+      "duration_ms": 14
+    },
+    {
+      "name": "extract_entities",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "08c3635509744565b4a44582004e193d",
+      "parent_span_id": "9da993a12f0341f3baf9963e242c32e0",
+      "duration_ms": 4
+    },
+    {
+      "name": "retrieve_case_memory",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "c8cc5f98facd4e70bb8d306ff6299d38",
+      "parent_span_id": "9da993a12f0341f3baf9963e242c32e0",
+      "duration_ms": 4
+    },
+    {
+      "name": "llm_reasoning",
+      "span_type": "llm",
+      "status": "success",
+      "span_id": "297004e7f88d48de8a2fa133d56c194e",
+      "parent_span_id": "9da993a12f0341f3baf9963e242c32e0",
+      "duration_ms": 2756
+    },
+    {
+      "name": "extract_entities",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "a8adeadd4ba54eaebfa5b97bf1ddb5e9",
+      "parent_span_id": "9da993a12f0341f3baf9963e242c32e0",
+      "duration_ms": 5
+    },
+    {
+      "name": "evaluate_risk_signals",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "8e606bb0b5f84b1480ed38f0cd39fdf2",
+      "parent_span_id": "9da993a12f0341f3baf9963e242c32e0",
+      "duration_ms": 5
+    },
+    {
+      "name": "mcp_tool_discovery",
+      "span_type": "mcp",
+      "status": "success",
+      "span_id": "8c140fd856824b299b61372c757278bd",
+      "parent_span_id": "9da993a12f0341f3baf9963e242c32e0",
+      "duration_ms": 1252
+    },
+    {
+      "name": "dns_lookup",
+      "span_type": "mcp",
+      "status": "success",
+      "span_id": "16d59595390d4a3092bc08b9d10afa36",
+      "parent_span_id": "9da993a12f0341f3baf9963e242c32e0",
+      "duration_ms": 2254
+    },
+    {
+      "name": "rdap_lookup",
+      "span_type": "mcp",
+      "status": "success",
+      "span_id": "e2c0f3a318e942b6a678a8b0f2cdb945",
+      "parent_span_id": "9da993a12f0341f3baf9963e242c32e0",
+      "duration_ms": 3930
+    },
+    {
+      "name": "retrieve_case_memory",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "71a47bff630a4b3f83501dbe92c30ef0",
+      "parent_span_id": "9da993a12f0341f3baf9963e242c32e0",
+      "duration_ms": 6
+    },
+    {
+      "name": "llm_reasoning",
+      "span_type": "llm",
+      "status": "success",
+      "span_id": "fcc02fffd85343239c1f1cb129229085",
+      "parent_span_id": "9da993a12f0341f3baf9963e242c32e0",
+      "duration_ms": 4946
+    },
+    {
+      "name": "search_anti_fraud_knowledge",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "fa9877edec354ea094412650c3161f33",
+      "parent_span_id": "9da993a12f0341f3baf9963e242c32e0",
+      "duration_ms": 247
+    },
+    {
+      "name": "search_anti_fraud_knowledge",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "b6da124cd8704e0482e5240b1cc19aa1",
+      "parent_span_id": "9da993a12f0341f3baf9963e242c32e0",
+      "duration_ms": 124
+    },
+    {
+      "name": "record_evidence",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "7f547345172c4705bfda12451f94eee0",
+      "parent_span_id": "9da993a12f0341f3baf9963e242c32e0",
+      "duration_ms": 5
+    },
+    {
+      "name": "retrieve_case_memory",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "106b15c896ab4192bcb6115661fce56c",
+      "parent_span_id": "9da993a12f0341f3baf9963e242c32e0",
+      "duration_ms": 5
+    },
+    {
+      "name": "llm_reasoning",
+      "span_type": "llm",
+      "status": "success",
+      "span_id": "735fbb37eb494be3bc78724bbc1e306c",
+      "parent_span_id": "9da993a12f0341f3baf9963e242c32e0",
+      "duration_ms": 6089
+    },
+    {
+      "name": "search_anti_fraud_knowledge",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "63c78758f3c24eb094d0a03255b8c15c",
+      "parent_span_id": "9da993a12f0341f3baf9963e242c32e0",
+      "duration_ms": 315
+    },
+    {
+      "name": "compare_evidence",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "789dc17282e14eb5bf23f10747d4c551",
+      "parent_span_id": "9da993a12f0341f3baf9963e242c32e0",
+      "duration_ms": 5
+    },
+    {
+      "name": "duplicate_blocked",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "c26286dab7e54503b2e8f9347348136f",
+      "parent_span_id": "9da993a12f0341f3baf9963e242c32e0",
+      "duration_ms": 2
+    },
+    {
+      "name": "retrieve_case_memory",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "19573baf59964a66a9a3359f1228d35f",
+      "parent_span_id": "9da993a12f0341f3baf9963e242c32e0",
+      "duration_ms": 4
+    },
+    {
+      "name": "llm_reasoning",
+      "span_type": "llm",
+      "status": "success",
+      "span_id": "74ed4e5bbc01497098e44fd05aab6a16",
+      "parent_span_id": "9da993a12f0341f3baf9963e242c32e0",
+      "duration_ms": 6259
+    },
+    {
+      "name": "chat_answer_stream",
+      "span_type": "llm",
+      "status": "success",
+      "span_id": "b37ee1e5d5844085a823b4658d69a4b3",
+      "parent_span_id": "9da993a12f0341f3baf9963e242c32e0",
+      "duration_ms": 18310
+    },
+    {
+      "name": "memory_persistence",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "010b26ef44ed4072985d596149958b48",
+      "parent_span_id": "9da993a12f0341f3baf9963e242c32e0",
+      "duration_ms": 7
+    },
+    {
+      "name": "investigation",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "b07e25d3dff04ef1af1bc332315ad5ca",
+      "parent_span_id": null,
+      "duration_ms": 19671
+    },
+    {
+      "name": "load_case_state",
+      "span_type": "retrieval",
+      "status": "success",
+      "span_id": "a211ab2995ce4246a8a9e46ff3279153",
+      "parent_span_id": "b07e25d3dff04ef1af1bc332315ad5ca",
+      "duration_ms": 17
+    },
+    {
+      "name": "extract_entities",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "b579d5711d304751b1621805d22b750a",
+      "parent_span_id": "b07e25d3dff04ef1af1bc332315ad5ca",
+      "duration_ms": 5
+    },
+    {
+      "name": "retrieve_case_memory",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "c522198433404fde9d8f967e8ffc600e",
+      "parent_span_id": "b07e25d3dff04ef1af1bc332315ad5ca",
+      "duration_ms": 5
+    },
+    {
+      "name": "llm_reasoning",
+      "span_type": "llm",
+      "status": "success",
+      "span_id": "18796bfb733e44b49e6977aef1fc8b5d",
+      "parent_span_id": "b07e25d3dff04ef1af1bc332315ad5ca",
+      "duration_ms": 8950
+    },
+    {
+      "name": "record_evidence",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "5fc5d48dbe444ca784876fe56465eead",
+      "parent_span_id": "b07e25d3dff04ef1af1bc332315ad5ca",
+      "duration_ms": 5
+    },
+    {
+      "name": "compare_evidence",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "f38925c0537f42bf8fdb288dfeb4a559",
+      "parent_span_id": "b07e25d3dff04ef1af1bc332315ad5ca",
+      "duration_ms": 4
+    },
+    {
+      "name": "evaluate_risk_signals",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "29c5cebef678486caad163ec457724ce",
+      "parent_span_id": "b07e25d3dff04ef1af1bc332315ad5ca",
+      "duration_ms": 5
+    },
+    {
+      "name": "generate_risk_report",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "b2389b4c0dbd42f5876c71cb3522e8be",
+      "parent_span_id": "b07e25d3dff04ef1af1bc332315ad5ca",
+      "duration_ms": 9
+    },
+    {
+      "name": "retrieve_case_memory",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "fd5da54b00a8493781f79dd641fbb2b8",
+      "parent_span_id": "b07e25d3dff04ef1af1bc332315ad5ca",
+      "duration_ms": 5
+    },
+    {
+      "name": "llm_reasoning",
+      "span_type": "llm",
+      "status": "success",
+      "span_id": "9d7b766745e749afb51e6e942a8bf012",
+      "parent_span_id": "b07e25d3dff04ef1af1bc332315ad5ca",
+      "duration_ms": 1181
+    },
+    {
+      "name": "chat_answer_stream",
+      "span_type": "llm",
+      "status": "success",
+      "span_id": "d848dc7b834c40f79ca5286d7655c873",
+      "parent_span_id": "b07e25d3dff04ef1af1bc332315ad5ca",
+      "duration_ms": 9353
+    },
+    {
+      "name": "memory_persistence",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "6cffa9e5c2f54a9594937e1e0d636aa0",
+      "parent_span_id": "b07e25d3dff04ef1af1bc332315ad5ca",
+      "duration_ms": 8
+    },
+    {
+      "name": "parse_request",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "3ea06226e2b24f4cbe77ae4faada07fc",
+      "parent_span_id": null,
+      "duration_ms": 15688
+    },
+    {
+      "name": "artifact_parsing",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "b2afbc24d7af4483bd8411f338be36c1",
+      "parent_span_id": "3ea06226e2b24f4cbe77ae4faada07fc",
+      "duration_ms": 15682
+    },
+    {
+      "name": "PaddleOCR.ocr",
+      "span_type": "mcp",
+      "status": "success",
+      "span_id": "34e7ac29922d44ca9885e085c43225d6",
+      "parent_span_id": "b2afbc24d7af4483bd8411f338be36c1",
+      "duration_ms": 14369
+    },
+    {
+      "name": "qr_payload_decode",
+      "span_type": "mcp",
+      "status": "success",
+      "span_id": "4e56752e78fd4befbb2f4c837e527047",
+      "parent_span_id": "b2afbc24d7af4483bd8411f338be36c1",
+      "duration_ms": 1285
+    },
+    {
+      "name": "investigation",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "3694e36ac0614140b089db8728ad655f",
+      "parent_span_id": null,
+      "duration_ms": 18801
+    },
+    {
+      "name": "load_case_state",
+      "span_type": "retrieval",
+      "status": "success",
+      "span_id": "3ec57a5e5241494da4a56a5bf7f08e50",
+      "parent_span_id": "3694e36ac0614140b089db8728ad655f",
+      "duration_ms": 13
+    },
+    {
+      "name": "extract_entities",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "75c8ef209c0a4221b5d6b039e56959ed",
+      "parent_span_id": "3694e36ac0614140b089db8728ad655f",
+      "duration_ms": 3
+    },
+    {
+      "name": "retrieve_case_memory",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "7a2f2af08d564f44ae5fd0a0a1cdf8db",
+      "parent_span_id": "3694e36ac0614140b089db8728ad655f",
+      "duration_ms": 5
+    },
+    {
+      "name": "llm_reasoning",
+      "span_type": "llm",
+      "status": "success",
+      "span_id": "fd1f7b5e378e49aaa6b443138a9f1583",
+      "parent_span_id": "3694e36ac0614140b089db8728ad655f",
+      "duration_ms": 4778
+    },
+    {
+      "name": "chat_answer_stream",
+      "span_type": "llm",
+      "status": "success",
+      "span_id": "ef80f9dc98ee4097a0ac1a20d9425bf0",
+      "parent_span_id": "3694e36ac0614140b089db8728ad655f",
+      "duration_ms": 13923
+    },
+    {
+      "name": "memory_persistence",
+      "span_type": "tool",
+      "status": "success",
+      "span_id": "286c3e0a564742148f8bf3c04a6ca062",
+      "parent_span_id": "3694e36ac0614140b089db8728ad655f",
+      "duration_ms": 10
+    }
+  ],
+  "tests": {
+    "backend_total": 221,
+    "backend_passed": 219,
+    "backend_skipped": 2,
+    "frontend_passed": 15,
+    "types_and_build": "passed",
+    "new_backend": 20,
+    "new_frontend": 3
+  },
+  "original_aifriends": {
+    "unchanged": 236,
+    "baseline": 236
+  }
+}

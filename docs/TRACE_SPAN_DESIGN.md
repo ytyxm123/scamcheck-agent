@@ -1,0 +1,9 @@
+# Trace / Span
+
+沿用web.models.observability的Trace/Span与TraceRecorder，新增span_id、parent_span_id、metadata；无重复的第二套追踪系统。管理员API序列化这些字段，原有Timeline页面继续使用，用户调查工作台显示本人Job的过程与耗时。
+
+真实节点包括load_case_state、llm_reasoning、内部工具名、mcp_tool_discovery、MCP工具名、generate_risk_report、memory_persistence。解析Trace包含artifact_parsing、PaddleOCR.ocr和qr_payload_decode。每个调查工具Span关联根Span；解析细粒度父子结构尚可进一步完善，不能声称建议清单中的每个Span都已完全覆盖。
+
+LLM token数来自接口usage_metadata，不估造；fallback记录错误类型和degraded标记。MCP参数用哈希摘要记录，schema与服务器、重试、耗时保留；源文本、完整OCR、身份证、密码不写Trace。Trace成本沿用既有估算，不能当实际供应商账单。
+
+普通用户无权调用完整Trace管理API；不能仅凭知道trace_id跨权限查看。删除Case会清除相关Job关联Trace和checkpoint。运行测试及实际Trace记录汇总在EVALUATION_REPORT.md与benchmarks/reports/local-verification.json。

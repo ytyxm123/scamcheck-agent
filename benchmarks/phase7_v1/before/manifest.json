@@ -1,0 +1,33 @@
+{
+  "created_at": "2026-12-06T12:56:35.663063+00:00",
+  "production_hashes": {
+    "backend/web/scamcheck/agent.py": "ba38b68100df5679b522f9c894ca8b590bf4298f5461e1fb5c305d8e0651d4e0",
+    "backend/web/scamcheck/files.py": "96ab21ac0221d09c44cf91f60d8d6c1b57bdc25a8be146ab6e5cde726f3311a5",
+    "backend/web/scamcheck/internal_tools.py": "cc8e9e3aef307188a7a3afd807bb239d6d9aefd37f243b913f04fb09cef12b8e",
+    "backend/web/scamcheck/mcp_bridge.py": "2ddaa0c1ac25f543fb1d7e40d33eb7d8e6f78e02638c16f1ba11e544a9594dfa",
+    "backend/web/scamcheck/network.py": "7c99b8f6a57b3e055ba727accd1682abf2dc823f72705486bcba952204832b62",
+    "backend/web/scamcheck/parsing.py": "70e5cd6eec0f85ee1415b750d35b46acf98f31f0a2b72d4743dc4bdd9284d7f3",
+    "backend/web/scamcheck/privacy.py": "292f7a233bc98a2121ce0e7c6e7b2f469d8171853dfc1fe71032e39474d5020a",
+    "backend/web/scamcheck/rag.py": "8c707b307c4b368b5b9b46d8db235d79a507efea586fa28b8335c51086d428f1",
+    "backend/web/scamcheck/urls.py": "16ee59aa0f13c1d1f1130d09b05ae5da656b963225104192221530e687960af5",
+    "backend/web/scamcheck/views.py": "ddb3b585db3b3e40f74c7ccae8fc1e08bd67878876ae729573c45c4cfdb9b9dd",
+    "backend/web/scamcheck/__init__.py": "fad70b26011e9e949a4223b18f3ea9cb5e38d9f1c90b8915aa4e333524c875c9",
+    "backend/document_processing/ocr_mcp_entry.py": "93c0c9c9cd9521a25147fc1a453c303473bdb0e7c22e3684cc2a4f75d4692cfe",
+    "backend/document_processing/parse_local.py": "72eba829ab0b34d4784a4fdb1c31c778e1a8da3b8591bd59aa76dd74abefa05d",
+    "backend/mcp_servers/scamcheck_security/server.py": "f73f98c33ea7dda09b58ddb7dea414d765f758dc31ae9cbe77e84ec372cd3a3d",
+    "backend/mcp_servers/scamcheck_security/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/web/models/scamcheck.py": "cc3560cd15d0ed36445de7633001fe9d8e1fcec2ed597447890c705366e9ac5c",
+    "backend/web/models/observability.py": "941a0df9d3eac1d8ac178178d8d46e28a356deaf986986b6d7bf3b02882c8191",
+    "backend/web/observability/recorder.py": "aee04d0293aa657d05fb0ca2e735ac65826640d59a9d319b984f17391b76a238",
+    "backend/web/management/commands/scamcheck_worker.py": "d7bfb77b77a22810a0742c96684c4e9bac7facc6b7e26d490164a3de9b7c78b8",
+    "backend/web/test_scamcheck.py": "79b592f5c90da8c6b460f698c1808e67ead6ac22f10263d7f3dd7c19271c5089"
+  },
+  "historical_hashes": {
+    ".run/integration/ocr-mcp-cpu-shim.json": "fad8cea1fcd99d1c236368537e999fddb699b6010d7a27bcc949be0445de2c58",
+    ".run/integration/result.json": "ff74a23aa7c6ecb261b3a4519a70b62384ad80b92e33f29acfd0b8da963717c3",
+    ".run/integration/tls-diagnostic-v2.json": "334add6338e77b83c48da84d056383b3e7b2a3e063ef0d22ed8eb877691e2e52",
+    ".run/integration/run-20261206T123444998581Z/result.json": "a25f1db1460715852020531031dac6b81fff1f8e3e32cde6cd49c90d8e4d85e8"
+  },
+  "original_files": 236,
+  "original_unchanged": 236
+}

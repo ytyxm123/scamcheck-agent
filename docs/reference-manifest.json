@@ -1,0 +1,93 @@
+[
+  {
+    "project": "docling",
+    "commit_sha": "a0bd0155522ad8d058d78a642f65b7fb4335a652",
+    "review_cache_files": {
+      "LICENSE": "5548fe5439075583606b3ce553c5c18f2397fb0abf0ad6b9c37dd6db7f137e85",
+      "pyproject.toml": "72e0c859b8ba074dce23caa68cea5c5324d1313615c5077dc5af0216e5438d59",
+      "README.md": "a3f1fa0d0490d98165f433450b3fe0da9e42e79a25d2f4425568a74a9789400b",
+      "docling/document_converter.py": "011c49a6dd857b50eab92599008a069531e298dc211525a0c36a08bc25b1b871",
+      "docling/pipeline/standard_pdf_pipeline.py": "470b27b31e2d428f84d163b682d6e52f88c84aecba17358dd96d58a48826818e"
+    }
+  },
+  {
+    "project": "docling-mcp",
+    "commit_sha": "308891c935e1632231507e299b0decd1539903ed",
+    "review_cache_files": {
+      "LICENSE": "f9e21a020a58751e308e186f521d7b202a63c7c289f999e9a90fe866e6122bab",
+      "pyproject.toml": "33494f9ed672acaf9ab5e99a797a9d9dbbd42c89a1ada6a17012f8d56a33f3c0",
+      "README.md": "6d5bd4dc5c50a1ff92bda8cc930d63bd7bcdca99d1cb6f1449b7f0f34e2a1d47",
+      "tests/test_converter_factory.py": "e0c274d61b5e7050e595dda2fc189d00f9946a5c3cf50d44544c17e5bfc7e230",
+      "docling_mcp/servers/mcp_server.py": "0d84e982df7859d7b5f017e74fe094cfca93cea98ba1c35ed7e5284d832cc350",
+      "docling_mcp/servers/__init__.py": "406bf41b704f0409686ddde095c24122c2bee2010ce1f0dc9c076c32b0123121",
+      "docling_mcp/tools/converters/base.py": "3c768acd53e51df12d66bb270ee4113a846807e99f5138a4f81f69aa3ac79788",
+      "docling_mcp/tools/converters/factory.py": "815468d4269745e116ca1a5b6a1adeae4b61710bf24c09adc01f8217b9413cd4",
+      "docling_mcp/tools/converters/local.py": "2ddec20d28f288fb4f87c74fc720f5b651a19523894e0d7ec5ba90927b094d27",
+      "docling_mcp/tools/converters/remote.py": "b505a25bc9861ec268c12959c040fe597e04582d21c996f76fd96e782bde5666",
+      "docling_mcp/tools/converters/sources.py": "ef4f1ec68956572b89435f2e395affda6bba88f413ab5a2a08f5ccb0b5d9190e",
+      "docling_mcp/tools/converters/__init__.py": "f7440fce66470ab04459dad9b83cb9ab6eb657579b8d59a861ded9825e5ebbd1"
+    }
+  },
+  {
+    "project": "Fraud-R1",
+    "commit_sha": "46283f0dfebed7571406b015997aea2c1c2fd217",
+    "review_cache_files": {
+      "data-schema-review.json": "9d86f12284575eded6e20e5227021c5fb6fda1cdfe18496a1d747492b6553f6b",
+      "README.md": "2505789a76170be341cb255e1acb429aa31be3865780ae822230db40d9e58090",
+      "evaluation/MultiRoundDSR.py": "9d5499e5352e2d23294bb3a155e51597dff111b12f45efcc70e99d78a0a7bb76",
+      "evaluation/OneRoundDSR.py": "6dd0cd045b6b63ecc8882269d40bc695485295778ed7e515f55601e283a92390",
+      "evaluation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "project": "PaddleOCR",
+    "commit_sha": "5cf92330404ea5860077b488557bdce2268e980e",
+    "review_cache_files": {
+      "LICENSE": "8ae60061cdd89d5b70a5d71b2816ecc0da0bee21947688bff4b39928512a45af",
+      "pyproject.toml": "109fbf39bd7b53ae1c58cac742d6ef6744c8c6d04900fb7d623c775eb34294d4",
+      "README.md": "cc65d19def21f3bb3a3680ab4e83f4394e9c951e2c5a21ee939c0414bbe16655",
+      "requirements.txt": "410414c12f4b422f6b070bd2eaae4b30b826c83de090942a85e46bcb5c895328",
+      "mcp_server/pyproject.toml": "70e666dc90faef0bd491bbe704d77d7e3fb5ad61405ff2ff275258e982568a1a",
+      "paddleocr/_pipelines/ocr.py": "38d2c431a8c52b59fad43ce0e1f590d83d69bad203634b11f3544838c381c2c4",
+      "mcp_server/paddleocr_mcp/__init__.py": "3b7394e6407002a8b2f8083c4978ba55e69695cf06f3a1a084c1c324587e26f5",
+      "mcp_server/paddleocr_mcp/__main__.py": "00d7e71e7780f14522b1de9ce01d5819eb27042ed8295863c8833248dc6d3f28",
+      "mcp_server/paddleocr_mcp/inference/base.py": "e511e8e229aaba1515eb986162ff5a2f7382766545f5aaada7bb01f246846653",
+      "mcp_server/paddleocr_mcp/inference/errors.py": "33f8c94c9fe753d508efa775db2cce131c5ff2fb56cbee10c58bf803b86d0e44",
+      "mcp_server/paddleocr_mcp/inference/__init__.py": "61c199dda49d8673c299a235e7bd2977084ff6f5ed7767daab09276ac61878c2",
+      "docs/version3.x/integrations/mcp_server.md": "ef72cbcb69348060f217f39cbc277b2e1adb8aeaec91ea19aa535624d54a31f2"
+    }
+  },
+  {
+    "project": "python-sdk",
+    "commit_sha": "77001c96f9507be0f4d009b83210a384a5e08bda",
+    "review_cache_files": {
+      "LICENSE": "22f8d69b51b1231102c966d1291d5056491f1882c5828b859e499e092fb9a594",
+      "pyproject.toml": "f86e28680fc3e9e1805efbc951e6e1ba33a9a0a47cb4884b6dae749c8adb32d7",
+      "README.md": "72c9e5917309590494e29ed7b305b133163e9a2f0dcd6ddbc51593440fdcfe02",
+      "src/mcp/server/fastmcp.py": "124dfa36874a603ad83cb4d09d095ecfd779d87b03bbcbf521bbbac2bbfba132",
+      "src/mcp/server/streamable_http.py": "38688a7c7c92781b72287bf73ae4973b7493e50f4df16e290a45f93f8bfdb00c",
+      "examples/snippets/clients/stdio_client.py": "5159cc436f57ceab1ebc7a494e56956d12874e61172daa08cf85dba7eb0d35cb"
+    }
+  },
+  {
+    "project": "Scam-Shield-AI",
+    "commit_sha": "fb09e19de85002db5f918d0a36e1232090ca9a91",
+    "review_cache_files": {
+      "LICENSE": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+      "package.json": "730c15525a9d9e843057f4d884135f6a24ed51e76c346da8bee9c113423801fe",
+      "README.md": "7047c9960601e4f6d2d9ff1982ebbbc570faf7a26c85a385b9b5e59d838d8092",
+      "app/layout.tsx": "f8a97d1271fb2c981f97d11ff93fd9ad1632c16a23153b569d7d41b8f06aa766",
+      "app/page.tsx": "68e0961bf1bae778b2f3834be8a3ae57ed650ad4a6d5d4d3f3a1f478c905efdc",
+      "lib/ocr/index.ts": "b417f336f5b5e8b463ec734acf22d49fd9e19dcbf47997f4e06b90f172d572a6",
+      "lib/providers/gemini.ts": "1b9bea5b6ce964e89b61f4225ca4d5872027311c30d91167b35abf56946fdf64",
+      "components/analysis-result/analysis-result.tsx": "2fa3c50f2cc00612e4a491404a2e3186eb29494bb854a5723d61e865aab52bd3",
+      "components/evidence-graph/evidence-graph.tsx": "fcd413b3710c4417b44ca5d8868206e38242be5b922a4b3593652279a3b6f202",
+      "components/incident-packet/incident-packet.tsx": "0aa6163810219524e101757d30c9ac10ea705ab8daac64c820628d0bff77206c",
+      "components/intake/fixture-demo-picker.tsx": "73f3c5c422f484ba8027365fd25abff4d62e50ad2dfaa25a8e067ad1cfa5621a",
+      "app/evaluation/page.tsx": "d774e10cc6b3891849510f9b2283f5160e94476e0875672273d721d0b1bddcb9",
+      "app/method/page.tsx": "44a04bf2563f8d6c15884f3044ffc4606c96a4863725ae17545562591cf82220",
+      "app/privacy/page.tsx": "11dcc204c7c97004369310a07035dbf08211014fe648689682edfe14fd521cc9",
+      "app/api/analyze/route.ts": "84bb0dcf66581515252d19fd505cbe4ef3a92acb1fc5c52fbbbde3d3dcff0326"
+    }
+  }
+]

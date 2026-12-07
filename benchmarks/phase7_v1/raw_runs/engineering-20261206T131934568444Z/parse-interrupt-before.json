@@ -1,0 +1,76 @@
+{
+  "job_id": "ed8fbb30-b92c-4248-b37f-ebdb6956e216",
+  "status": "processing",
+  "checkpoint": {},
+  "trace_id": "0c8eada3-d6f4-47cd-84f0-9904c12f2337",
+  "invocations": [],
+  "evidence": [],
+  "spans": [
+    {
+      "id": 1,
+      "span_id": "5af96195-9f0e-42d9-8cf7-84396b050cfd",
+      "parent_span_id": null,
+      "metadata": {},
+      "trace_id": 1,
+      "span_type": "tool",
+      "name": "parse_request",
+      "status": "running",
+      "started_at": "2026-12-06 13:20:17.004824+00:00",
+      "ended_at": null,
+      "duration_ms": 0,
+      "input": {
+        "count": 1
+      },
+      "output": "",
+      "model": "",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "error": "",
+      "order": 0
+    },
+    {
+      "id": 2,
+      "span_id": "cd30e542-5be0-4ca0-9b3b-1c5cf5f60f0a",
+      "parent_span_id": "5af96195-9f0e-42d9-8cf7-84396b050cfd",
+      "metadata": {},
+      "trace_id": 1,
+      "span_type": "tool",
+      "name": "artifact_validation",
+      "status": "success",
+      "started_at": "2026-12-06 13:20:17.004824+00:00",
+      "ended_at": "2026-12-06 13:20:18.116967+00:00",
+      "duration_ms": 1112,
+      "input": {
+        "count": 1
+      },
+      "output": "Size, MIME, structure checked before storage.",
+      "model": "",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "error": "",
+      "order": 1
+    },
+    {
+      "id": 3,
+      "span_id": "77974a8d-8da2-42d5-bc0e-dd3a9141b269",
+      "parent_span_id": "5af96195-9f0e-42d9-8cf7-84396b050cfd",
+      "metadata": {},
+      "trace_id": 1,
+      "span_type": "tool",
+      "name": "artifact_parsing",
+      "status": "running",
+      "started_at": "2026-12-06 13:20:51.693561+00:00",
+      "ended_at": null,
+      "duration_ms": 0,
+      "input": {
+        "count": 1
+      },
+      "output": "",
+      "model": "",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "error": "",
+      "order": 1
+    }
+  ]
+}

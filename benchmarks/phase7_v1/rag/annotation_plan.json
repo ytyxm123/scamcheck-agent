@@ -1,0 +1,23 @@
+{
+  "version": "phase7_v1",
+  "human_reviewed_queries": 0,
+  "metrics": {"recall_at_5": null, "recall_at_10": null, "mrr_at_10": null, "ndcg_at_10": null, "reranker_before_after": null},
+  "reason": "No independent human-reviewed relevance labels; only 3 authored source summaries. Reranker not installed.",
+  "protocol": ["Freeze corpus hash and source versions", "Recruitment-fee, identity-check, mixed-context and out-of-domain queries", "Two reviewers independently assign 0 irrelevant / 1 contextual / 2 directly useful", "Adjudicate disagreements and preserve both original annotations", "Group paraphrases by scenario; hold out scenario families", "Include empty-gold queries and score their abstention separately", "Use unchanged frozen labels; never label from model ranking"],
+  "queries": [
+    {"query_id":"RQ-01","query":"入职前交培训费，应该核实什么？","status":"pending","relevance":null},
+    {"query_id":"RQ-02","query":"招聘人员和收款培训机构不是同一个主体","status":"pending","relevance":null},
+    {"query_id":"RQ-03","query":"招聘广告承诺包就业是否可信？","status":"pending","relevance":null},
+    {"query_id":"RQ-04","query":"如何保留招聘聊天和合同中的矛盾？","status":"pending","relevance":null},
+    {"query_id":"RQ-05","query":"企业证照存在就说明招聘可靠吗？","status":"pending","relevance":null},
+    {"query_id":"RQ-06","query":"银行卡验证码能告诉客服吗？","status":"pending","relevance":null},
+    {"query_id":"RQ-07","query":"如何核验退款网站？","status":"pending","relevance":null},
+    {"query_id":"RQ-08","query":"郑州天气预报","status":"pending","relevance":null}
+  ],
+  "formulae": {
+    "Recall@k":"relevant IDs in top-k / all gold relevant IDs; only nonempty gold queries",
+    "MRR@10":"mean reciprocal first relevant rank <=10, otherwise 0; nonempty gold queries",
+    "NDCG@10":"sum((2^grade-1)/log2(rank+1)) / ideal DCG@10; gold graded queries with IDCG>0",
+    "empty_gold":"report abstention rate separately; never count as Recall=1"
+  }
+}

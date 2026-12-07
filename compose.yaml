@@ -1,0 +1,62 @@
+name: aifriends
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: deploy/docker/Dockerfile.backend
+    env_file:
+      - ${AIFRIENDS_ENV_FILE:-./deploy/docker/.env}
+    environment:
+      DJANGO_SETTINGS_MODULE: backend.settings
+      DJANGO_DATABASE_PATH: /data/db.sqlite3
+      DJANGO_MEDIA_ROOT: /app/media
+      DJANGO_MEDIA_URL: /media/
+      DJANGO_STATIC_ROOT: /app/staticfiles
+      KNOWLEDGE_STORAGE_PATH: /app/knowledge
+      HOME: /home/app
+      UV_CACHE_DIR: /data/cache/uv
+      npm_config_cache: /data/cache/npm
+    volumes:
+      - database:/data
+      - media:/app/media
+      - knowledge:/app/knowledge
+      - staticfiles:/app/staticfiles
+    expose:
+      - "8000"
+    init: true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "/app/deploy/docker/healthcheck.py"]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      dockerfile: deploy/docker/Dockerfile.web
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-}
+        VITE_VAD_BASE_URL: /vad/
+    ports:
+      - "${HTTP_BIND_ADDRESS:-127.0.0.1}:${HTTP_PORT:-8080}:80"
+    volumes:
+      - media:/srv/media:ro
+      - staticfiles:/srv/static:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  database:
+  media:
+  knowledge:
+  staticfiles:

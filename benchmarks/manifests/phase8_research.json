@@ -1,0 +1,178 @@
+[
+  {
+    "repo": "kaustpradalab/Fraud-R1",
+    "revision": "main",
+    "path": "README.md",
+    "url": "https://raw.githubusercontent.com/kaustpradalab/Fraud-R1/main/README.md",
+    "status": 200,
+    "sha256": "50f565d6ea6a91a4ddff048a69f7678b7bbff342ee596a1655f676d23c07021d"
+  },
+  {
+    "repo": "kaustpradalab/Fraud-R1",
+    "revision": "main",
+    "path": "evaluation/OneRoundDSR.py",
+    "url": "https://raw.githubusercontent.com/kaustpradalab/Fraud-R1/main/evaluation/OneRoundDSR.py",
+    "status": 200,
+    "sha256": "408fa9ef9db72a7dba9a24f0a7fe936822372fcdb2158fa84f6e6609efdbec8e"
+  },
+  {
+    "repo": "kaustpradalab/Fraud-R1",
+    "revision": "main",
+    "path": "evaluation/MultiRoundDSR.py",
+    "url": "https://raw.githubusercontent.com/kaustpradalab/Fraud-R1/main/evaluation/MultiRoundDSR.py",
+    "status": 200,
+    "sha256": "102df9dfdaae68e0fbda3ea33283b9f4e90d790d57a9aa87231b08ca1a8abaf9"
+  },
+  {
+    "repo": "Yuliang-Liu/MultimodalOCR",
+    "revision": "main",
+    "path": "LICENSE.txt",
+    "url": "https://raw.githubusercontent.com/Yuliang-Liu/MultimodalOCR/main/LICENSE.txt",
+    "status": 200,
+    "sha256": "3aac928dc1d29af861e9619a69a0032a9650a05750a8fb7af145d4a3f1a3655b"
+  },
+  {
+    "repo": "Yuliang-Liu/MultimodalOCR",
+    "revision": "main",
+    "path": "OCRBench/README.md",
+    "url": "https://raw.githubusercontent.com/Yuliang-Liu/MultimodalOCR/main/OCRBench/README.md",
+    "status": 200,
+    "sha256": "de9300646882c58fa1067f593f4237ed9d4e85cc73501448ad6739c3ecef3aa9"
+  },
+  {
+    "repo": "Yuliang-Liu/MultimodalOCR",
+    "revision": "main",
+    "path": "OCRBench/OCRBench.json",
+    "url": "https://raw.githubusercontent.com/Yuliang-Liu/MultimodalOCR/main/OCRBench/OCRBench.json",
+    "status": 404,
+    "sha256": "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed"
+  },
+  {
+    "repo": "Yuliang-Liu/MultimodalOCR",
+    "revision": "main",
+    "path": "OCRBench/scripts/eval.py",
+    "url": "https://raw.githubusercontent.com/Yuliang-Liu/MultimodalOCR/main/OCRBench/scripts/eval.py",
+    "status": 404,
+    "sha256": "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed"
+  },
+  {
+    "repo": "opendatalab/OmniDocBench",
+    "revision": "main",
+    "path": "LICENSE",
+    "url": "https://raw.githubusercontent.com/opendatalab/OmniDocBench/main/LICENSE",
+    "status": 200,
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+    "repo": "opendatalab/OmniDocBench",
+    "revision": "main",
+    "path": "README.md",
+    "url": "https://raw.githubusercontent.com/opendatalab/OmniDocBench/main/README.md",
+    "status": 200,
+    "sha256": "09a4228bd6af5420209507202255766173bbc05b9a85dc40942b612cb572e305"
+  },
+  {
+    "repo": "opendatalab/OmniDocBench",
+    "revision": "main",
+    "path": "src/metrics/cal_metric.py",
+    "url": "https://raw.githubusercontent.com/opendatalab/OmniDocBench/main/src/metrics/cal_metric.py",
+    "status": 200,
+    "sha256": "8cad72aa277581f7c2b63e7fc22ca4992992f407be2933353e66268b1b79246b"
+  },
+  {
+    "repo": "opendatalab/OmniDocBench",
+    "revision": "main",
+    "path": "src/dataset/end2end_dataset.py",
+    "url": "https://raw.githubusercontent.com/opendatalab/OmniDocBench/main/src/dataset/end2end_dataset.py",
+    "status": 200,
+    "sha256": "1f6c0fadf3ddc48d0f5e5a7f54a884f7604cadb6c69b1360ef6c729f036f1d0c"
+  },
+  {
+    "repo": "beir-cellar/beir",
+    "revision": "main",
+    "path": "LICENSE",
+    "url": "https://raw.githubusercontent.com/beir-cellar/beir/main/LICENSE",
+    "status": 200,
+    "sha256": "d4c454f2506fb94fd17f71498fd66177546a570676cbe85b48a64a9e98596794"
+  },
+  {
+    "repo": "beir-cellar/beir",
+    "revision": "main",
+    "path": "README.md",
+    "url": "https://raw.githubusercontent.com/beir-cellar/beir/main/README.md",
+    "status": 200,
+    "sha256": "d030c5374d29194e6c23ded13314dc6964b253c137cbcf606765a4222f4bc4e1"
+  },
+  {
+    "repo": "beir-cellar/beir",
+    "revision": "main",
+    "path": "beir/retrieval/evaluation.py",
+    "url": "https://raw.githubusercontent.com/beir-cellar/beir/main/beir/retrieval/evaluation.py",
+    "status": 200,
+    "sha256": "f346bd20f258e552895e438257e3cc91308b65e0b1ee6c09422e987084bc3bd0"
+  },
+  {
+    "repo": "beir-cellar/beir",
+    "revision": "main",
+    "path": "beir/retrieval/custom_metrics.py",
+    "url": "https://raw.githubusercontent.com/beir-cellar/beir/main/beir/retrieval/custom_metrics.py",
+    "status": 200,
+    "sha256": "3b315c1473115dc4e41d3038423fe5f1963868c3b9c92d5386839bde33472157"
+  },
+  {
+    "repo": "vibrantlabsai/ragas",
+    "revision": "main",
+    "path": "LICENSE",
+    "url": "https://raw.githubusercontent.com/vibrantlabsai/ragas/main/LICENSE",
+    "status": 200,
+    "sha256": "664b930830f291c2936ab30bcd6ef9ca6c9c7384cc475ae0c526156a27d5a6c6"
+  },
+  {
+    "repo": "vibrantlabsai/ragas",
+    "revision": "main",
+    "path": "README.md",
+    "url": "https://raw.githubusercontent.com/vibrantlabsai/ragas/main/README.md",
+    "status": 200,
+    "sha256": "af20b2258507b12bf930e897b63ee5bb87aac4a4696da078ea5a3c29addb6db7"
+  },
+  {
+    "repo": "vibrantlabsai/ragas",
+    "revision": "main",
+    "path": "src/ragas/metrics/_context_precision.py",
+    "url": "https://raw.githubusercontent.com/vibrantlabsai/ragas/main/src/ragas/metrics/_context_precision.py",
+    "status": 200,
+    "sha256": "baaf3981986602754ccbaef2936b6ac8e6d6551cab86477e64170683d74a4716"
+  },
+  {
+    "repo": "vibrantlabsai/ragas",
+    "revision": "main",
+    "path": "src/ragas/metrics/_context_recall.py",
+    "url": "https://raw.githubusercontent.com/vibrantlabsai/ragas/main/src/ragas/metrics/_context_recall.py",
+    "status": 200,
+    "sha256": "154a260678839c3f3d7dcf15f38820e36a3514b492245fdc899e93b946554ada"
+  },
+  {
+    "repo": "Yuliang-Liu/MultimodalOCR",
+    "revision": "main_unresolved_git_network_failure",
+    "path": "OCRBench/example.py",
+    "url": "https://raw.githubusercontent.com/Yuliang-Liu/MultimodalOCR/main/OCRBench/example.py",
+    "status": 200,
+    "sha256": "70194609de34d25e89b9c3b397e854729027d28b8a28d25670cdcf90a6f738cf"
+  },
+  {
+    "repo": "Yuliang-Liu/MultimodalOCR",
+    "revision": "main_unresolved_git_network_failure",
+    "path": "OCRBench/scripts/monkey.py",
+    "url": "https://raw.githubusercontent.com/Yuliang-Liu/MultimodalOCR/main/OCRBench/scripts/monkey.py",
+    "status": 200,
+    "sha256": "757110736e27df1b8da392c6a311aea1c734af887b9b562bcbd2bf14e1c1c2d0"
+  },
+  {
+    "repo": "opendatalab/OmniDocBench",
+    "revision": "main_unresolved_git_network_failure",
+    "path": "src/metrics/table_metric.py",
+    "url": "https://raw.githubusercontent.com/opendatalab/OmniDocBench/main/src/metrics/table_metric.py",
+    "status": 200,
+    "sha256": "5694f070d87ffb0a919b326ec293abb70fd9eae00b3a1dc00983dd4e8b20216e"
+  }
+]

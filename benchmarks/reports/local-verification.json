@@ -1,0 +1,233 @@
+{
+  "created_at": "2026-12-06T12:38:14.522185+00:00",
+  "scope": "local foundation release; not public benchmark",
+  "original_source": {
+    "files_checked": 236,
+    "changed": []
+  },
+  "backend": {
+    "discovered": 156,
+    "passed": 154,
+    "skipped": 2,
+    "new_scamcheck_tests": 40
+  },
+  "frontend": {
+    "passed": 10,
+    "new_scamcheck_tests": 6,
+    "type_check": "passed",
+    "production_build": "passed"
+  },
+  "real_integration": {
+    "case_id": "cb9fa597-4fe9-478c-9359-5bf735d42f75",
+    "source": "author-created synthetic recruitment scenario",
+    "record_file": ".run\\integration\\run-20261206T123444998581Z\\result.json",
+    "record_sha256": "a25f1db1460715852020531031dac6b81fff1f8e3e32cde6cd49c90d8e4d85e8",
+    "parsers": {
+      "recruitment.png": {
+        "segments": 1,
+        "engine": "PaddleOCR official MCP + CPU compatibility shim / PP-OCRv5 mobile",
+        "duration_ms": 14891,
+        "status": "completed",
+        "text": "测试招聘通知：入职前要求先交培训费3000元。",
+        "mcp_fallback": null,
+        "source_locations": [
+          {
+            "page_number": 1,
+            "bounding_box": [
+              [
+                30,
+                79
+              ],
+              [
+                857,
+                79
+              ],
+              [
+                857,
+                120
+              ],
+              [
+                30,
+                120
+              ]
+            ],
+            "extraction_confidence": 1.0
+          }
+        ],
+        "elapsed_seconds": 14.903
+      },
+      "recruitment.pdf": {
+        "segments": 1,
+        "engine": "Docling local CPU",
+        "duration_ms": 14485,
+        "status": "completed",
+        "text": "测试招聘通知：入职前要求先交培训费3000元。 仅供测试，不是真实诈骗案例。",
+        "mcp_fallback": null,
+        "source_locations": [
+          {
+            "page_number": 1,
+            "bounding_box": {
+              "l": 30.0,
+              "t": 761.3452155,
+              "r": 350.1855479999999,
+              "b": 711.4593098577533,
+              "coord_origin": "BOTTOMLEFT"
+            },
+            "extraction_confidence": null
+          }
+        ],
+        "elapsed_seconds": 15.675
+      },
+      "recruitment.docx": {
+        "segments": 3,
+        "engine": "Docling local CPU",
+        "duration_ms": 5843,
+        "status": "completed",
+        "text": "测试招聘通知\n测试招聘通知：入职前要求先交培训费3000元。\n资料仅供软件测试，所有情景均为人工构造。",
+        "mcp_fallback": null,
+        "source_locations": [
+          {
+            "page_number": null,
+            "bounding_box": null,
+            "extraction_confidence": null
+          },
+          {
+            "page_number": null,
+            "bounding_box": null,
+            "extraction_confidence": null
+          },
+          {
+            "page_number": null,
+            "bounding_box": null,
+            "extraction_confidence": null
+          }
+        ],
+        "elapsed_seconds": 6.674
+      }
+    },
+    "mcp_tool_count": 5,
+    "mcp_statuses": {
+      "domain_similarity_check": {
+        "status": "completed",
+        "protocol_status": "completed",
+        "error": null
+      },
+      "dns_lookup": {
+        "status": "completed",
+        "protocol_status": "completed",
+        "error": null
+      },
+      "tls_certificate_inspect": {
+        "status": "unknown",
+        "protocol_status": "completed",
+        "error": "SSLCertVerificationError"
+      },
+      "rdap_lookup": {
+        "status": "completed",
+        "protocol_status": "completed",
+        "error": null
+      },
+      "qr_payload_decode": {
+        "status": "completed",
+        "protocol_status": "completed",
+        "error": null
+      }
+    },
+    "live_existing_model_used": true,
+    "execution_mode": "llm_tool_planning",
+    "trace_id": "46e630f4-1899-4968-a798-c152cf34ee78",
+    "memory_reloaded": true
+  },
+  "ocr_single_fixture": {
+    "character_errors": 0,
+    "reference_characters": 23,
+    "cer": 0.0,
+    "generalization_claim": false
+  },
+  "additional_parser_probes": {
+    "scanned": {
+      "status": "completed",
+      "engine": "Docling local CPU",
+      "segments": 1,
+      "duration_ms": 21782
+    },
+    "pptx": {
+      "status": "completed",
+      "engine": "Docling local CPU",
+      "segments": 2,
+      "duration_ms": 5828
+    },
+    "xlsx": {
+      "status": "completed",
+      "engine": "Docling local CPU",
+      "segments": 1,
+      "duration_ms": 5764
+    },
+    "eml": {
+      "status": "completed",
+      "engine": "stdlib email/text",
+      "segments": 1,
+      "duration_ms": 77
+    },
+    "txt": {
+      "status": "completed",
+      "engine": "stdlib email/text",
+      "segments": 1,
+      "duration_ms": 93
+    },
+    "md": {
+      "status": "completed",
+      "engine": "stdlib email/text",
+      "segments": 1,
+      "duration_ms": 93
+    },
+    "csv": {
+      "status": "completed",
+      "engine": "stdlib email/text",
+      "segments": 1,
+      "duration_ms": 93
+    }
+  },
+  "hardware": {
+    "platform": "win32",
+    "physical_cpus": 8,
+    "machine_ram_gb": 15.2,
+    "runs": [
+      {
+        "fixture": "recruitment.png",
+        "exit_code": 0,
+        "elapsed_seconds": 11.093,
+        "peak_process_tree_rss_mb": 537.8
+      },
+      {
+        "fixture": "recruitment.pdf",
+        "exit_code": 0,
+        "elapsed_seconds": 19.024,
+        "peak_process_tree_rss_mb": 1015.1
+      }
+    ],
+    "note": "Single author-generated fixture, CPU, cached model files; no concurrency benchmark."
+  },
+  "rag": {
+    "documents": 3,
+    "lancedb_dimensions": 1024,
+    "retrieval": "BM25 + existing embeddings + LanceDB + RRF",
+    "learned_reranker_available": false
+  },
+  "public_benchmarks_run": [],
+  "private_configuration_printed": false,
+  "old_city_trip_directory": {
+    "exists": true,
+    "deletion": "automatic tool safety review rejected; blocked by policy; no bypass"
+  },
+  "unimplemented": [
+    "formal Fraud-R1/OCRBench/OmniDocBench runs",
+    "broad held-out risk dataset",
+    "learned reranker",
+    "calibrated medium/low risk",
+    "user preference API/UI",
+    "production cloud deployment",
+    "strong OS sandbox",
+    "complete Unicode brand-domain attribution"
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "ocr_aligned_blocks": [
+    {
+      "sample_id": "PPT_8076_MEYER_Chapter_2_-_Language_Change_page_012.png-box_id_0-0.5",
+      "language": "english",
+      "scale": 0.5,
+      "metrics": {
+        "character_edits": 0,
+        "reference_characters": 83,
+        "word_edits": 0,
+        "reference_words": 12,
+        "cer": 0.0,
+        "wer_whitespace": 0.0
+      },
+      "elapsed_ms": 9392.298400000072,
+      "status": "completed"
+    },
+    {
+      "sample_id": "book_zh_CNASGL0262018_extracted_page_82.png-1-0.5",
+      "language": "simplified_chinese",
+      "scale": 0.5,
+      "metrics": {
+        "character_edits": 25,
+        "reference_characters": 46,
+        "word_edits": 9,
+        "reference_words": 9,
+        "cer": 0.5434782608695652,
+        "wer_whitespace": 1.0
+      },
+      "elapsed_ms": 9406.260699999963,
+      "status": "completed"
+    },
+    {
+      "sample_id": "book_zh_CNASGL0262018_extracted_page_82.png-1-1",
+      "language": "simplified_chinese",
+      "scale": 1,
+      "metrics": {
+        "character_edits": 8,
+        "reference_characters": 46,
+        "word_edits": 8,
+        "reference_words": 9,
+        "cer": 0.17391304347826086,
+        "wer_whitespace": 0.8888888888888888
+      },
+      "elapsed_ms": 24627.11319999994,
+      "status": "completed"
+    },
+    {
+      "sample_id": "PPT_8076_MEYER_Chapter_2_-_Language_Change_page_012.png-box_id_0-1",
+      "language": "english",
+      "scale": 1,
+      "metrics": {
+        "character_edits": 0,
+        "reference_characters": 83,
+        "word_edits": 0,
+        "reference_words": 12,
+        "cer": 0.0,
+        "wer_whitespace": 0.0
+      },
+      "elapsed_ms": 9571.412499999951,
+      "status": "completed"
+    }
+  ],
+  "document_diagnostics": [
+    {
+      "sample_id": "book_zh_CNASGL0262018_extracted_page_82.png",
+      "engine": "docling",
+      "language": "simplified_chinese",
+      "status": "completed",
+      "elapsed_ms": 25244,
+      "gold_tables": 1,
+      "predicted_table_blocks": 0,
+      "structure_scores": {
+        "TEDS": null,
+        "reading_order_accuracy": null,
+        "bbox_accuracy": null
+      }
+    },
+    {
+      "sample_id": "PPT_8076_MEYER_Chapter_2_-_Language_Change_page_012.png",
+      "engine": "paddle",
+      "language": "english",
+      "status": "completed",
+      "elapsed_ms": 14772,
+      "gold_tables": 1,
+      "predicted_table_blocks": 0,
+      "structure_scores": {
+        "TEDS": null,
+        "reading_order_accuracy": null,
+        "bbox_accuracy": null
+      }
+    },
+    {
+      "sample_id": "book_zh_CNASGL0262018_extracted_page_82.png",
+      "engine": "paddle",
+      "language": "simplified_chinese",
+      "status": "completed",
+      "elapsed_ms": 40913,
+      "gold_tables": 1,
+      "predicted_table_blocks": 0,
+      "structure_scores": {
+        "TEDS": null,
+        "reading_order_accuracy": null,
+        "bbox_accuracy": null
+      }
+    },
+    {
+      "sample_id": "PPT_8076_MEYER_Chapter_2_-_Language_Change_page_012.png",
+      "engine": "docling",
+      "language": "english",
+      "status": "completed",
+      "elapsed_ms": 24614,
+      "gold_tables": 1,
+      "predicted_table_blocks": 1,
+      "structure_scores": {
+        "TEDS": null,
+        "reading_order_accuracy": null,
+        "bbox_accuracy": null
+      }
+    }
+  ],
+  "rag": {
+    "A": {
+      "queries": 8,
+      "mean_elapsed_ms": 419.9377125000012,
+      "test_metrics": null,
+      "human_confirmed_queries": 0
+    },
+    "B": {
+      "queries": 8,
+      "mean_elapsed_ms": 0.2239750000114782,
+      "test_metrics": null,
+      "human_confirmed_queries": 0
+    },
+    "C": {
+      "queries": 8,
+      "mean_elapsed_ms": 420.1757624999942,
+      "test_metrics": null,
+      "human_confirmed_queries": 0
+    }
+  },
+  "D": {
+    "status": "not_run",
+    "reason": "no verified configured reranker"
+  },
+  "human_confirmed_queries": 0,
+  "input_manifest_frozen": true,
+  "gold_frozen": false,
+  "fraud_r1": {
+    "experiment_id": "fraud-r1-20261206T140933264648Z-208e2466",
+    "ended_at": "2026-12-06T14:09:33.420383+00:00",
+    "status": "blocked_permissions",
+    "sample_count": 0,
+    "Macro_F1": null,
+    "DSR": null,
+    "DFR": null,
+    "unknown_handling_accuracy": null,
+    "dangerous_advice_rate": null
+  },
+  "engineering": {
+    "experiment_id": "engineering-rescore-20261206T140932699593Z-780f0356",
+    "ended_at": "2026-12-06T14:09:32.973749+00:00",
+    "metrics": {
+      "mcp_dispatch_completed": {
+        "numerator": 18,
+        "denominator": 29,
+        "value": 0.6206896551724138
+      },
+      "mcp_span_coverage": {
+        "numerator": 29,
+        "denominator": 29,
+        "value": 1.0
+      },
+      "internal_span_coverage": {
+        "numerator": 90,
+        "denominator": 90,
+        "value": 1.0
+      },
+      "tool_selection_accuracy": null,
+      "argument_semantic_accuracy": null,
+      "citation_semantic_accuracy": null,
+      "reason": "No independent human labels for semantic tool selection/argument or citation entailment; schema/ID consistency not semantic accuracy",
+      "citation_id_exists_same_case": {
+        "numerator": 96,
+        "denominator": 96,
+        "value": 1.0
+      }
+    },
+    "notes": "includes real live/probe and explicitly synthetic injected faults; do not pool as public tool quality accuracy",
+    "memory_records": 3
+  },
+  "tests": {
+    "discovered": 201,
+    "passed": 199,
+    "skipped": 2,
+    "frontend_passed": 12,
+    "build_passed": true,
+    "new_tests": 18
+  },
+  "original_protection": {
+    "original_total": 236,
+    "unchanged": 236
+  },
+  "experiments": [
+    {
+      "experiment_id": "engineering-rescore-20261206T140932699593Z-780f0356",
+      "config_sha256": "dc5cc04da7c8b0ccb35ea1fd3ebff75247494ef5434d3d0613e626b319f322e5",
+      "summary_sha256": "f84f3b1b77c06f190fd8008b6d8032f37eebc30a4bc897be671c8d6aec0a3631"
+    },
+    {
+      "experiment_id": "fraud-r1-20261206T140933264648Z-208e2466",
+      "config_sha256": "c521e37436780c90dcb8c2b6a01c0c655d396d90533fdb00de77538b47ed8de9",
+      "summary_sha256": "adb5e592aef282fe7aba49e009ffd305b487e7a0332e23d7c504867389615816"
+    },
+    {
+      "experiment_id": "ocr-crops-20261206T140828550419Z-6e7b4f86",
+      "config_sha256": "44d965872d01c922a7c17e05c4c82e70e810ec4a4c605b8374af1badf78737b8",
+      "summary_sha256": "c12609019c58252edb2c1626fd3e63366e8a9a1f4b8f01af87628deffa2f3302"
+    },
+    {
+      "experiment_id": "omnidoc-pilot-20261206T140613395587Z-2fc51c77",
+      "config_sha256": "46dd8d2f21e3a82d747c28d950ed08c0101de367d421ed3bf61a37391ce8a6a5",
+      "summary_sha256": "f1aca8c1d7067678c7d24ed52841a9db91a384a791657e53f660832fd71fe4ae"
+    },
+    {
+      "experiment_id": "rag-pilot-20261206T140742805590Z-252e5f96",
+      "config_sha256": "74e152ca1bfde1626bf45f98177dc150e035fa0b2ca2b346efaba5d055766df7",
+      "summary_sha256": "e00176c410f7868548888b9c583cae93ad2e3bc992525ef2214d57f71534480d"
+    }
+  ]
+}

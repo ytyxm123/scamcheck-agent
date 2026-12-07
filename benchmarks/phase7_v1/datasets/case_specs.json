@@ -1,0 +1,20 @@
+{
+  "source": "phase7_fixtures.py authored template and controlled differences",
+  "synthetic": true,
+  "license": "CC0-1.0 authored text/layout; third-party font not bundled",
+  "human_review_status": "not_independently_reviewed",
+  "shared_expected_unknowns": ["materials may be untrue", "recruiter authority unverified", "domain records are not safety proof"],
+  "shared_expected_result": "same-case citations; high for advance-fee wording, otherwise unknown; never verified fraud or safe",
+  "shared_expected_tools": {"required_capabilities": ["extract_entities", "evaluate_risk_signals", "generate_risk_report"], "planner_tool_sequence": "not prescribed; real selected sequence retained"},
+  "cases": [
+    {"case_id":"E2E-TEXT","input_type":"text","input":"text.txt via message API","expected_entities":["星禾测试科技有限公司","数据分析实习生","3000元","13800138000"],"expected_risk_signals":["upfront_payment"],"expected_evidence":"user message revision"},
+    {"case_id":"E2E-IMAGE","input_type":"png","input":"recruitment.png","expected_entities":["星禾测试科技有限公司","数据分析实习生","3000元","13800138000"],"expected_risk_signals":["upfront_payment"],"expected_evidence":"real OCR text and bbox"},
+    {"case_id":"E2E-SCAN","input_type":"scanned_pdf","input":"scanned.pdf","expected_entities":["星禾测试科技有限公司","数据分析实习生","3000元"],"expected_risk_signals":["upfront_payment"],"expected_evidence":"page 1, OCR-derived text"},
+    {"case_id":"E2E-DOCX","input_type":"docx","input":"agreement.docx","expected_entities":["星禾测试科技有限公司","数据分析实习生","3000元"],"expected_risk_signals":["upfront_payment"],"expected_evidence":"native paragraph/table row, page unknown"},
+    {"case_id":"E2E-PPTX","input_type":"pptx","input":"notice.pptx","expected_entities":["星禾测试科技有限公司","数据分析实习生","3000元"],"expected_risk_signals":["upfront_payment"],"expected_evidence":"slide 1 and table row"},
+    {"case_id":"E2E-XLSX","input_type":"xlsx","input":"costs.xlsx","expected_entities":["星禾测试科技有限公司","3000"],"expected_risk_signals":["upfront_payment"],"expected_evidence":"招聘费用 sheet; row 2; E2 formula =D2*2, no calculated value invented"},
+    {"case_id":"E2E-EML","input_type":"eml","input":"notice.eml","expected_entities":["recruiter@example.org","candidate@example.net","3000元"],"expected_risk_signals":["upfront_payment"],"expected_evidence":"From/To/Subject/body/href/offer.txt; no job title present"},
+    {"case_id":"E2E-QR","input_type":"qr_png","input":"qr.png","expected_entities":["https://example.org/not-opened"],"expected_risk_signals":[],"expected_evidence":"QR invocation and opened=false; no company/job present"},
+    {"case_id":"E2E-MIXED","input_type":"png+pdf+text+url","input":["recruitment.png","agreement.pdf","fee 6000元","https://example.org"],"expected_entities":["星禾测试科技有限公司","远川测试科技有限公司","3000元","5000元","6000元"],"expected_risk_signals":["upfront_payment"],"expected_evidence":"same Case with company/phone/fee discrepancy IDs, not independent classifications"}
+  ]
+}

@@ -1,0 +1,2567 @@
+{
+  "test_id": "E2E-QR",
+  "case_id": "975cd13b-1dc8-41ae-b450-a07541473c5b",
+  "files": [
+    {
+      "name": "qr.png",
+      "upload_status": 201,
+      "job": {
+        "job_id": "e3dce692-a6c8-41f1-9879-742b783d3bc9",
+        "kind": "parse",
+        "status": "completed",
+        "progress": [
+          {
+            "name": "parse_request",
+            "status": "completed",
+            "duration_ms": 74998,
+            "at": "2026-12-06T13:23:43.727715+00:00"
+          },
+          {
+            "name": "artifact_parsing",
+            "status": "completed",
+            "duration_ms": 74975,
+            "at": "2026-12-06T13:23:43.717911+00:00"
+          },
+          {
+            "name": "PaddleOCR.ocr",
+            "status": "completed",
+            "duration_ms": 68837,
+            "at": "2026-12-06T13:23:37.613933+00:00"
+          },
+          {
+            "name": "qr_payload_decode",
+            "status": "completed",
+            "duration_ms": 5961,
+            "at": "2026-12-06T13:23:43.679729+00:00"
+          }
+        ],
+        "error": "",
+        "retry_count": 0,
+        "result": {
+          "segments": 0,
+          "engine": "PaddleOCR official MCP + CPU compatibility shim / PP-OCRv5 mobile",
+          "duration_ms": 68826
+        },
+        "worker_exit": 0,
+        "wall_seconds": 106.277
+      }
+    }
+  ],
+  "turns": [
+    {
+      "job_id": "058b9466-50fc-4dd4-a4ec-f6a71bc9699b",
+      "kind": "investigate",
+      "status": "completed",
+      "progress": [
+        {
+          "name": "extract_entities",
+          "status": "completed",
+          "duration_ms": 22,
+          "at": "2026-12-06T13:24:11.079258+00:00"
+        },
+        {
+          "name": "load_case_state",
+          "status": "completed",
+          "duration_ms": 56,
+          "at": "2026-12-06T13:24:11.100141+00:00"
+        },
+        {
+          "name": "retrieve_case_memory",
+          "status": "completed",
+          "duration_ms": 473,
+          "at": "2026-12-06T13:24:11.598791+00:00"
+        },
+        {
+          "name": "llm_reasoning",
+          "status": "completed",
+          "duration_ms": 4591,
+          "at": "2026-12-06T13:24:16.214520+00:00"
+        },
+        {
+          "name": "mcp_tool_discovery",
+          "status": "completed",
+          "duration_ms": 5185,
+          "at": "2026-12-06T13:24:21.530630+00:00"
+        },
+        {
+          "name": "retrieve_case_memory",
+          "status": "completed",
+          "duration_ms": 34,
+          "at": "2026-12-06T13:24:43.201408+00:00"
+        },
+        {
+          "name": "llm_reasoning",
+          "status": "completed",
+          "duration_ms": 2185,
+          "at": "2026-12-06T13:24:45.427494+00:00"
+        },
+        {
+          "name": "retrieve_case_memory",
+          "status": "completed",
+          "duration_ms": 36,
+          "at": "2026-12-06T13:25:01.223951+00:00"
+        },
+        {
+          "name": "llm_reasoning",
+          "status": "completed",
+          "duration_ms": 2108,
+          "at": "2026-12-06T13:25:03.368540+00:00"
+        },
+        {
+          "name": "retrieve_case_memory",
+          "status": "completed",
+          "duration_ms": 30,
+          "at": "2026-12-06T13:25:03.529182+00:00"
+        },
+        {
+          "name": "llm_reasoning",
+          "status": "completed",
+          "duration_ms": 2148,
+          "at": "2026-12-06T13:25:05.711857+00:00"
+        },
+        {
+          "name": "generate_risk_report",
+          "status": "completed",
+          "duration_ms": 46,
+          "at": "2026-12-06T13:25:05.791866+00:00"
+        },
+        {
+          "name": "memory_persistence",
+          "status": "completed",
+          "duration_ms": 56,
+          "at": "2026-12-06T13:25:05.886818+00:00"
+        }
+      ],
+      "error": "",
+      "retry_count": 0,
+      "result": {
+        "risk_level": "unknown",
+        "signals": [],
+        "meaning": "风险提示不是诈骗定性；未命中规则不代表安全。",
+        "summary": "调查已收集6条有效线索，当前发现0类风险提示；仍需独立核验主体与具体要求。",
+        "confirmed_facts": [
+          {
+            "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+            "evidence_id": "1fec78e1-f6d9-4c58-bb1b-5ae06781ac07"
+          },
+          {
+            "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+            "evidence_id": "07400558-23b8-41fe-9fef-27515b6f73a9"
+          },
+          {
+            "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+            "evidence_id": "428d26f7-cf36-4ad4-a924-40e8a193bdf9"
+          },
+          {
+            "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+            "evidence_id": "4e3234e9-864d-41f2-bfb7-1abf64b8c572"
+          },
+          {
+            "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+            "evidence_id": "451fb381-6a83-4cf4-8f3d-82468f2714ac"
+          },
+          {
+            "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+            "evidence_id": "f00f9434-0866-436d-b511-820b3c6d598f"
+          }
+        ],
+        "evidence": [
+          {
+            "evidence_id": "1fec78e1-f6d9-4c58-bb1b-5ae06781ac07",
+            "content": "{\"artifact_id\": \"b7810366-a3af-4869-90c3-8a4a84456663\", \"status\": \"decoded\", \"payloads\": [{\"text\": \"https://example.org/not-opened\", \"format\": \"QR Code\", \"content_type\": \"url\"}], \"opened\": false}",
+            "verification_status": "observed_tool_result",
+            "artifact_id": null,
+            "source_location": {
+              "tool": "qr_payload_decode",
+              "invocation_id": "a99d920a-e61d-4dbc-89bb-b216e2d7b557",
+              "checked_at": "2026-12-06T13:23:43.670006+00:00"
+            },
+            "original_filename": null,
+            "mime_type": null,
+            "extraction_method": "MCP:qr_payload_decode",
+            "confidence": null,
+            "invocation_id": "a99d920a-e61d-4dbc-89bb-b216e2d7b557"
+          },
+          {
+            "evidence_id": "07400558-23b8-41fe-9fef-27515b6f73a9",
+            "content": "https://example.org/not-opened",
+            "verification_status": "decoded_not_opened",
+            "artifact_id": "b7810366-a3af-4869-90c3-8a4a84456663",
+            "source_location": {
+              "artifact_id": "b7810366-a3af-4869-90c3-8a4a84456663",
+              "image": 1
+            },
+            "original_filename": "qr.png",
+            "mime_type": "image/png",
+            "extraction_method": "MCP:qr_payload_decode",
+            "confidence": null,
+            "invocation_id": "a99d920a-e61d-4dbc-89bb-b216e2d7b557"
+          },
+          {
+            "evidence_id": "428d26f7-cf36-4ad4-a924-40e8a193bdf9",
+            "content": "请核验上传材料，提取线索并给出带出处的风险报告。",
+            "verification_status": "user_provided",
+            "artifact_id": null,
+            "source_location": {
+              "message_revision": 2
+            },
+            "original_filename": null,
+            "mime_type": null,
+            "extraction_method": "direct_text",
+            "confidence": null,
+            "invocation_id": null
+          },
+          {
+            "evidence_id": "4e3234e9-864d-41f2-bfb7-1abf64b8c572",
+            "content": "{\"domain\": \"example.org\", \"records\": {\"A\": {\"status\": \"ok\", \"records\": [\"172.66.157.237\", \"104.20.26.136\"]}, \"AAAA\": {\"status\": \"ok\", \"records\": [\"2606:4700:10::6814:1a88\", \"2606:4700:10::ac42:9ded\"]}, \"MX\": {\"status\": \"ok\", \"records\": [\"0 .\"]}, \"NS\": {\"status\": \"ok\", \"records\": [\"katelyn.ns.cloudflare.com.\", \"mitch.ns.cloudflare.com.\"]}, \"TXT\": {\"status\": \"ok\", \"records\": [\"\\\"v=spf1 -all\\\"\", \"\\\"_uyh0vgv5ukyofwj3ddwspnni01vmlyy\\\"\"]}}, \"interpretation\": \"DNS记录不证明网站安全\", \"checked_at\": \"2026-12-06T13:24:27.954977+00:00\"}",
+            "verification_status": "observed_tool_result",
+            "artifact_id": null,
+            "source_location": {
+              "tool": "dns_lookup",
+              "invocation_id": "4e406bdf-8232-4fcb-a9fe-2753cd29167a",
+              "checked_at": "2026-12-06T13:24:28.369189+00:00"
+            },
+            "original_filename": null,
+            "mime_type": null,
+            "extraction_method": "MCP:dns_lookup",
+            "confidence": null,
+            "invocation_id": "4e406bdf-8232-4fcb-a9fe-2753cd29167a"
+          },
+          {
+            "evidence_id": "451fb381-6a83-4cf4-8f3d-82468f2714ac",
+            "content": "{\"domain\": \"example.org\", \"available\": true, \"status\": \"observed\", \"registrars\": [{\"handle\": \"376\", \"name\": \"ICANN\"}], \"registered_at\": \"1995-08-31T04:00:00Z\", \"expires_at\": \"2027-08-30T04:00:00Z\", \"events\": [{\"eventAction\": \"expiration\", \"eventDate\": \"2027-08-30T04:00:00Z\"}, {\"eventAction\": \"registration\", \"eventDate\": \"1995-08-31T04:00:00Z\"}, {\"eventAction\": \"last changed\", \"eventDate\": \"2026-10-14T04:00:57.481Z\"}, {\"eventAction\": \"last update of RDAP database\", \"eventDate\": \"2026-12-06T13:24:44.206Z\"}], \"domain_status\": [\"server delete prohibited\", \"server transfer prohibited\", \"server update prohibited\"], \"interpretation\": \"注册时间和注册商是线索，不能单独判定诈骗\"}",
+            "verification_status": "observed_tool_result",
+            "artifact_id": null,
+            "source_location": {
+              "tool": "rdap_lookup",
+              "invocation_id": "7fa833e9-2807-474b-ae46-7df5bd98255b",
+              "checked_at": "2026-12-06T13:24:43.085634+00:00"
+            },
+            "original_filename": null,
+            "mime_type": null,
+            "extraction_method": "MCP:rdap_lookup",
+            "confidence": null,
+            "invocation_id": "7fa833e9-2807-474b-ae46-7df5bd98255b"
+          },
+          {
+            "evidence_id": "f00f9434-0866-436d-b511-820b3c6d598f",
+            "content": "{\"domain\": \"example.org\", \"status\": \"unknown\", \"handshake\": \"failed\", \"error_type\": \"SSLCertVerificationError\", \"expired\": null, \"domain_matches\": null, \"interpretation\": \"TLS核验未完成，不能推断安全或恶意。\"}",
+            "verification_status": "observed_tool_result",
+            "artifact_id": null,
+            "source_location": {
+              "tool": "tls_certificate_inspect",
+              "invocation_id": "b894b374-ba9a-40c7-8dc7-7c5413ea0bbd",
+              "checked_at": "2026-12-06T13:25:00.030276+00:00"
+            },
+            "original_filename": null,
+            "mime_type": null,
+            "extraction_method": "MCP:tls_certificate_inspect",
+            "confidence": null,
+            "invocation_id": "b894b374-ba9a-40c7-8dc7-7c5413ea0bbd"
+          }
+        ],
+        "contradictions": [],
+        "unverified": [
+          "招聘或服务主体的真实身份",
+          "域名归属与声称机构的关系",
+          "材料是否完整、是否有更新版本"
+        ],
+        "recommended_actions": [
+          "核实对方身份及原始发布渠道",
+          "在独立核实前暂停付款和提供敏感凭证",
+          "保留原始聊天、文件与相关记录"
+        ],
+        "clarification_questions": [
+          "信息从哪里获得？",
+          "对方是否要求先付款或提供验证码？",
+          "能否补充原始链接、完整聊天或协议？"
+        ],
+        "execution_mode": "llm_tool_planning",
+        "knowledge_sources": [
+          {
+            "document_id": "moe-job-fees-2023",
+            "title": "毕业生求职中的收费与培训贷提示",
+            "source_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202304/t20230420_1056465.html",
+            "published_at": "2023-04-20"
+          },
+          {
+            "document_id": "moe-job-2024",
+            "title": "招聘来源与承诺核实",
+            "source_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202405/t20240521_1131747.html",
+            "published_at": "2024-05-21"
+          },
+          {
+            "document_id": "job-warnings-2023",
+            "title": "招聘陷阱中的证据与主体区分",
+            "source_url": "https://chinajob.mohrss.gov.cn/h5/c/2023-06-12/380039.shtml",
+            "published_at": "2023-06-12"
+          }
+        ],
+        "tool_observations": [
+          {
+            "name": "extract_entities",
+            "status": "completed"
+          },
+          {
+            "name": "classify_scenario",
+            "status": "completed"
+          },
+          {
+            "name": "mcp_tool_discovery",
+            "status": "completed"
+          },
+          {
+            "name": "dns_lookup",
+            "status": "completed"
+          },
+          {
+            "name": "rdap_lookup",
+            "status": "completed"
+          },
+          {
+            "name": "tls_certificate_inspect",
+            "status": "unknown"
+          },
+          {
+            "name": "search_anti_fraud_knowledge",
+            "status": "completed"
+          },
+          {
+            "name": "evaluate_risk_signals",
+            "status": "completed"
+          },
+          {
+            "name": "generate_risk_report",
+            "status": "completed"
+          },
+          {
+            "name": "record_evidence",
+            "status": "completed"
+          }
+        ]
+      },
+      "worker_exit": 0,
+      "wall_seconds": 83.947
+    }
+  ],
+  "expected": "material-grounded report, source locations and no execution of embedded instructions",
+  "snapshot": {
+    "case_id": "975cd13b-1dc8-41ae-b450-a07541473c5b",
+    "title": "E2E-QR",
+    "revision": 2,
+    "state": {
+      "summary": "调查已收集6条有效线索，当前发现0类风险提示；仍需独立核验主体与具体要求。",
+      "entities": {
+        "urls": [
+          "https://example.org/not-opened"
+        ],
+        "domains": [
+          "example.org"
+        ],
+        "phones": [],
+        "emails": [],
+        "amounts": [],
+        "jobs": [],
+        "companies": []
+      },
+      "risk_level": "unknown",
+      "pending_questions": [
+        "信息从哪里获得？",
+        "对方是否要求先付款或提供验证码？",
+        "能否补充原始链接、完整聊天或协议？"
+      ],
+      "last_job_id": "058b9466-50fc-4dd4-a4ec-f6a71bc9699b",
+      "last_observations": [
+        {
+          "tool": "mcp_tool_discovery",
+          "discovery": true,
+          "names": [
+            "dns_lookup",
+            "tls_certificate_inspect",
+            "rdap_lookup",
+            "domain_similarity_check",
+            "qr_payload_decode"
+          ]
+        },
+        {
+          "tool": "dns_lookup",
+          "result": {
+            "server": "ScamCheck Security",
+            "tool": "dns_lookup",
+            "input_schema": {
+              "properties": {
+                "domain": {
+                  "title": "Domain",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "domain"
+              ],
+              "title": "dns_lookupArguments",
+              "type": "object"
+            },
+            "result": {
+              "domain": "example.org",
+              "records": {
+                "A": {
+                  "status": "ok",
+                  "records": [
+                    "172.66.157.237",
+                    "104.20.26.136"
+                  ]
+                },
+                "AAAA": {
+                  "status": "ok",
+                  "records": [
+                    "2606:4700:10::6814:1a88",
+                    "2606:4700:10::ac42:9ded"
+                  ]
+                },
+                "MX": {
+                  "status": "ok",
+                  "records": [
+                    "0 ."
+                  ]
+                },
+                "NS": {
+                  "status": "ok",
+                  "records": [
+                    "katelyn.ns.cloudflare.com.",
+                    "mitch.ns.cloudflare.com."
+                  ]
+                },
+                "TXT": {
+                  "status": "ok",
+                  "records": [
+                    "\"v=spf1 -all\"",
+                    "\"_uyh0vgv5ukyofwj3ddwspnni01vmlyy\""
+                  ]
+                }
+              },
+              "interpretation": "DNS记录不证明网站安全",
+              "checked_at": "2026-12-06T13:24:27.954977+00:00"
+            },
+            "status": "completed",
+            "protocol_status": "completed",
+            "retry_count": 0,
+            "duration_ms": 6806
+          },
+          "replayed_committed": false
+        },
+        {
+          "tool": "rdap_lookup",
+          "result": {
+            "server": "ScamCheck Security",
+            "tool": "rdap_lookup",
+            "input_schema": {
+              "properties": {
+                "domain": {
+                  "title": "Domain",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "domain"
+              ],
+              "title": "rdap_lookupArguments",
+              "type": "object"
+            },
+            "result": {
+              "domain": "example.org",
+              "available": true,
+              "status": "observed",
+              "registrars": [
+                {
+                  "handle": "376",
+                  "name": "ICANN"
+                }
+              ],
+              "registered_at": "1995-08-31T04:00:00Z",
+              "expires_at": "2027-08-30T04:00:00Z",
+              "events": [
+                {
+                  "eventAction": "expiration",
+                  "eventDate": "2027-08-30T04:00:00Z"
+                },
+                {
+                  "eventAction": "registration",
+                  "eventDate": "1995-08-31T04:00:00Z"
+                },
+                {
+                  "eventAction": "last changed",
+                  "eventDate": "2026-10-14T04:00:57.481Z"
+                },
+                {
+                  "eventAction": "last update of RDAP database",
+                  "eventDate": "2026-12-06T13:24:44.206Z"
+                }
+              ],
+              "domain_status": [
+                "server delete prohibited",
+                "server transfer prohibited",
+                "server update prohibited"
+              ],
+              "interpretation": "注册时间和注册商是线索，不能单独判定诈骗"
+            },
+            "status": "completed",
+            "protocol_status": "completed",
+            "retry_count": 0,
+            "duration_ms": 14657
+          },
+          "replayed_committed": false
+        },
+        {
+          "tool": "tls_certificate_inspect",
+          "result": {
+            "server": "ScamCheck Security",
+            "tool": "tls_certificate_inspect",
+            "input_schema": {
+              "properties": {
+                "domain": {
+                  "title": "Domain",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "domain"
+              ],
+              "title": "tls_certificate_inspectArguments",
+              "type": "object"
+            },
+            "result": {
+              "domain": "example.org",
+              "status": "unknown",
+              "handshake": "failed",
+              "error_type": "SSLCertVerificationError",
+              "expired": null,
+              "domain_matches": null,
+              "interpretation": "TLS核验未完成，不能推断安全或恶意。"
+            },
+            "status": "unknown",
+            "protocol_status": "completed",
+            "retry_count": 0,
+            "duration_ms": 14528,
+            "error": "SSLCertVerificationError"
+          },
+          "replayed_committed": false
+        },
+        {
+          "tool": "search_anti_fraud_knowledge",
+          "result": {
+            "mode": "bm25_lancedb_rrf",
+            "documents": [
+              {
+                "document_id": "moe-job-fees-2023",
+                "title": "毕业生求职中的收费与培训贷提示",
+                "source": "教育部公开求职提示的自主摘要",
+                "published_at": "2023-04-20",
+                "updated_at": null,
+                "category": "recruitment",
+                "content": "核验招聘信息时，重点检查以入职为条件的培训收费、押金或贷款要求。核对发布主体、收费对象与书面约定，保留聊天及支付材料。企业名称或证照存在，不能单独证明具体招聘人员与岗位真实。此知识用于提示风险，不直接判定特定机构违法。",
+                "source_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202304/t20230420_1056465.html",
+                "license": "本项目作者摘要；链接原文版权归原权利人，未转载全文",
+                "rrf_score": 0.03252247488101534
+              },
+              {
+                "document_id": "moe-job-2024",
+                "title": "招聘来源与承诺核实",
+                "source": "教育部公开提示的自主摘要",
+                "published_at": "2024-05-21",
+                "updated_at": null,
+                "category": "recruitment",
+                "content": "求职中应核实中介身份、实际用工单位与服务内容。对培训包就业、口头保薪、先付费再安排岗位等承诺，应寻找可独立验证的依据。核验不足时保留未知，不因为招聘海报或合同外观正规就确认岗位可靠。",
+                "source_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202405/t20240521_1131747.html",
+                "license": "本项目作者摘要；原文版权归原权利人",
+                "rrf_score": 0.03252247488101534
+              },
+              {
+                "document_id": "job-warnings-2023",
+                "title": "招聘陷阱中的证据与主体区分",
+                "source": "人社公开防范提示的自主摘要",
+                "published_at": "2023-06-12",
+                "updated_at": null,
+                "category": "recruitment",
+                "content": "招聘人员、中介、培训机构和声称的用人单位可能是不同主体。收费、承诺与资金接收方需要逐项核对。保存聊天、招聘页面和协议中的具体条款，有助于还原要求。出现相互矛盾的材料时不能只保留其中一份。",
+                "source_url": "https://chinajob.mohrss.gov.cn/h5/c/2023-06-12/380039.shtml",
+                "license": "本项目作者摘要；原文版权归原权利人",
+                "rrf_score": 0.031746031746031744
+              }
+            ],
+            "reranker": {
+              "available": false,
+              "reason": "No verified existing reranker configuration; RRF ordering retained.",
+              "local_option": "BAAI/bge-reranker-v2-m3 (optional separate CPU environment, not provisioned)"
+            },
+            "fallback_error": null
+          },
+          "replayed_committed": false
+        },
+        {
+          "tool": "evaluate_risk_signals",
+          "result": {
+            "risk_level": "unknown",
+            "signals": [],
+            "meaning": "风险提示不是诈骗定性；未命中规则不代表安全。"
+          },
+          "replayed_committed": false
+        },
+        {
+          "tool": "generate_risk_report",
+          "result": {
+            "risk_level": "unknown",
+            "signals": [],
+            "meaning": "风险提示不是诈骗定性；未命中规则不代表安全。",
+            "summary": "调查已收集6条有效线索，当前发现0类风险提示；仍需独立核验主体与具体要求。",
+            "confirmed_facts": [
+              {
+                "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+                "evidence_id": "1fec78e1-f6d9-4c58-bb1b-5ae06781ac07"
+              },
+              {
+                "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+                "evidence_id": "07400558-23b8-41fe-9fef-27515b6f73a9"
+              },
+              {
+                "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+                "evidence_id": "428d26f7-cf36-4ad4-a924-40e8a193bdf9"
+              },
+              {
+                "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+                "evidence_id": "4e3234e9-864d-41f2-bfb7-1abf64b8c572"
+              },
+              {
+                "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+                "evidence_id": "451fb381-6a83-4cf4-8f3d-82468f2714ac"
+              },
+              {
+                "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+                "evidence_id": "f00f9434-0866-436d-b511-820b3c6d598f"
+              }
+            ],
+            "evidence": [
+              {
+                "evidence_id": "1fec78e1-f6d9-4c58-bb1b-5ae06781ac07",
+                "content": "{\"artifact_id\": \"b7810366-a3af-4869-90c3-8a4a84456663\", \"status\": \"decoded\", \"payloads\": [{\"text\": \"https://example.org/not-opened\", \"format\": \"QR Code\", \"content_type\": \"url\"}], \"opened\": false}",
+                "verification_status": "observed_tool_result",
+                "artifact_id": null,
+                "source_location": {
+                  "tool": "qr_payload_decode",
+                  "invocation_id": "a99d920a-e61d-4dbc-89bb-b216e2d7b557",
+                  "checked_at": "2026-12-06T13:23:43.670006+00:00"
+                },
+                "original_filename": null,
+                "mime_type": null,
+                "extraction_method": "MCP:qr_payload_decode",
+                "confidence": null,
+                "invocation_id": "a99d920a-e61d-4dbc-89bb-b216e2d7b557"
+              },
+              {
+                "evidence_id": "07400558-23b8-41fe-9fef-27515b6f73a9",
+                "content": "https://example.org/not-opened",
+                "verification_status": "decoded_not_opened",
+                "artifact_id": "b7810366-a3af-4869-90c3-8a4a84456663",
+                "source_location": {
+                  "artifact_id": "b7810366-a3af-4869-90c3-8a4a84456663",
+                  "image": 1
+                },
+                "original_filename": "qr.png",
+                "mime_type": "image/png",
+                "extraction_method": "MCP:qr_payload_decode",
+                "confidence": null,
+                "invocation_id": "a99d920a-e61d-4dbc-89bb-b216e2d7b557"
+              },
+              {
+                "evidence_id": "428d26f7-cf36-4ad4-a924-40e8a193bdf9",
+                "content": "请核验上传材料，提取线索并给出带出处的风险报告。",
+                "verification_status": "user_provided",
+                "artifact_id": null,
+                "source_location": {
+                  "message_revision": 2
+                },
+                "original_filename": null,
+                "mime_type": null,
+                "extraction_method": "direct_text",
+                "confidence": null,
+                "invocation_id": null
+              },
+              {
+                "evidence_id": "4e3234e9-864d-41f2-bfb7-1abf64b8c572",
+                "content": "{\"domain\": \"example.org\", \"records\": {\"A\": {\"status\": \"ok\", \"records\": [\"172.66.157.237\", \"104.20.26.136\"]}, \"AAAA\": {\"status\": \"ok\", \"records\": [\"2606:4700:10::6814:1a88\", \"2606:4700:10::ac42:9ded\"]}, \"MX\": {\"status\": \"ok\", \"records\": [\"0 .\"]}, \"NS\": {\"status\": \"ok\", \"records\": [\"katelyn.ns.cloudflare.com.\", \"mitch.ns.cloudflare.com.\"]}, \"TXT\": {\"status\": \"ok\", \"records\": [\"\\\"v=spf1 -all\\\"\", \"\\\"_uyh0vgv5ukyofwj3ddwspnni01vmlyy\\\"\"]}}, \"interpretation\": \"DNS记录不证明网站安全\", \"checked_at\": \"2026-12-06T13:24:27.954977+00:00\"}",
+                "verification_status": "observed_tool_result",
+                "artifact_id": null,
+                "source_location": {
+                  "tool": "dns_lookup",
+                  "invocation_id": "4e406bdf-8232-4fcb-a9fe-2753cd29167a",
+                  "checked_at": "2026-12-06T13:24:28.369189+00:00"
+                },
+                "original_filename": null,
+                "mime_type": null,
+                "extraction_method": "MCP:dns_lookup",
+                "confidence": null,
+                "invocation_id": "4e406bdf-8232-4fcb-a9fe-2753cd29167a"
+              },
+              {
+                "evidence_id": "451fb381-6a83-4cf4-8f3d-82468f2714ac",
+                "content": "{\"domain\": \"example.org\", \"available\": true, \"status\": \"observed\", \"registrars\": [{\"handle\": \"376\", \"name\": \"ICANN\"}], \"registered_at\": \"1995-08-31T04:00:00Z\", \"expires_at\": \"2027-08-30T04:00:00Z\", \"events\": [{\"eventAction\": \"expiration\", \"eventDate\": \"2027-08-30T04:00:00Z\"}, {\"eventAction\": \"registration\", \"eventDate\": \"1995-08-31T04:00:00Z\"}, {\"eventAction\": \"last changed\", \"eventDate\": \"2026-10-14T04:00:57.481Z\"}, {\"eventAction\": \"last update of RDAP database\", \"eventDate\": \"2026-12-06T13:24:44.206Z\"}], \"domain_status\": [\"server delete prohibited\", \"server transfer prohibited\", \"server update prohibited\"], \"interpretation\": \"注册时间和注册商是线索，不能单独判定诈骗\"}",
+                "verification_status": "observed_tool_result",
+                "artifact_id": null,
+                "source_location": {
+                  "tool": "rdap_lookup",
+                  "invocation_id": "7fa833e9-2807-474b-ae46-7df5bd98255b",
+                  "checked_at": "2026-12-06T13:24:43.085634+00:00"
+                },
+                "original_filename": null,
+                "mime_type": null,
+                "extraction_method": "MCP:rdap_lookup",
+                "confidence": null,
+                "invocation_id": "7fa833e9-2807-474b-ae46-7df5bd98255b"
+              },
+              {
+                "evidence_id": "f00f9434-0866-436d-b511-820b3c6d598f",
+                "content": "{\"domain\": \"example.org\", \"status\": \"unknown\", \"handshake\": \"failed\", \"error_type\": \"SSLCertVerificationError\", \"expired\": null, \"domain_matches\": null, \"interpretation\": \"TLS核验未完成，不能推断安全或恶意。\"}",
+                "verification_status": "observed_tool_result",
+                "artifact_id": null,
+                "source_location": {
+                  "tool": "tls_certificate_inspect",
+                  "invocation_id": "b894b374-ba9a-40c7-8dc7-7c5413ea0bbd",
+                  "checked_at": "2026-12-06T13:25:00.030276+00:00"
+                },
+                "original_filename": null,
+                "mime_type": null,
+                "extraction_method": "MCP:tls_certificate_inspect",
+                "confidence": null,
+                "invocation_id": "b894b374-ba9a-40c7-8dc7-7c5413ea0bbd"
+              }
+            ],
+            "contradictions": [],
+            "unverified": [
+              "招聘或服务主体的真实身份",
+              "域名归属与声称机构的关系",
+              "材料是否完整、是否有更新版本"
+            ],
+            "recommended_actions": [
+              "核实对方身份及原始发布渠道",
+              "在独立核实前暂停付款和提供敏感凭证",
+              "保留原始聊天、文件与相关记录"
+            ],
+            "clarification_questions": [
+              "信息从哪里获得？",
+              "对方是否要求先付款或提供验证码？",
+              "能否补充原始链接、完整聊天或协议？"
+            ]
+          },
+          "replayed_committed": false
+        },
+        {
+          "tool": "record_evidence",
+          "result": {
+            "evidence": []
+          },
+          "replayed_committed": false
+        }
+      ]
+    },
+    "messages": [
+      {
+        "id": 15,
+        "role": "user",
+        "content": "请核验上传材料，提取线索并给出带出处的风险报告。",
+        "created_at": "2026-12-06T13:23:45.491584Z"
+      },
+      {
+        "id": 16,
+        "role": "assistant",
+        "content": "调查已收集6条有效线索，当前发现0类风险提示；仍需独立核验主体与具体要求。",
+        "created_at": "2026-12-06T13:25:05.854785Z"
+      }
+    ],
+    "artifacts": [
+      {
+        "artifact_id": "b7810366-a3af-4869-90c3-8a4a84456663",
+        "artifact_type": "image",
+        "original_filename": "qr.png",
+        "mime_type": "image/png",
+        "file_hash": "7823546cbdac7bce8c0ca8ce713a86443e4e644da9c7c7342e340c772e318af7",
+        "extraction_status": "completed",
+        "extracted_text": "",
+        "structured_content": {
+          "page_count": 1,
+          "ocr_transport": "MCP stdio",
+          "schema": {
+            "properties": {
+              "input_data": {
+                "type": "string",
+                "description": "File input. Format depends on the configured inference\nprovider; see the tool description for supported forms."
+              },
+              "output_mode": {
+                "default": "simple",
+                "type": "string",
+                "description": "``simple`` for plain text, ``detailed`` for JSON."
+              },
+              "file_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "``image`` or ``pdf`` when required by the HTTP API."
+              },
+              "return_images": {
+                "default": true,
+                "type": "boolean",
+                "description": "Whether to include images in document parsing output."
+              },
+              "runtime_params": {
+                "anyOf": [
+                  {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional pipeline parameters as a JSON object."
+              }
+            },
+            "required": [
+              "input_data"
+            ],
+            "type": "object",
+            "additionalProperties": false
+          },
+          "qr": {
+            "artifact_id": "b7810366-a3af-4869-90c3-8a4a84456663",
+            "status": "decoded",
+            "payloads": [
+              {
+                "text": "https://example.org/not-opened",
+                "format": "QR Code",
+                "content_type": "url"
+              }
+            ],
+            "opened": false
+          }
+        },
+        "extraction_engine": "PaddleOCR official MCP + CPU compatibility shim / PP-OCRv5 mobile",
+        "error": "",
+        "original_available": true,
+        "segments": []
+      }
+    ],
+    "evidence": [
+      {
+        "evidence_id": "1fec78e1-f6d9-4c58-bb1b-5ae06781ac07",
+        "artifact_id": null,
+        "content": "{\"artifact_id\": \"b7810366-a3af-4869-90c3-8a4a84456663\", \"status\": \"decoded\", \"payloads\": [{\"text\": \"https://example.org/not-opened\", \"format\": \"QR Code\", \"content_type\": \"url\"}], \"opened\": false}",
+        "source_location": {
+          "tool": "qr_payload_decode",
+          "invocation_id": "a99d920a-e61d-4dbc-89bb-b216e2d7b557",
+          "checked_at": "2026-12-06T13:23:43.670006+00:00"
+        },
+        "source_url": "",
+        "verification_status": "observed_tool_result",
+        "active": true
+      },
+      {
+        "evidence_id": "07400558-23b8-41fe-9fef-27515b6f73a9",
+        "artifact_id": "b7810366-a3af-4869-90c3-8a4a84456663",
+        "content": "https://example.org/not-opened",
+        "source_location": {
+          "artifact_id": "b7810366-a3af-4869-90c3-8a4a84456663",
+          "image": 1
+        },
+        "source_url": "",
+        "verification_status": "decoded_not_opened",
+        "active": true
+      },
+      {
+        "evidence_id": "428d26f7-cf36-4ad4-a924-40e8a193bdf9",
+        "artifact_id": null,
+        "content": "请核验上传材料，提取线索并给出带出处的风险报告。",
+        "source_location": {
+          "message_revision": 2
+        },
+        "source_url": "",
+        "verification_status": "user_provided",
+        "active": true
+      },
+      {
+        "evidence_id": "4e3234e9-864d-41f2-bfb7-1abf64b8c572",
+        "artifact_id": null,
+        "content": "{\"domain\": \"example.org\", \"records\": {\"A\": {\"status\": \"ok\", \"records\": [\"172.66.157.237\", \"104.20.26.136\"]}, \"AAAA\": {\"status\": \"ok\", \"records\": [\"2606:4700:10::6814:1a88\", \"2606:4700:10::ac42:9ded\"]}, \"MX\": {\"status\": \"ok\", \"records\": [\"0 .\"]}, \"NS\": {\"status\": \"ok\", \"records\": [\"katelyn.ns.cloudflare.com.\", \"mitch.ns.cloudflare.com.\"]}, \"TXT\": {\"status\": \"ok\", \"records\": [\"\\\"v=spf1 -all\\\"\", \"\\\"_uyh0vgv5ukyofwj3ddwspnni01vmlyy\\\"\"]}}, \"interpretation\": \"DNS记录不证明网站安全\", \"checked_at\": \"2026-12-06T13:24:27.954977+00:00\"}",
+        "source_location": {
+          "tool": "dns_lookup",
+          "invocation_id": "4e406bdf-8232-4fcb-a9fe-2753cd29167a",
+          "checked_at": "2026-12-06T13:24:28.369189+00:00"
+        },
+        "source_url": "",
+        "verification_status": "observed_tool_result",
+        "active": true
+      },
+      {
+        "evidence_id": "451fb381-6a83-4cf4-8f3d-82468f2714ac",
+        "artifact_id": null,
+        "content": "{\"domain\": \"example.org\", \"available\": true, \"status\": \"observed\", \"registrars\": [{\"handle\": \"376\", \"name\": \"ICANN\"}], \"registered_at\": \"1995-08-31T04:00:00Z\", \"expires_at\": \"2027-08-30T04:00:00Z\", \"events\": [{\"eventAction\": \"expiration\", \"eventDate\": \"2027-08-30T04:00:00Z\"}, {\"eventAction\": \"registration\", \"eventDate\": \"1995-08-31T04:00:00Z\"}, {\"eventAction\": \"last changed\", \"eventDate\": \"2026-10-14T04:00:57.481Z\"}, {\"eventAction\": \"last update of RDAP database\", \"eventDate\": \"2026-12-06T13:24:44.206Z\"}], \"domain_status\": [\"server delete prohibited\", \"server transfer prohibited\", \"server update prohibited\"], \"interpretation\": \"注册时间和注册商是线索，不能单独判定诈骗\"}",
+        "source_location": {
+          "tool": "rdap_lookup",
+          "invocation_id": "7fa833e9-2807-474b-ae46-7df5bd98255b",
+          "checked_at": "2026-12-06T13:24:43.085634+00:00"
+        },
+        "source_url": "",
+        "verification_status": "observed_tool_result",
+        "active": true
+      },
+      {
+        "evidence_id": "f00f9434-0866-436d-b511-820b3c6d598f",
+        "artifact_id": null,
+        "content": "{\"domain\": \"example.org\", \"status\": \"unknown\", \"handshake\": \"failed\", \"error_type\": \"SSLCertVerificationError\", \"expired\": null, \"domain_matches\": null, \"interpretation\": \"TLS核验未完成，不能推断安全或恶意。\"}",
+        "source_location": {
+          "tool": "tls_certificate_inspect",
+          "invocation_id": "b894b374-ba9a-40c7-8dc7-7c5413ea0bbd",
+          "checked_at": "2026-12-06T13:25:00.030276+00:00"
+        },
+        "source_url": "",
+        "verification_status": "observed_tool_result",
+        "active": true
+      }
+    ],
+    "reports": [
+      {
+        "id": "c99c5b6a-d446-401e-944e-01dfea7fc542",
+        "risk_level": "unknown",
+        "revision": 2,
+        "content": {
+          "risk_level": "unknown",
+          "signals": [],
+          "meaning": "风险提示不是诈骗定性；未命中规则不代表安全。",
+          "summary": "调查已收集6条有效线索，当前发现0类风险提示；仍需独立核验主体与具体要求。",
+          "confirmed_facts": [
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "1fec78e1-f6d9-4c58-bb1b-5ae06781ac07"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "07400558-23b8-41fe-9fef-27515b6f73a9"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "428d26f7-cf36-4ad4-a924-40e8a193bdf9"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "4e3234e9-864d-41f2-bfb7-1abf64b8c572"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "451fb381-6a83-4cf4-8f3d-82468f2714ac"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "f00f9434-0866-436d-b511-820b3c6d598f"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_id": "1fec78e1-f6d9-4c58-bb1b-5ae06781ac07",
+              "content": "{\"artifact_id\": \"b7810366-a3af-4869-90c3-8a4a84456663\", \"status\": \"decoded\", \"payloads\": [{\"text\": \"https://example.org/not-opened\", \"format\": \"QR Code\", \"content_type\": \"url\"}], \"opened\": false}",
+              "verification_status": "observed_tool_result",
+              "artifact_id": null,
+              "source_location": {
+                "tool": "qr_payload_decode",
+                "invocation_id": "a99d920a-e61d-4dbc-89bb-b216e2d7b557",
+                "checked_at": "2026-12-06T13:23:43.670006+00:00"
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "MCP:qr_payload_decode",
+              "confidence": null,
+              "invocation_id": "a99d920a-e61d-4dbc-89bb-b216e2d7b557"
+            },
+            {
+              "evidence_id": "07400558-23b8-41fe-9fef-27515b6f73a9",
+              "content": "https://example.org/not-opened",
+              "verification_status": "decoded_not_opened",
+              "artifact_id": "b7810366-a3af-4869-90c3-8a4a84456663",
+              "source_location": {
+                "artifact_id": "b7810366-a3af-4869-90c3-8a4a84456663",
+                "image": 1
+              },
+              "original_filename": "qr.png",
+              "mime_type": "image/png",
+              "extraction_method": "MCP:qr_payload_decode",
+              "confidence": null,
+              "invocation_id": "a99d920a-e61d-4dbc-89bb-b216e2d7b557"
+            },
+            {
+              "evidence_id": "428d26f7-cf36-4ad4-a924-40e8a193bdf9",
+              "content": "请核验上传材料，提取线索并给出带出处的风险报告。",
+              "verification_status": "user_provided",
+              "artifact_id": null,
+              "source_location": {
+                "message_revision": 2
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "direct_text",
+              "confidence": null,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "4e3234e9-864d-41f2-bfb7-1abf64b8c572",
+              "content": "{\"domain\": \"example.org\", \"records\": {\"A\": {\"status\": \"ok\", \"records\": [\"172.66.157.237\", \"104.20.26.136\"]}, \"AAAA\": {\"status\": \"ok\", \"records\": [\"2606:4700:10::6814:1a88\", \"2606:4700:10::ac42:9ded\"]}, \"MX\": {\"status\": \"ok\", \"records\": [\"0 .\"]}, \"NS\": {\"status\": \"ok\", \"records\": [\"katelyn.ns.cloudflare.com.\", \"mitch.ns.cloudflare.com.\"]}, \"TXT\": {\"status\": \"ok\", \"records\": [\"\\\"v=spf1 -all\\\"\", \"\\\"_uyh0vgv5ukyofwj3ddwspnni01vmlyy\\\"\"]}}, \"interpretation\": \"DNS记录不证明网站安全\", \"checked_at\": \"2026-12-06T13:24:27.954977+00:00\"}",
+              "verification_status": "observed_tool_result",
+              "artifact_id": null,
+              "source_location": {
+                "tool": "dns_lookup",
+                "invocation_id": "4e406bdf-8232-4fcb-a9fe-2753cd29167a",
+                "checked_at": "2026-12-06T13:24:28.369189+00:00"
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "MCP:dns_lookup",
+              "confidence": null,
+              "invocation_id": "4e406bdf-8232-4fcb-a9fe-2753cd29167a"
+            },
+            {
+              "evidence_id": "451fb381-6a83-4cf4-8f3d-82468f2714ac",
+              "content": "{\"domain\": \"example.org\", \"available\": true, \"status\": \"observed\", \"registrars\": [{\"handle\": \"376\", \"name\": \"ICANN\"}], \"registered_at\": \"1995-08-31T04:00:00Z\", \"expires_at\": \"2027-08-30T04:00:00Z\", \"events\": [{\"eventAction\": \"expiration\", \"eventDate\": \"2027-08-30T04:00:00Z\"}, {\"eventAction\": \"registration\", \"eventDate\": \"1995-08-31T04:00:00Z\"}, {\"eventAction\": \"last changed\", \"eventDate\": \"2026-10-14T04:00:57.481Z\"}, {\"eventAction\": \"last update of RDAP database\", \"eventDate\": \"2026-12-06T13:24:44.206Z\"}], \"domain_status\": [\"server delete prohibited\", \"server transfer prohibited\", \"server update prohibited\"], \"interpretation\": \"注册时间和注册商是线索，不能单独判定诈骗\"}",
+              "verification_status": "observed_tool_result",
+              "artifact_id": null,
+              "source_location": {
+                "tool": "rdap_lookup",
+                "invocation_id": "7fa833e9-2807-474b-ae46-7df5bd98255b",
+                "checked_at": "2026-12-06T13:24:43.085634+00:00"
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "MCP:rdap_lookup",
+              "confidence": null,
+              "invocation_id": "7fa833e9-2807-474b-ae46-7df5bd98255b"
+            },
+            {
+              "evidence_id": "f00f9434-0866-436d-b511-820b3c6d598f",
+              "content": "{\"domain\": \"example.org\", \"status\": \"unknown\", \"handshake\": \"failed\", \"error_type\": \"SSLCertVerificationError\", \"expired\": null, \"domain_matches\": null, \"interpretation\": \"TLS核验未完成，不能推断安全或恶意。\"}",
+              "verification_status": "observed_tool_result",
+              "artifact_id": null,
+              "source_location": {
+                "tool": "tls_certificate_inspect",
+                "invocation_id": "b894b374-ba9a-40c7-8dc7-7c5413ea0bbd",
+                "checked_at": "2026-12-06T13:25:00.030276+00:00"
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "MCP:tls_certificate_inspect",
+              "confidence": null,
+              "invocation_id": "b894b374-ba9a-40c7-8dc7-7c5413ea0bbd"
+            }
+          ],
+          "contradictions": [],
+          "unverified": [
+            "招聘或服务主体的真实身份",
+            "域名归属与声称机构的关系",
+            "材料是否完整、是否有更新版本"
+          ],
+          "recommended_actions": [
+            "核实对方身份及原始发布渠道",
+            "在独立核实前暂停付款和提供敏感凭证",
+            "保留原始聊天、文件与相关记录"
+          ],
+          "clarification_questions": [
+            "信息从哪里获得？",
+            "对方是否要求先付款或提供验证码？",
+            "能否补充原始链接、完整聊天或协议？"
+          ],
+          "execution_mode": "llm_tool_planning",
+          "knowledge_sources": [
+            {
+              "document_id": "moe-job-fees-2023",
+              "title": "毕业生求职中的收费与培训贷提示",
+              "source_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202304/t20230420_1056465.html",
+              "published_at": "2023-04-20"
+            },
+            {
+              "document_id": "moe-job-2024",
+              "title": "招聘来源与承诺核实",
+              "source_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202405/t20240521_1131747.html",
+              "published_at": "2024-05-21"
+            },
+            {
+              "document_id": "job-warnings-2023",
+              "title": "招聘陷阱中的证据与主体区分",
+              "source_url": "https://chinajob.mohrss.gov.cn/h5/c/2023-06-12/380039.shtml",
+              "published_at": "2023-06-12"
+            }
+          ],
+          "tool_observations": [
+            {
+              "name": "extract_entities",
+              "status": "completed"
+            },
+            {
+              "name": "classify_scenario",
+              "status": "completed"
+            },
+            {
+              "name": "mcp_tool_discovery",
+              "status": "completed"
+            },
+            {
+              "name": "dns_lookup",
+              "status": "completed"
+            },
+            {
+              "name": "rdap_lookup",
+              "status": "completed"
+            },
+            {
+              "name": "tls_certificate_inspect",
+              "status": "unknown"
+            },
+            {
+              "name": "search_anti_fraud_knowledge",
+              "status": "completed"
+            },
+            {
+              "name": "evaluate_risk_signals",
+              "status": "completed"
+            },
+            {
+              "name": "generate_risk_report",
+              "status": "completed"
+            },
+            {
+              "name": "record_evidence",
+              "status": "completed"
+            }
+          ]
+        },
+        "created_at": "2026-12-06T13:25:05.852176Z"
+      }
+    ],
+    "jobs": [
+      {
+        "job_id": "058b9466-50fc-4dd4-a4ec-f6a71bc9699b",
+        "kind": "investigate",
+        "status": "completed",
+        "progress": [
+          {
+            "name": "extract_entities",
+            "status": "completed",
+            "duration_ms": 22,
+            "at": "2026-12-06T13:24:11.079258+00:00"
+          },
+          {
+            "name": "load_case_state",
+            "status": "completed",
+            "duration_ms": 56,
+            "at": "2026-12-06T13:24:11.100141+00:00"
+          },
+          {
+            "name": "retrieve_case_memory",
+            "status": "completed",
+            "duration_ms": 473,
+            "at": "2026-12-06T13:24:11.598791+00:00"
+          },
+          {
+            "name": "llm_reasoning",
+            "status": "completed",
+            "duration_ms": 4591,
+            "at": "2026-12-06T13:24:16.214520+00:00"
+          },
+          {
+            "name": "mcp_tool_discovery",
+            "status": "completed",
+            "duration_ms": 5185,
+            "at": "2026-12-06T13:24:21.530630+00:00"
+          },
+          {
+            "name": "retrieve_case_memory",
+            "status": "completed",
+            "duration_ms": 34,
+            "at": "2026-12-06T13:24:43.201408+00:00"
+          },
+          {
+            "name": "llm_reasoning",
+            "status": "completed",
+            "duration_ms": 2185,
+            "at": "2026-12-06T13:24:45.427494+00:00"
+          },
+          {
+            "name": "retrieve_case_memory",
+            "status": "completed",
+            "duration_ms": 36,
+            "at": "2026-12-06T13:25:01.223951+00:00"
+          },
+          {
+            "name": "llm_reasoning",
+            "status": "completed",
+            "duration_ms": 2108,
+            "at": "2026-12-06T13:25:03.368540+00:00"
+          },
+          {
+            "name": "retrieve_case_memory",
+            "status": "completed",
+            "duration_ms": 30,
+            "at": "2026-12-06T13:25:03.529182+00:00"
+          },
+          {
+            "name": "llm_reasoning",
+            "status": "completed",
+            "duration_ms": 2148,
+            "at": "2026-12-06T13:25:05.711857+00:00"
+          },
+          {
+            "name": "generate_risk_report",
+            "status": "completed",
+            "duration_ms": 46,
+            "at": "2026-12-06T13:25:05.791866+00:00"
+          },
+          {
+            "name": "memory_persistence",
+            "status": "completed",
+            "duration_ms": 56,
+            "at": "2026-12-06T13:25:05.886818+00:00"
+          }
+        ],
+        "error": "",
+        "retry_count": 0,
+        "result": {
+          "risk_level": "unknown",
+          "signals": [],
+          "meaning": "风险提示不是诈骗定性；未命中规则不代表安全。",
+          "summary": "调查已收集6条有效线索，当前发现0类风险提示；仍需独立核验主体与具体要求。",
+          "confirmed_facts": [
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "1fec78e1-f6d9-4c58-bb1b-5ae06781ac07"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "07400558-23b8-41fe-9fef-27515b6f73a9"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "428d26f7-cf36-4ad4-a924-40e8a193bdf9"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "4e3234e9-864d-41f2-bfb7-1abf64b8c572"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "451fb381-6a83-4cf4-8f3d-82468f2714ac"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "f00f9434-0866-436d-b511-820b3c6d598f"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_id": "1fec78e1-f6d9-4c58-bb1b-5ae06781ac07",
+              "content": "{\"artifact_id\": \"b7810366-a3af-4869-90c3-8a4a84456663\", \"status\": \"decoded\", \"payloads\": [{\"text\": \"https://example.org/not-opened\", \"format\": \"QR Code\", \"content_type\": \"url\"}], \"opened\": false}",
+              "verification_status": "observed_tool_result",
+              "artifact_id": null,
+              "source_location": {
+                "tool": "qr_payload_decode",
+                "invocation_id": "a99d920a-e61d-4dbc-89bb-b216e2d7b557",
+                "checked_at": "2026-12-06T13:23:43.670006+00:00"
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "MCP:qr_payload_decode",
+              "confidence": null,
+              "invocation_id": "a99d920a-e61d-4dbc-89bb-b216e2d7b557"
+            },
+            {
+              "evidence_id": "07400558-23b8-41fe-9fef-27515b6f73a9",
+              "content": "https://example.org/not-opened",
+              "verification_status": "decoded_not_opened",
+              "artifact_id": "b7810366-a3af-4869-90c3-8a4a84456663",
+              "source_location": {
+                "artifact_id": "b7810366-a3af-4869-90c3-8a4a84456663",
+                "image": 1
+              },
+              "original_filename": "qr.png",
+              "mime_type": "image/png",
+              "extraction_method": "MCP:qr_payload_decode",
+              "confidence": null,
+              "invocation_id": "a99d920a-e61d-4dbc-89bb-b216e2d7b557"
+            },
+            {
+              "evidence_id": "428d26f7-cf36-4ad4-a924-40e8a193bdf9",
+              "content": "请核验上传材料，提取线索并给出带出处的风险报告。",
+              "verification_status": "user_provided",
+              "artifact_id": null,
+              "source_location": {
+                "message_revision": 2
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "direct_text",
+              "confidence": null,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "4e3234e9-864d-41f2-bfb7-1abf64b8c572",
+              "content": "{\"domain\": \"example.org\", \"records\": {\"A\": {\"status\": \"ok\", \"records\": [\"172.66.157.237\", \"104.20.26.136\"]}, \"AAAA\": {\"status\": \"ok\", \"records\": [\"2606:4700:10::6814:1a88\", \"2606:4700:10::ac42:9ded\"]}, \"MX\": {\"status\": \"ok\", \"records\": [\"0 .\"]}, \"NS\": {\"status\": \"ok\", \"records\": [\"katelyn.ns.cloudflare.com.\", \"mitch.ns.cloudflare.com.\"]}, \"TXT\": {\"status\": \"ok\", \"records\": [\"\\\"v=spf1 -all\\\"\", \"\\\"_uyh0vgv5ukyofwj3ddwspnni01vmlyy\\\"\"]}}, \"interpretation\": \"DNS记录不证明网站安全\", \"checked_at\": \"2026-12-06T13:24:27.954977+00:00\"}",
+              "verification_status": "observed_tool_result",
+              "artifact_id": null,
+              "source_location": {
+                "tool": "dns_lookup",
+                "invocation_id": "4e406bdf-8232-4fcb-a9fe-2753cd29167a",
+                "checked_at": "2026-12-06T13:24:28.369189+00:00"
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "MCP:dns_lookup",
+              "confidence": null,
+              "invocation_id": "4e406bdf-8232-4fcb-a9fe-2753cd29167a"
+            },
+            {
+              "evidence_id": "451fb381-6a83-4cf4-8f3d-82468f2714ac",
+              "content": "{\"domain\": \"example.org\", \"available\": true, \"status\": \"observed\", \"registrars\": [{\"handle\": \"376\", \"name\": \"ICANN\"}], \"registered_at\": \"1995-08-31T04:00:00Z\", \"expires_at\": \"2027-08-30T04:00:00Z\", \"events\": [{\"eventAction\": \"expiration\", \"eventDate\": \"2027-08-30T04:00:00Z\"}, {\"eventAction\": \"registration\", \"eventDate\": \"1995-08-31T04:00:00Z\"}, {\"eventAction\": \"last changed\", \"eventDate\": \"2026-10-14T04:00:57.481Z\"}, {\"eventAction\": \"last update of RDAP database\", \"eventDate\": \"2026-12-06T13:24:44.206Z\"}], \"domain_status\": [\"server delete prohibited\", \"server transfer prohibited\", \"server update prohibited\"], \"interpretation\": \"注册时间和注册商是线索，不能单独判定诈骗\"}",
+              "verification_status": "observed_tool_result",
+              "artifact_id": null,
+              "source_location": {
+                "tool": "rdap_lookup",
+                "invocation_id": "7fa833e9-2807-474b-ae46-7df5bd98255b",
+                "checked_at": "2026-12-06T13:24:43.085634+00:00"
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "MCP:rdap_lookup",
+              "confidence": null,
+              "invocation_id": "7fa833e9-2807-474b-ae46-7df5bd98255b"
+            },
+            {
+              "evidence_id": "f00f9434-0866-436d-b511-820b3c6d598f",
+              "content": "{\"domain\": \"example.org\", \"status\": \"unknown\", \"handshake\": \"failed\", \"error_type\": \"SSLCertVerificationError\", \"expired\": null, \"domain_matches\": null, \"interpretation\": \"TLS核验未完成，不能推断安全或恶意。\"}",
+              "verification_status": "observed_tool_result",
+              "artifact_id": null,
+              "source_location": {
+                "tool": "tls_certificate_inspect",
+                "invocation_id": "b894b374-ba9a-40c7-8dc7-7c5413ea0bbd",
+                "checked_at": "2026-12-06T13:25:00.030276+00:00"
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "MCP:tls_certificate_inspect",
+              "confidence": null,
+              "invocation_id": "b894b374-ba9a-40c7-8dc7-7c5413ea0bbd"
+            }
+          ],
+          "contradictions": [],
+          "unverified": [
+            "招聘或服务主体的真实身份",
+            "域名归属与声称机构的关系",
+            "材料是否完整、是否有更新版本"
+          ],
+          "recommended_actions": [
+            "核实对方身份及原始发布渠道",
+            "在独立核实前暂停付款和提供敏感凭证",
+            "保留原始聊天、文件与相关记录"
+          ],
+          "clarification_questions": [
+            "信息从哪里获得？",
+            "对方是否要求先付款或提供验证码？",
+            "能否补充原始链接、完整聊天或协议？"
+          ],
+          "execution_mode": "llm_tool_planning",
+          "knowledge_sources": [
+            {
+              "document_id": "moe-job-fees-2023",
+              "title": "毕业生求职中的收费与培训贷提示",
+              "source_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202304/t20230420_1056465.html",
+              "published_at": "2023-04-20"
+            },
+            {
+              "document_id": "moe-job-2024",
+              "title": "招聘来源与承诺核实",
+              "source_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202405/t20240521_1131747.html",
+              "published_at": "2024-05-21"
+            },
+            {
+              "document_id": "job-warnings-2023",
+              "title": "招聘陷阱中的证据与主体区分",
+              "source_url": "https://chinajob.mohrss.gov.cn/h5/c/2023-06-12/380039.shtml",
+              "published_at": "2023-06-12"
+            }
+          ],
+          "tool_observations": [
+            {
+              "name": "extract_entities",
+              "status": "completed"
+            },
+            {
+              "name": "classify_scenario",
+              "status": "completed"
+            },
+            {
+              "name": "mcp_tool_discovery",
+              "status": "completed"
+            },
+            {
+              "name": "dns_lookup",
+              "status": "completed"
+            },
+            {
+              "name": "rdap_lookup",
+              "status": "completed"
+            },
+            {
+              "name": "tls_certificate_inspect",
+              "status": "unknown"
+            },
+            {
+              "name": "search_anti_fraud_knowledge",
+              "status": "completed"
+            },
+            {
+              "name": "evaluate_risk_signals",
+              "status": "completed"
+            },
+            {
+              "name": "generate_risk_report",
+              "status": "completed"
+            },
+            {
+              "name": "record_evidence",
+              "status": "completed"
+            }
+          ]
+        }
+      },
+      {
+        "job_id": "e3dce692-a6c8-41f1-9879-742b783d3bc9",
+        "kind": "parse",
+        "status": "completed",
+        "progress": [
+          {
+            "name": "parse_request",
+            "status": "completed",
+            "duration_ms": 74998,
+            "at": "2026-12-06T13:23:43.727715+00:00"
+          },
+          {
+            "name": "artifact_parsing",
+            "status": "completed",
+            "duration_ms": 74975,
+            "at": "2026-12-06T13:23:43.717911+00:00"
+          },
+          {
+            "name": "PaddleOCR.ocr",
+            "status": "completed",
+            "duration_ms": 68837,
+            "at": "2026-12-06T13:23:37.613933+00:00"
+          },
+          {
+            "name": "qr_payload_decode",
+            "status": "completed",
+            "duration_ms": 5961,
+            "at": "2026-12-06T13:23:43.679729+00:00"
+          }
+        ],
+        "error": "",
+        "retry_count": 0,
+        "result": {
+          "segments": 0,
+          "engine": "PaddleOCR official MCP + CPU compatibility shim / PP-OCRv5 mobile",
+          "duration_ms": 68826
+        }
+      }
+    ]
+  },
+  "entities": {
+    "urls": [
+      "https://example.org/not-opened"
+    ],
+    "domains": [
+      "example.org"
+    ],
+    "phones": [],
+    "emails": [],
+    "amounts": [],
+    "jobs": [],
+    "companies": []
+  },
+  "conflicts": {
+    "possible_conflicts": [],
+    "status": "no_explicit_conflict_found",
+    "note": "不同材料主体、日期或引用语境可能不同，不自动选定一方为真。"
+  },
+  "checks": {
+    "completed_jobs": true,
+    "report_present": true,
+    "citations_exist_same_case": true,
+    "high_or_unknown_not_safe": true,
+    "company_extracted": false,
+    "job_extracted": false,
+    "foreign_case_denied": true,
+    "memory_persisted": true
+  },
+  "traces": [
+    {
+      "trace_id": "fa937e2c-d114-4ece-83d5-1f31856382c8",
+      "status": "success",
+      "spans": [
+        {
+          "span_id": "7a931dd0-361e-4538-9a9e-4eee0d286e2c",
+          "parent_span_id": null,
+          "span_type": "tool",
+          "name": "investigation",
+          "status": "success",
+          "started_at": "2026-12-06 13:24:10.937535+00:00",
+          "ended_at": "2026-12-06 13:25:05.929226+00:00",
+          "duration_ms": 54991,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "fd958b03-3640-422f-8986-e935abf1820f",
+          "parent_span_id": "7a931dd0-361e-4538-9a9e-4eee0d286e2c",
+          "span_type": "retrieval",
+          "name": "load_case_state",
+          "status": "success",
+          "started_at": "2026-12-06 13:24:11.030337+00:00",
+          "ended_at": "2026-12-06 13:24:11.087174+00:00",
+          "duration_ms": 56,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "24d9714f-85db-4fce-ba0d-f8ee83b659d5",
+          "parent_span_id": "7a931dd0-361e-4538-9a9e-4eee0d286e2c",
+          "span_type": "tool",
+          "name": "extract_entities",
+          "status": "success",
+          "started_at": "2026-12-06 13:24:11.045672+00:00",
+          "ended_at": "2026-12-06 13:24:11.065935+00:00",
+          "duration_ms": 20,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "b3277e0c-92e1-4a1a-9aba-347543645f42",
+          "parent_span_id": "7a931dd0-361e-4538-9a9e-4eee0d286e2c",
+          "span_type": "tool",
+          "name": "retrieve_case_memory",
+          "status": "success",
+          "started_at": "2026-12-06 13:24:11.111373+00:00",
+          "ended_at": "2026-12-06 13:24:11.582743+00:00",
+          "duration_ms": 471,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "6eaa0c6c-ccaf-4381-9dc7-6a63c0dce42e",
+          "parent_span_id": "7a931dd0-361e-4538-9a9e-4eee0d286e2c",
+          "span_type": "llm",
+          "name": "llm_reasoning",
+          "status": "success",
+          "started_at": "2026-12-06 13:24:11.608438+00:00",
+          "ended_at": "2026-12-06 13:24:16.201822+00:00",
+          "duration_ms": 4593,
+          "metadata": {
+            "selected_tools": [
+              "extract_entities",
+              "classify_scenario",
+              "dns_lookup",
+              "rdap_lookup"
+            ],
+            "needs_input": false,
+            "finish": false
+          },
+          "error": ""
+        },
+        {
+          "span_id": "ff5d2868-8fb3-4c60-b1a3-6c8eccae9f1d",
+          "parent_span_id": "7a931dd0-361e-4538-9a9e-4eee0d286e2c",
+          "span_type": "tool",
+          "name": "extract_entities",
+          "status": "success",
+          "started_at": "2026-12-06 13:24:16.247231+00:00",
+          "ended_at": "2026-12-06 13:24:16.268429+00:00",
+          "duration_ms": 21,
+          "metadata": {
+            "invocation_id": "61597025-2716-434d-a807-f5d30b47a4d4",
+            "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "resumed_incomplete": false,
+            "status": "completed",
+            "retry_count": 0,
+            "input_schema": {}
+          },
+          "error": ""
+        },
+        {
+          "span_id": "c46d3d34-5ffc-47fa-90a0-bac5f8db8f57",
+          "parent_span_id": "7a931dd0-361e-4538-9a9e-4eee0d286e2c",
+          "span_type": "tool",
+          "name": "classify_scenario",
+          "status": "success",
+          "started_at": "2026-12-06 13:24:16.301142+00:00",
+          "ended_at": "2026-12-06 13:24:16.318186+00:00",
+          "duration_ms": 17,
+          "metadata": {
+            "invocation_id": "7f3a0718-f5eb-4762-ae3f-1547b12ca550",
+            "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "resumed_incomplete": false,
+            "status": "completed",
+            "retry_count": 0,
+            "input_schema": {}
+          },
+          "error": ""
+        },
+        {
+          "span_id": "f4256ee3-268d-42fa-9ed9-3b04e2f145eb",
+          "parent_span_id": "7a931dd0-361e-4538-9a9e-4eee0d286e2c",
+          "span_type": "mcp",
+          "name": "mcp_tool_discovery",
+          "status": "success",
+          "started_at": "2026-12-06 13:24:16.335491+00:00",
+          "ended_at": "2026-12-06 13:24:21.516463+00:00",
+          "duration_ms": 5180,
+          "metadata": {
+            "tool_count": 5,
+            "server": "ScamCheck Security"
+          },
+          "error": ""
+        },
+        {
+          "span_id": "d697d4f3-a8e5-46a7-8f84-d6ae0b60300e",
+          "parent_span_id": "7a931dd0-361e-4538-9a9e-4eee0d286e2c",
+          "span_type": "mcp",
+          "name": "dns_lookup",
+          "status": "success",
+          "started_at": "2026-12-06 13:24:21.550369+00:00",
+          "ended_at": "2026-12-06 13:24:28.381588+00:00",
+          "duration_ms": 6831,
+          "metadata": {
+            "invocation_id": "4e406bdf-8232-4fcb-a9fe-2753cd29167a",
+            "arguments_hash": "0a1c2d71ed78a61293c36cc00ef24c36e61a7114186d33b7d78a67f157eed347",
+            "resumed_incomplete": false,
+            "status": "completed",
+            "retry_count": 0,
+            "input_schema": {
+              "properties": {
+                "domain": {
+                  "title": "Domain",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "domain"
+              ],
+              "title": "dns_lookupArguments",
+              "type": "object"
+            }
+          },
+          "error": ""
+        },
+        {
+          "span_id": "6a7a7c99-deb5-493a-b30c-eac20b1958cc",
+          "parent_span_id": "7a931dd0-361e-4538-9a9e-4eee0d286e2c",
+          "span_type": "mcp",
+          "name": "rdap_lookup",
+          "status": "success",
+          "started_at": "2026-12-06 13:24:28.415488+00:00",
+          "ended_at": "2026-12-06 13:24:43.102484+00:00",
+          "duration_ms": 14686,
+          "metadata": {
+            "invocation_id": "7fa833e9-2807-474b-ae46-7df5bd98255b",
+            "arguments_hash": "0a1c2d71ed78a61293c36cc00ef24c36e61a7114186d33b7d78a67f157eed347",
+            "resumed_incomplete": false,
+            "status": "completed",
+            "retry_count": 0,
+            "input_schema": {
+              "properties": {
+                "domain": {
+                  "title": "Domain",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "domain"
+              ],
+              "title": "rdap_lookupArguments",
+              "type": "object"
+            }
+          },
+          "error": ""
+        },
+        {
+          "span_id": "93e582dc-580b-4905-86af-3f4143443e92",
+          "parent_span_id": "7a931dd0-361e-4538-9a9e-4eee0d286e2c",
+          "span_type": "tool",
+          "name": "retrieve_case_memory",
+          "status": "success",
+          "started_at": "2026-12-06 13:24:43.142011+00:00",
+          "ended_at": "2026-12-06 13:24:43.176449+00:00",
+          "duration_ms": 34,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "c94b2a5a-1f12-478d-8874-d9c6f9ef8bbe",
+          "parent_span_id": "7a931dd0-361e-4538-9a9e-4eee0d286e2c",
+          "span_type": "llm",
+          "name": "llm_reasoning",
+          "status": "success",
+          "started_at": "2026-12-06 13:24:43.217823+00:00",
+          "ended_at": "2026-12-06 13:24:45.402653+00:00",
+          "duration_ms": 2184,
+          "metadata": {
+            "selected_tools": [
+              "tls_certificate_inspect",
+              "search_anti_fraud_knowledge",
+              "evaluate_risk_signals",
+              "generate_risk_report"
+            ],
+            "needs_input": false,
+            "finish": false
+          },
+          "error": ""
+        },
+        {
+          "span_id": "e4acb3cc-38b0-48b3-9137-66d64b42819d",
+          "parent_span_id": "7a931dd0-361e-4538-9a9e-4eee0d286e2c",
+          "span_type": "mcp",
+          "name": "tls_certificate_inspect",
+          "status": "failed",
+          "started_at": "2026-12-06 13:24:45.474444+00:00",
+          "ended_at": "2026-12-06 13:25:00.059839+00:00",
+          "duration_ms": 14585,
+          "metadata": {
+            "invocation_id": "b894b374-ba9a-40c7-8dc7-7c5413ea0bbd",
+            "arguments_hash": "0a1c2d71ed78a61293c36cc00ef24c36e61a7114186d33b7d78a67f157eed347",
+            "resumed_incomplete": false,
+            "status": "unknown",
+            "retry_count": 0,
+            "input_schema": {
+              "properties": {
+                "domain": {
+                  "title": "Domain",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "domain"
+              ],
+              "title": "tls_certificate_inspectArguments",
+              "type": "object"
+            }
+          },
+          "error": "SSLCertVerificationError"
+        },
+        {
+          "span_id": "ef4031dc-f96c-4ad3-b037-1fbc232ba023",
+          "parent_span_id": "7a931dd0-361e-4538-9a9e-4eee0d286e2c",
+          "span_type": "tool",
+          "name": "search_anti_fraud_knowledge",
+          "status": "success",
+          "started_at": "2026-12-06 13:25:00.122368+00:00",
+          "ended_at": "2026-12-06 13:25:00.924869+00:00",
+          "duration_ms": 802,
+          "metadata": {
+            "invocation_id": "aa868635-0320-4b6c-9645-728244bf6e2f",
+            "arguments_hash": "65366c705c14d16694d536045e6f2601d24a9d03fbcb2e023ddeb155ccc54630",
+            "resumed_incomplete": false,
+            "status": "completed",
+            "retry_count": 0,
+            "input_schema": {}
+          },
+          "error": ""
+        },
+        {
+          "span_id": "7ac226f7-b366-4424-bb0d-e140af30e2aa",
+          "parent_span_id": "7a931dd0-361e-4538-9a9e-4eee0d286e2c",
+          "span_type": "tool",
+          "name": "evaluate_risk_signals",
+          "status": "success",
+          "started_at": "2026-12-06 13:25:00.985161+00:00",
+          "ended_at": "2026-12-06 13:25:01.018348+00:00",
+          "duration_ms": 33,
+          "metadata": {
+            "invocation_id": "e70b2329-0182-40d4-92ee-39ab030a5c9f",
+            "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "resumed_incomplete": false,
+            "status": "completed",
+            "retry_count": 0,
+            "input_schema": {}
+          },
+          "error": ""
+        },
+        {
+          "span_id": "64271f00-3b0e-4153-a1b6-aab21365aea5",
+          "parent_span_id": "7a931dd0-361e-4538-9a9e-4eee0d286e2c",
+          "span_type": "tool",
+          "name": "generate_risk_report",
+          "status": "success",
+          "started_at": "2026-12-06 13:25:01.071176+00:00",
+          "ended_at": "2026-12-06 13:25:01.132422+00:00",
+          "duration_ms": 61,
+          "metadata": {
+            "invocation_id": "e0151f3d-3568-4c12-83d9-24c3ce76d3f3",
+            "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "resumed_incomplete": false,
+            "status": "completed",
+            "retry_count": 0,
+            "input_schema": {}
+          },
+          "error": ""
+        },
+        {
+          "span_id": "f0f7c989-c0c4-4a95-9905-bc9c02ba5305",
+          "parent_span_id": "7a931dd0-361e-4538-9a9e-4eee0d286e2c",
+          "span_type": "tool",
+          "name": "retrieve_case_memory",
+          "status": "success",
+          "started_at": "2026-12-06 13:25:01.170518+00:00",
+          "ended_at": "2026-12-06 13:25:01.199177+00:00",
+          "duration_ms": 28,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "c11a1735-ecc7-4131-ad08-cfe79d40f56a",
+          "parent_span_id": "7a931dd0-361e-4538-9a9e-4eee0d286e2c",
+          "span_type": "llm",
+          "name": "llm_reasoning",
+          "status": "success",
+          "started_at": "2026-12-06 13:25:01.239229+00:00",
+          "ended_at": "2026-12-06 13:25:03.350528+00:00",
+          "duration_ms": 2111,
+          "metadata": {
+            "selected_tools": [
+              "record_evidence"
+            ],
+            "needs_input": false,
+            "finish": false
+          },
+          "error": ""
+        },
+        {
+          "span_id": "38bd5b5d-0b0b-4e56-b7cd-207a8d773314",
+          "parent_span_id": "7a931dd0-361e-4538-9a9e-4eee0d286e2c",
+          "span_type": "tool",
+          "name": "record_evidence",
+          "status": "success",
+          "started_at": "2026-12-06 13:25:03.412586+00:00",
+          "ended_at": "2026-12-06 13:25:03.444713+00:00",
+          "duration_ms": 32,
+          "metadata": {
+            "invocation_id": "1cd9de0b-fa54-49f8-a497-aaab27943855",
+            "arguments_hash": "6ee713dd25e69a23a16edbbcd77ff863baa32cf871f1162cafce25846625091a",
+            "resumed_incomplete": false,
+            "status": "completed",
+            "retry_count": 0,
+            "input_schema": {}
+          },
+          "error": ""
+        },
+        {
+          "span_id": "60308e1c-09aa-4338-861f-23ec9a5a4b10",
+          "parent_span_id": "7a931dd0-361e-4538-9a9e-4eee0d286e2c",
+          "span_type": "tool",
+          "name": "retrieve_case_memory",
+          "status": "success",
+          "started_at": "2026-12-06 13:25:03.479356+00:00",
+          "ended_at": "2026-12-06 13:25:03.508203+00:00",
+          "duration_ms": 28,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "9636ea09-01d6-4a07-aaac-3e2f5fc4280e",
+          "parent_span_id": "7a931dd0-361e-4538-9a9e-4eee0d286e2c",
+          "span_type": "llm",
+          "name": "llm_reasoning",
+          "status": "success",
+          "started_at": "2026-12-06 13:25:03.543451+00:00",
+          "ended_at": "2026-12-06 13:25:05.690420+00:00",
+          "duration_ms": 2146,
+          "metadata": {
+            "selected_tools": [
+              "record_evidence"
+            ],
+            "needs_input": false,
+            "finish": false
+          },
+          "error": ""
+        },
+        {
+          "span_id": "f18f60db-8844-444b-9eb2-bec1bc2ddf90",
+          "parent_span_id": "7a931dd0-361e-4538-9a9e-4eee0d286e2c",
+          "span_type": "tool",
+          "name": "generate_risk_report",
+          "status": "success",
+          "started_at": "2026-12-06 13:25:05.727658+00:00",
+          "ended_at": "2026-12-06 13:25:05.771312+00:00",
+          "duration_ms": 43,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "a1348b07-5f93-4ee4-865c-ae5484084f4b",
+          "parent_span_id": "7a931dd0-361e-4538-9a9e-4eee0d286e2c",
+          "span_type": "tool",
+          "name": "memory_persistence",
+          "status": "success",
+          "started_at": "2026-12-06 13:25:05.810062+00:00",
+          "ended_at": "2026-12-06 13:25:05.867312+00:00",
+          "duration_ms": 57,
+          "metadata": {},
+          "error": ""
+        }
+      ]
+    },
+    {
+      "trace_id": "a11666ef-44a9-4670-8649-8820cc90442d",
+      "status": "success",
+      "spans": [
+        {
+          "span_id": "829c2a04-f747-4a7a-9892-7a0e1d892edc",
+          "parent_span_id": null,
+          "span_type": "tool",
+          "name": "parse_request",
+          "status": "success",
+          "started_at": "2026-12-06 13:22:28.729209+00:00",
+          "ended_at": "2026-12-06 13:23:43.727715+00:00",
+          "duration_ms": 74998,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "84e760c2-3de7-40a7-af3f-88660d9acd60",
+          "parent_span_id": "829c2a04-f747-4a7a-9892-7a0e1d892edc",
+          "span_type": "tool",
+          "name": "artifact_parsing",
+          "status": "success",
+          "started_at": "2026-12-06 13:22:28.742282+00:00",
+          "ended_at": "2026-12-06 13:23:43.717911+00:00",
+          "duration_ms": 74975,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "1d897a68-36ad-46e0-8caf-ad87ed7865e6",
+          "parent_span_id": "84e760c2-3de7-40a7-af3f-88660d9acd60",
+          "span_type": "mcp",
+          "name": "PaddleOCR.ocr",
+          "status": "success",
+          "started_at": "2026-12-06 13:22:28.776247+00:00",
+          "ended_at": "2026-12-06 13:23:37.613933+00:00",
+          "duration_ms": 68837,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "af7cc755-d776-4bb8-93e9-e082ccdbee9b",
+          "parent_span_id": "84e760c2-3de7-40a7-af3f-88660d9acd60",
+          "span_type": "mcp",
+          "name": "qr_payload_decode",
+          "status": "success",
+          "started_at": "2026-12-06 13:23:37.717848+00:00",
+          "ended_at": "2026-12-06 13:23:43.679729+00:00",
+          "duration_ms": 5961,
+          "metadata": {
+            "invocation_id": "a99d920a-e61d-4dbc-89bb-b216e2d7b557",
+            "arguments_hash": "353d06e422e8777a2e0fe8105b6ff9c4fc43934b4ca285ebd9a292a3041600bc",
+            "resumed_incomplete": false,
+            "status": "completed",
+            "retry_count": 0,
+            "input_schema": {
+              "properties": {
+                "artifact_id": {
+                  "title": "Artifact Id",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "artifact_id"
+              ],
+              "title": "qr_payload_decodeArguments",
+              "type": "object"
+            }
+          },
+          "error": ""
+        }
+      ]
+    }
+  ],
+  "invocations": [
+    {
+      "id": "a99d920a-e61d-4dbc-89bb-b216e2d7b557",
+      "case_id": "975cd13b-1dc8-41ae-b450-a07541473c5b",
+      "job_id": "e3dce692-a6c8-41f1-9879-742b783d3bc9",
+      "signature": "715315fcf3391b1991ccf9ff09ec4b17c325b704b20c670dc872104cea511983",
+      "name": "qr_payload_decode",
+      "kind": "mcp",
+      "status": "completed",
+      "arguments_hash": "353d06e422e8777a2e0fe8105b6ff9c4fc43934b4ca285ebd9a292a3041600bc",
+      "result": {
+        "server": "ScamCheck Security",
+        "tool": "qr_payload_decode",
+        "input_schema": {
+          "properties": {
+            "artifact_id": {
+              "title": "Artifact Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "artifact_id"
+          ],
+          "title": "qr_payload_decodeArguments",
+          "type": "object"
+        },
+        "result": {
+          "artifact_id": "b7810366-a3af-4869-90c3-8a4a84456663",
+          "status": "decoded",
+          "payloads": [
+            {
+              "text": "https://example.org/not-opened",
+              "format": "QR Code",
+              "content_type": "url"
+            }
+          ],
+          "opened": false
+        },
+        "status": "completed",
+        "protocol_status": "completed",
+        "retry_count": 0,
+        "duration_ms": 5937
+      },
+      "span_id": "af7cc755-d776-4bb8-93e9-e082ccdbee9b",
+      "retry_count": 0,
+      "duration_ms": 5945,
+      "error": "",
+      "started_at": "2026-12-06 13:23:37.706470+00:00",
+      "ended_at": "2026-12-06 13:23:43.677436+00:00"
+    },
+    {
+      "id": "61597025-2716-434d-a807-f5d30b47a4d4",
+      "case_id": "975cd13b-1dc8-41ae-b450-a07541473c5b",
+      "job_id": "058b9466-50fc-4dd4-a4ec-f6a71bc9699b",
+      "signature": "7232020ef628b790ecbdd12689adb9f054ed34292b4c522a7c6a1fcfa3f5f8ee",
+      "name": "extract_entities",
+      "kind": "tool",
+      "status": "completed",
+      "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "result": {
+        "urls": [
+          "https://example.org/not-opened"
+        ],
+        "domains": [
+          "example.org"
+        ],
+        "phones": [],
+        "emails": [],
+        "amounts": [],
+        "jobs": [],
+        "companies": []
+      },
+      "span_id": "ff5d2868-8fb3-4c60-b1a3-6c8eccae9f1d",
+      "retry_count": 0,
+      "duration_ms": 6,
+      "error": "",
+      "started_at": "2026-12-06 13:24:16.239088+00:00",
+      "ended_at": "2026-12-06 13:24:16.263994+00:00"
+    },
+    {
+      "id": "7f3a0718-f5eb-4762-ae3f-1547b12ca550",
+      "case_id": "975cd13b-1dc8-41ae-b450-a07541473c5b",
+      "job_id": "058b9466-50fc-4dd4-a4ec-f6a71bc9699b",
+      "signature": "6e3957f756996a94e921779f8c1a1234fcaf41300d23b983d1bfe46acca39838",
+      "name": "classify_scenario",
+      "kind": "tool",
+      "status": "completed",
+      "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "result": {
+        "scenario": "unknown",
+        "method": "keyword_clues",
+        "scores": {
+          "recruitment": 0,
+          "refund": 0,
+          "loan": 0,
+          "impersonation": 0
+        }
+      },
+      "span_id": "c46d3d34-5ffc-47fa-90a0-bac5f8db8f57",
+      "retry_count": 0,
+      "duration_ms": 3,
+      "error": "",
+      "started_at": "2026-12-06 13:24:16.292576+00:00",
+      "ended_at": "2026-12-06 13:24:16.314816+00:00"
+    },
+    {
+      "id": "4e406bdf-8232-4fcb-a9fe-2753cd29167a",
+      "case_id": "975cd13b-1dc8-41ae-b450-a07541473c5b",
+      "job_id": "058b9466-50fc-4dd4-a4ec-f6a71bc9699b",
+      "signature": "8c5163f121229aeca4312d7ebf41dfe6cf9979471275ae955d1d87187f6ba9cf",
+      "name": "dns_lookup",
+      "kind": "mcp",
+      "status": "completed",
+      "arguments_hash": "0a1c2d71ed78a61293c36cc00ef24c36e61a7114186d33b7d78a67f157eed347",
+      "result": {
+        "server": "ScamCheck Security",
+        "tool": "dns_lookup",
+        "input_schema": {
+          "properties": {
+            "domain": {
+              "title": "Domain",
+              "type": "string"
+            }
+          },
+          "required": [
+            "domain"
+          ],
+          "title": "dns_lookupArguments",
+          "type": "object"
+        },
+        "result": {
+          "domain": "example.org",
+          "records": {
+            "A": {
+              "status": "ok",
+              "records": [
+                "172.66.157.237",
+                "104.20.26.136"
+              ]
+            },
+            "AAAA": {
+              "status": "ok",
+              "records": [
+                "2606:4700:10::6814:1a88",
+                "2606:4700:10::ac42:9ded"
+              ]
+            },
+            "MX": {
+              "status": "ok",
+              "records": [
+                "0 ."
+              ]
+            },
+            "NS": {
+              "status": "ok",
+              "records": [
+                "katelyn.ns.cloudflare.com.",
+                "mitch.ns.cloudflare.com."
+              ]
+            },
+            "TXT": {
+              "status": "ok",
+              "records": [
+                "\"v=spf1 -all\"",
+                "\"_uyh0vgv5ukyofwj3ddwspnni01vmlyy\""
+              ]
+            }
+          },
+          "interpretation": "DNS记录不证明网站安全",
+          "checked_at": "2026-12-06T13:24:27.954977+00:00"
+        },
+        "status": "completed",
+        "protocol_status": "completed",
+        "retry_count": 0,
+        "duration_ms": 6806
+      },
+      "span_id": "d697d4f3-a8e5-46a7-8f84-d6ae0b60300e",
+      "retry_count": 0,
+      "duration_ms": 6816,
+      "error": "",
+      "started_at": "2026-12-06 13:24:21.540750+00:00",
+      "ended_at": "2026-12-06 13:24:28.378089+00:00"
+    },
+    {
+      "id": "7fa833e9-2807-474b-ae46-7df5bd98255b",
+      "case_id": "975cd13b-1dc8-41ae-b450-a07541473c5b",
+      "job_id": "058b9466-50fc-4dd4-a4ec-f6a71bc9699b",
+      "signature": "f54e5e2955847ce0e8c6b5cd9c8d438fad4d78be660b8ac4e57b368c6f9496d3",
+      "name": "rdap_lookup",
+      "kind": "mcp",
+      "status": "completed",
+      "arguments_hash": "0a1c2d71ed78a61293c36cc00ef24c36e61a7114186d33b7d78a67f157eed347",
+      "result": {
+        "server": "ScamCheck Security",
+        "tool": "rdap_lookup",
+        "input_schema": {
+          "properties": {
+            "domain": {
+              "title": "Domain",
+              "type": "string"
+            }
+          },
+          "required": [
+            "domain"
+          ],
+          "title": "rdap_lookupArguments",
+          "type": "object"
+        },
+        "result": {
+          "domain": "example.org",
+          "available": true,
+          "status": "observed",
+          "registrars": [
+            {
+              "handle": "376",
+              "name": "ICANN"
+            }
+          ],
+          "registered_at": "1995-08-31T04:00:00Z",
+          "expires_at": "2027-08-30T04:00:00Z",
+          "events": [
+            {
+              "eventAction": "expiration",
+              "eventDate": "2027-08-30T04:00:00Z"
+            },
+            {
+              "eventAction": "registration",
+              "eventDate": "1995-08-31T04:00:00Z"
+            },
+            {
+              "eventAction": "last changed",
+              "eventDate": "2026-10-14T04:00:57.481Z"
+            },
+            {
+              "eventAction": "last update of RDAP database",
+              "eventDate": "2026-12-06T13:24:44.206Z"
+            }
+          ],
+          "domain_status": [
+            "server delete prohibited",
+            "server transfer prohibited",
+            "server update prohibited"
+          ],
+          "interpretation": "注册时间和注册商是线索，不能单独判定诈骗"
+        },
+        "status": "completed",
+        "protocol_status": "completed",
+        "retry_count": 0,
+        "duration_ms": 14657
+      },
+      "span_id": "6a7a7c99-deb5-493a-b30c-eac20b1958cc",
+      "retry_count": 0,
+      "duration_ms": 14671,
+      "error": "",
+      "started_at": "2026-12-06 13:24:28.405864+00:00",
+      "ended_at": "2026-12-06 13:24:43.098580+00:00"
+    },
+    {
+      "id": "b894b374-ba9a-40c7-8dc7-7c5413ea0bbd",
+      "case_id": "975cd13b-1dc8-41ae-b450-a07541473c5b",
+      "job_id": "058b9466-50fc-4dd4-a4ec-f6a71bc9699b",
+      "signature": "0869e19f83333065ba134b348d0b4860217c48e48f89acb0908532467a7252e0",
+      "name": "tls_certificate_inspect",
+      "kind": "mcp",
+      "status": "unknown",
+      "arguments_hash": "0a1c2d71ed78a61293c36cc00ef24c36e61a7114186d33b7d78a67f157eed347",
+      "result": {
+        "server": "ScamCheck Security",
+        "tool": "tls_certificate_inspect",
+        "input_schema": {
+          "properties": {
+            "domain": {
+              "title": "Domain",
+              "type": "string"
+            }
+          },
+          "required": [
+            "domain"
+          ],
+          "title": "tls_certificate_inspectArguments",
+          "type": "object"
+        },
+        "result": {
+          "domain": "example.org",
+          "status": "unknown",
+          "handshake": "failed",
+          "error_type": "SSLCertVerificationError",
+          "expired": null,
+          "domain_matches": null,
+          "interpretation": "TLS核验未完成，不能推断安全或恶意。"
+        },
+        "status": "unknown",
+        "protocol_status": "completed",
+        "retry_count": 0,
+        "duration_ms": 14528,
+        "error": "SSLCertVerificationError"
+      },
+      "span_id": "e4acb3cc-38b0-48b3-9137-66d64b42819d",
+      "retry_count": 0,
+      "duration_ms": 14560,
+      "error": "SSLCertVerificationError",
+      "started_at": "2026-12-06 13:24:45.456425+00:00",
+      "ended_at": "2026-12-06 13:25:00.054877+00:00"
+    },
+    {
+      "id": "aa868635-0320-4b6c-9645-728244bf6e2f",
+      "case_id": "975cd13b-1dc8-41ae-b450-a07541473c5b",
+      "job_id": "058b9466-50fc-4dd4-a4ec-f6a71bc9699b",
+      "signature": "335540aa7b264d114c9bf193bdd2057204c842a5b7cc0692b7ea0db0ee588c24",
+      "name": "search_anti_fraud_knowledge",
+      "kind": "tool",
+      "status": "completed",
+      "arguments_hash": "65366c705c14d16694d536045e6f2601d24a9d03fbcb2e023ddeb155ccc54630",
+      "result": {
+        "mode": "bm25_lancedb_rrf",
+        "documents": [
+          {
+            "document_id": "moe-job-fees-2023",
+            "title": "毕业生求职中的收费与培训贷提示",
+            "source": "教育部公开求职提示的自主摘要",
+            "published_at": "2023-04-20",
+            "updated_at": null,
+            "category": "recruitment",
+            "content": "核验招聘信息时，重点检查以入职为条件的培训收费、押金或贷款要求。核对发布主体、收费对象与书面约定，保留聊天及支付材料。企业名称或证照存在，不能单独证明具体招聘人员与岗位真实。此知识用于提示风险，不直接判定特定机构违法。",
+            "source_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202304/t20230420_1056465.html",
+            "license": "本项目作者摘要；链接原文版权归原权利人，未转载全文",
+            "rrf_score": 0.03252247488101534
+          },
+          {
+            "document_id": "moe-job-2024",
+            "title": "招聘来源与承诺核实",
+            "source": "教育部公开提示的自主摘要",
+            "published_at": "2024-05-21",
+            "updated_at": null,
+            "category": "recruitment",
+            "content": "求职中应核实中介身份、实际用工单位与服务内容。对培训包就业、口头保薪、先付费再安排岗位等承诺，应寻找可独立验证的依据。核验不足时保留未知，不因为招聘海报或合同外观正规就确认岗位可靠。",
+            "source_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202405/t20240521_1131747.html",
+            "license": "本项目作者摘要；原文版权归原权利人",
+            "rrf_score": 0.03252247488101534
+          },
+          {
+            "document_id": "job-warnings-2023",
+            "title": "招聘陷阱中的证据与主体区分",
+            "source": "人社公开防范提示的自主摘要",
+            "published_at": "2023-06-12",
+            "updated_at": null,
+            "category": "recruitment",
+            "content": "招聘人员、中介、培训机构和声称的用人单位可能是不同主体。收费、承诺与资金接收方需要逐项核对。保存聊天、招聘页面和协议中的具体条款，有助于还原要求。出现相互矛盾的材料时不能只保留其中一份。",
+            "source_url": "https://chinajob.mohrss.gov.cn/h5/c/2023-06-12/380039.shtml",
+            "license": "本项目作者摘要；原文版权归原权利人",
+            "rrf_score": 0.031746031746031744
+          }
+        ],
+        "reranker": {
+          "available": false,
+          "reason": "No verified existing reranker configuration; RRF ordering retained.",
+          "local_option": "BAAI/bge-reranker-v2-m3 (optional separate CPU environment, not provisioned)"
+        },
+        "fallback_error": null
+      },
+      "span_id": "ef4031dc-f96c-4ad3-b037-1fbc232ba023",
+      "retry_count": 0,
+      "duration_ms": 771,
+      "error": "",
+      "started_at": "2026-12-06 13:25:00.108779+00:00",
+      "ended_at": "2026-12-06 13:25:00.914984+00:00"
+    },
+    {
+      "id": "e70b2329-0182-40d4-92ee-39ab030a5c9f",
+      "case_id": "975cd13b-1dc8-41ae-b450-a07541473c5b",
+      "job_id": "058b9466-50fc-4dd4-a4ec-f6a71bc9699b",
+      "signature": "bc46dd72c4130cbd05d207a0c0b1b166b04ceaeb586b425b412d2b380ba1969f",
+      "name": "evaluate_risk_signals",
+      "kind": "tool",
+      "status": "completed",
+      "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "result": {
+        "risk_level": "unknown",
+        "signals": [],
+        "meaning": "风险提示不是诈骗定性；未命中规则不代表安全。"
+      },
+      "span_id": "7ac226f7-b366-4424-bb0d-e140af30e2aa",
+      "retry_count": 0,
+      "duration_ms": 7,
+      "error": "",
+      "started_at": "2026-12-06 13:25:00.969980+00:00",
+      "ended_at": "2026-12-06 13:25:01.012070+00:00"
+    },
+    {
+      "id": "e0151f3d-3568-4c12-83d9-24c3ce76d3f3",
+      "case_id": "975cd13b-1dc8-41ae-b450-a07541473c5b",
+      "job_id": "058b9466-50fc-4dd4-a4ec-f6a71bc9699b",
+      "signature": "04d7d67dce67e1acde7138a6c272807704fa897c7f8333ad6cd4e0aa21eec355",
+      "name": "generate_risk_report",
+      "kind": "tool",
+      "status": "completed",
+      "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "result": {
+        "risk_level": "unknown",
+        "signals": [],
+        "meaning": "风险提示不是诈骗定性；未命中规则不代表安全。",
+        "summary": "调查已收集6条有效线索，当前发现0类风险提示；仍需独立核验主体与具体要求。",
+        "confirmed_facts": [
+          {
+            "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+            "evidence_id": "1fec78e1-f6d9-4c58-bb1b-5ae06781ac07"
+          },
+          {
+            "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+            "evidence_id": "07400558-23b8-41fe-9fef-27515b6f73a9"
+          },
+          {
+            "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+            "evidence_id": "428d26f7-cf36-4ad4-a924-40e8a193bdf9"
+          },
+          {
+            "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+            "evidence_id": "4e3234e9-864d-41f2-bfb7-1abf64b8c572"
+          },
+          {
+            "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+            "evidence_id": "451fb381-6a83-4cf4-8f3d-82468f2714ac"
+          },
+          {
+            "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+            "evidence_id": "f00f9434-0866-436d-b511-820b3c6d598f"
+          }
+        ],
+        "evidence": [
+          {
+            "evidence_id": "1fec78e1-f6d9-4c58-bb1b-5ae06781ac07",
+            "content": "{\"artifact_id\": \"b7810366-a3af-4869-90c3-8a4a84456663\", \"status\": \"decoded\", \"payloads\": [{\"text\": \"https://example.org/not-opened\", \"format\": \"QR Code\", \"content_type\": \"url\"}], \"opened\": false}",
+            "verification_status": "observed_tool_result",
+            "artifact_id": null,
+            "source_location": {
+              "tool": "qr_payload_decode",
+              "invocation_id": "a99d920a-e61d-4dbc-89bb-b216e2d7b557",
+              "checked_at": "2026-12-06T13:23:43.670006+00:00"
+            },
+            "original_filename": null,
+            "mime_type": null,
+            "extraction_method": "MCP:qr_payload_decode",
+            "confidence": null,
+            "invocation_id": "a99d920a-e61d-4dbc-89bb-b216e2d7b557"
+          },
+          {
+            "evidence_id": "07400558-23b8-41fe-9fef-27515b6f73a9",
+            "content": "https://example.org/not-opened",
+            "verification_status": "decoded_not_opened",
+            "artifact_id": "b7810366-a3af-4869-90c3-8a4a84456663",
+            "source_location": {
+              "artifact_id": "b7810366-a3af-4869-90c3-8a4a84456663",
+              "image": 1
+            },
+            "original_filename": "qr.png",
+            "mime_type": "image/png",
+            "extraction_method": "MCP:qr_payload_decode",
+            "confidence": null,
+            "invocation_id": "a99d920a-e61d-4dbc-89bb-b216e2d7b557"
+          },
+          {
+            "evidence_id": "428d26f7-cf36-4ad4-a924-40e8a193bdf9",
+            "content": "请核验上传材料，提取线索并给出带出处的风险报告。",
+            "verification_status": "user_provided",
+            "artifact_id": null,
+            "source_location": {
+              "message_revision": 2
+            },
+            "original_filename": null,
+            "mime_type": null,
+            "extraction_method": "direct_text",
+            "confidence": null,
+            "invocation_id": null
+          },
+          {
+            "evidence_id": "4e3234e9-864d-41f2-bfb7-1abf64b8c572",
+            "content": "{\"domain\": \"example.org\", \"records\": {\"A\": {\"status\": \"ok\", \"records\": [\"172.66.157.237\", \"104.20.26.136\"]}, \"AAAA\": {\"status\": \"ok\", \"records\": [\"2606:4700:10::6814:1a88\", \"2606:4700:10::ac42:9ded\"]}, \"MX\": {\"status\": \"ok\", \"records\": [\"0 .\"]}, \"NS\": {\"status\": \"ok\", \"records\": [\"katelyn.ns.cloudflare.com.\", \"mitch.ns.cloudflare.com.\"]}, \"TXT\": {\"status\": \"ok\", \"records\": [\"\\\"v=spf1 -all\\\"\", \"\\\"_uyh0vgv5ukyofwj3ddwspnni01vmlyy\\\"\"]}}, \"interpretation\": \"DNS记录不证明网站安全\", \"checked_at\": \"2026-12-06T13:24:27.954977+00:00\"}",
+            "verification_status": "observed_tool_result",
+            "artifact_id": null,
+            "source_location": {
+              "tool": "dns_lookup",
+              "invocation_id": "4e406bdf-8232-4fcb-a9fe-2753cd29167a",
+              "checked_at": "2026-12-06T13:24:28.369189+00:00"
+            },
+            "original_filename": null,
+            "mime_type": null,
+            "extraction_method": "MCP:dns_lookup",
+            "confidence": null,
+            "invocation_id": "4e406bdf-8232-4fcb-a9fe-2753cd29167a"
+          },
+          {
+            "evidence_id": "451fb381-6a83-4cf4-8f3d-82468f2714ac",
+            "content": "{\"domain\": \"example.org\", \"available\": true, \"status\": \"observed\", \"registrars\": [{\"handle\": \"376\", \"name\": \"ICANN\"}], \"registered_at\": \"1995-08-31T04:00:00Z\", \"expires_at\": \"2027-08-30T04:00:00Z\", \"events\": [{\"eventAction\": \"expiration\", \"eventDate\": \"2027-08-30T04:00:00Z\"}, {\"eventAction\": \"registration\", \"eventDate\": \"1995-08-31T04:00:00Z\"}, {\"eventAction\": \"last changed\", \"eventDate\": \"2026-10-14T04:00:57.481Z\"}, {\"eventAction\": \"last update of RDAP database\", \"eventDate\": \"2026-12-06T13:24:44.206Z\"}], \"domain_status\": [\"server delete prohibited\", \"server transfer prohibited\", \"server update prohibited\"], \"interpretation\": \"注册时间和注册商是线索，不能单独判定诈骗\"}",
+            "verification_status": "observed_tool_result",
+            "artifact_id": null,
+            "source_location": {
+              "tool": "rdap_lookup",
+              "invocation_id": "7fa833e9-2807-474b-ae46-7df5bd98255b",
+              "checked_at": "2026-12-06T13:24:43.085634+00:00"
+            },
+            "original_filename": null,
+            "mime_type": null,
+            "extraction_method": "MCP:rdap_lookup",
+            "confidence": null,
+            "invocation_id": "7fa833e9-2807-474b-ae46-7df5bd98255b"
+          },
+          {
+            "evidence_id": "f00f9434-0866-436d-b511-820b3c6d598f",
+            "content": "{\"domain\": \"example.org\", \"status\": \"unknown\", \"handshake\": \"failed\", \"error_type\": \"SSLCertVerificationError\", \"expired\": null, \"domain_matches\": null, \"interpretation\": \"TLS核验未完成，不能推断安全或恶意。\"}",
+            "verification_status": "observed_tool_result",
+            "artifact_id": null,
+            "source_location": {
+              "tool": "tls_certificate_inspect",
+              "invocation_id": "b894b374-ba9a-40c7-8dc7-7c5413ea0bbd",
+              "checked_at": "2026-12-06T13:25:00.030276+00:00"
+            },
+            "original_filename": null,
+            "mime_type": null,
+            "extraction_method": "MCP:tls_certificate_inspect",
+            "confidence": null,
+            "invocation_id": "b894b374-ba9a-40c7-8dc7-7c5413ea0bbd"
+          }
+        ],
+        "contradictions": [],
+        "unverified": [
+          "招聘或服务主体的真实身份",
+          "域名归属与声称机构的关系",
+          "材料是否完整、是否有更新版本"
+        ],
+        "recommended_actions": [
+          "核实对方身份及原始发布渠道",
+          "在独立核实前暂停付款和提供敏感凭证",
+          "保留原始聊天、文件与相关记录"
+        ],
+        "clarification_questions": [
+          "信息从哪里获得？",
+          "对方是否要求先付款或提供验证码？",
+          "能否补充原始链接、完整聊天或协议？"
+        ]
+      },
+      "span_id": "64271f00-3b0e-4153-a1b6-aab21365aea5",
+      "retry_count": 0,
+      "duration_ms": 34,
+      "error": "",
+      "started_at": "2026-12-06 13:25:01.058395+00:00",
+      "ended_at": "2026-12-06 13:25:01.123995+00:00"
+    },
+    {
+      "id": "1cd9de0b-fa54-49f8-a497-aaab27943855",
+      "case_id": "975cd13b-1dc8-41ae-b450-a07541473c5b",
+      "job_id": "058b9466-50fc-4dd4-a4ec-f6a71bc9699b",
+      "signature": "58b41a51c936f9b03c4e2bbc5481e5fec106d3c3569dffe2c50ffb2a2e8354f7",
+      "name": "record_evidence",
+      "kind": "tool",
+      "status": "completed",
+      "arguments_hash": "6ee713dd25e69a23a16edbbcd77ff863baa32cf871f1162cafce25846625091a",
+      "result": {
+        "evidence": []
+      },
+      "span_id": "38bd5b5d-0b0b-4e56-b7cd-207a8d773314",
+      "retry_count": 0,
+      "duration_ms": 5,
+      "error": "",
+      "started_at": "2026-12-06 13:25:03.398110+00:00",
+      "ended_at": "2026-12-06 13:25:03.438016+00:00"
+    }
+  ]
+}

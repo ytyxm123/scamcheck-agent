@@ -1,0 +1,10 @@
+{
+  "stage": "after",
+  "model": "qwen-plus",
+  "embedding": "text-embedding-v4",
+  "transport": "Django APIClient + real JWT, real worker subprocess; not browser automation",
+  "dataset_sha256": "52259f333c8143159c11ea5a729a1fe964584485a7ec1f9c2ede96e9fdc2fe11",
+  "synthetic": true,
+  "private_runtime": "D:\\备战工作\\projects\\scamcheck-agent\\.run\\phase7\\after-20261206T130406470094Z",
+  "mocked": false
+}

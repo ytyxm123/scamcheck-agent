@@ -1,0 +1,4112 @@
+{
+  "runtime": "memory-20261206T131517901095Z",
+  "tables": {
+    "web_investigationcase": [
+      {
+        "id": "09bc22a851c84724b3645d1699dd323a",
+        "title": "多轮记忆真实API验收",
+        "state": {
+          "pending_questions": [
+            "请提供乙测试有限公司的官方注册信息（如统一社会信用代码、工商登记网址）或其真实官网域名，以便核验‘example.org’是否为其合法使用平台。"
+          ],
+          "summary": "调查已收集9条有效线索，当前发现2类风险提示；仍需独立核验主体与具体要求。"
+        },
+        "revision": 6,
+        "created_at": "2026-12-06 13:15:57.143374",
+        "updated_at": "2026-12-06 13:23:12.930807",
+        "owner_id": 1
+      }
+    ],
+    "web_casemessage": [
+      {
+        "id": 1,
+        "role": "user",
+        "content": "请核验这张招聘截图。",
+        "created_at": "2026-12-06 13:18:41.647377",
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      },
+      {
+        "id": 2,
+        "role": "assistant",
+        "content": "需要补充：材料中未提取到公司名称、招聘平台网址、联系方式或收款账户等可验证主体信息。请提供招聘截图中的完整文字（尤其是发布方名称、链接、二维码、联系人、收款方式等）或原始图片以便进一步核验。",
+        "created_at": "2026-12-06 13:19:27.243385",
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      },
+      {
+        "id": 3,
+        "role": "user",
+        "content": "公司：甲测试有限公司",
+        "created_at": "2026-12-06 13:19:31.139579",
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      },
+      {
+        "id": 4,
+        "role": "assistant",
+        "content": "需要补充：材料中未提取到公司名称、招聘平台网址、联系方式或收款账户等可验证主体信息。请提供招聘截图中的完整文字（尤其是发布方名称、链接、二维码、联系人、收款方式等）或原始图片以便进一步核验。",
+        "created_at": "2026-12-06 13:20:18.968719",
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      },
+      {
+        "id": 5,
+        "role": "user",
+        "content": "报名网址：https://example.org",
+        "created_at": "2026-12-06 13:20:21.959330",
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      },
+      {
+        "id": 6,
+        "role": "assistant",
+        "content": "需要补充：请提供甲测试有限公司的官方注册信息（如统一社会信用代码、工商登记网址）或其真实官网域名，以便核验‘example.org’是否为其合法使用平台。",
+        "created_at": "2026-12-06 13:21:52.172790",
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      },
+      {
+        "id": 7,
+        "role": "user",
+        "content": "补充：要求先交培训费3000元。",
+        "created_at": "2026-12-06 13:21:54.898875",
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      },
+      {
+        "id": 8,
+        "role": "assistant",
+        "content": "需要补充：请提供甲测试有限公司的官方注册信息（如统一社会信用代码、工商登记网址）或其真实官网域名，以便核验‘example.org’是否为其合法使用平台。",
+        "created_at": "2026-12-06 13:22:31.640574",
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      },
+      {
+        "id": 9,
+        "role": "user",
+        "content": "更正：公司：乙测试有限公司",
+        "created_at": "2026-12-06 13:22:34.166989",
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      },
+      {
+        "id": 10,
+        "role": "assistant",
+        "content": "需要补充：请提供乙测试有限公司的官方注册信息（如统一社会信用代码、工商登记网址）或其真实官网域名，以便核验‘example.org’是否为其合法使用平台。",
+        "created_at": "2026-12-06 13:23:12.928867",
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      }
+    ],
+    "web_artifact": [
+      {
+        "id": "2945f9707fbb4c32bfcd329ea56dab26",
+        "artifact_type": "image",
+        "original_filename": "memory.png",
+        "mime_type": "image/png",
+        "file_hash": "ecf2cc485a6f7f55e69df12c18b202c68dd88503dd3f456c4dd4535ef81f6634",
+        "storage_name": "09bc22a8-51c8-4724-b364-5d1699dd323a/2945f970-7fbb-4c32-bfcd-329ea56dab26.png",
+        "extraction_status": "completed",
+        "extracted_text": "测试招聘通知：入职前要求先交培训费3000元。",
+        "structured_content": {
+          "page_count": 1,
+          "ocr_transport": "MCP stdio",
+          "schema": {
+            "properties": {
+              "input_data": {
+                "type": "string",
+                "description": "File input. Format depends on the configured inference\nprovider; see the tool description for supported forms."
+              },
+              "output_mode": {
+                "default": "simple",
+                "type": "string",
+                "description": "``simple`` for plain text, ``detailed`` for JSON."
+              },
+              "file_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "``image`` or ``pdf`` when required by the HTTP API."
+              },
+              "return_images": {
+                "default": true,
+                "type": "boolean",
+                "description": "Whether to include images in document parsing output."
+              },
+              "runtime_params": {
+                "anyOf": [
+                  {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional pipeline parameters as a JSON object."
+              }
+            },
+            "required": [
+              "input_data"
+            ],
+            "type": "object",
+            "additionalProperties": false
+          },
+          "qr": {
+            "artifact_id": "2945f970-7fbb-4c32-bfcd-329ea56dab26",
+            "status": "no_code",
+            "payloads": [],
+            "opened": false
+          }
+        },
+        "extraction_engine": "PaddleOCR official MCP + CPU compatibility shim / PP-OCRv5 mobile",
+        "error": "",
+        "created_at": "2026-12-06 13:15:57.314767",
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      }
+    ],
+    "web_extractedsegment": [
+      {
+        "id": "7e44ba1bf4e0489db8329e4c93814512",
+        "text": "测试招聘通知：入职前要求先交培训费3000元。",
+        "page_number": 1,
+        "paragraph_index": 0,
+        "bounding_box": [
+          [
+            30,
+            79
+          ],
+          [
+            857,
+            79
+          ],
+          [
+            857,
+            120
+          ],
+          [
+            30,
+            120
+          ]
+        ],
+        "source_type": "ocr",
+        "extraction_confidence": 1.0,
+        "location": {
+          "image": 1
+        },
+        "artifact_id": "2945f9707fbb4c32bfcd329ea56dab26"
+      }
+    ],
+    "web_evidence": [
+      {
+        "id": "ef2556f18d6b4ba280ba9cdd7c48e175",
+        "evidence_type": "ocr",
+        "content": "测试招聘通知：入职前要求先交培训费3000元。",
+        "source_location": {
+          "segment_id": "7e44ba1b-f4e0-489d-b832-9e4c93814512",
+          "page_number": 1,
+          "paragraph_index": 0,
+          "bounding_box": [
+            [
+              30,
+              79
+            ],
+            [
+              857,
+              79
+            ],
+            [
+              857,
+              120
+            ],
+            [
+              30,
+              120
+            ]
+          ],
+          "location": {
+            "image": 1
+          }
+        },
+        "source_url": "",
+        "extraction_method": "PaddleOCR official MCP + CPU compatibility shim / PP-OCRv5 mobile",
+        "confidence": 1.0,
+        "verification_status": "extracted_unverified",
+        "active": 1,
+        "created_at": "2026-12-06 13:18:29.186097",
+        "artifact_id": "2945f9707fbb4c32bfcd329ea56dab26",
+        "case_id": "09bc22a851c84724b3645d1699dd323a",
+        "invocation_id": null
+      },
+      {
+        "id": "461a475406684eb2aea0475ea5741300",
+        "evidence_type": "mcp_observation",
+        "content": {
+          "artifact_id": "2945f970-7fbb-4c32-bfcd-329ea56dab26",
+          "status": "no_code",
+          "payloads": [],
+          "opened": false
+        },
+        "source_location": {
+          "tool": "qr_payload_decode",
+          "invocation_id": "4d7fb87c-e1be-4af5-bfe8-c5190dfd09b4",
+          "checked_at": "2026-12-06T13:18:38.806182+00:00"
+        },
+        "source_url": "",
+        "extraction_method": "MCP:qr_payload_decode",
+        "confidence": null,
+        "verification_status": "observed_tool_result",
+        "active": 1,
+        "created_at": "2026-12-06 13:18:38.810512",
+        "artifact_id": null,
+        "case_id": "09bc22a851c84724b3645d1699dd323a",
+        "invocation_id": "4d7fb87ce1be4af5bfe8c5190dfd09b4"
+      },
+      {
+        "id": "52677ea9acc0488c8342ba5c10750d56",
+        "evidence_type": "user_statement",
+        "content": "请核验这张招聘截图。",
+        "source_location": {
+          "message_revision": 2
+        },
+        "source_url": "",
+        "extraction_method": "direct_text",
+        "confidence": null,
+        "verification_status": "user_provided",
+        "active": 1,
+        "created_at": "2026-12-06 13:18:41.653807",
+        "artifact_id": null,
+        "case_id": "09bc22a851c84724b3645d1699dd323a",
+        "invocation_id": null
+      },
+      {
+        "id": "ec2a1ec47fae448e8b7f90fa0cba7afb",
+        "evidence_type": "user_statement",
+        "content": "公司：甲测试有限公司",
+        "source_location": {
+          "message_revision": 3
+        },
+        "source_url": "",
+        "extraction_method": "direct_text",
+        "confidence": null,
+        "verification_status": "user_provided",
+        "active": 0,
+        "created_at": "2026-12-06 13:19:31.146450",
+        "artifact_id": null,
+        "case_id": "09bc22a851c84724b3645d1699dd323a",
+        "invocation_id": null
+      },
+      {
+        "id": "0ab98da789e843c9a10973a661b6e805",
+        "evidence_type": "user_statement",
+        "content": "报名网址：https://example.org",
+        "source_location": {
+          "message_revision": 4
+        },
+        "source_url": "",
+        "extraction_method": "direct_text",
+        "confidence": null,
+        "verification_status": "user_provided",
+        "active": 1,
+        "created_at": "2026-12-06 13:20:21.964472",
+        "artifact_id": null,
+        "case_id": "09bc22a851c84724b3645d1699dd323a",
+        "invocation_id": null
+      },
+      {
+        "id": "08cd0983442e43a29b3be1a24d495cf3",
+        "evidence_type": "mcp_observation",
+        "content": {
+          "domain": "example.org",
+          "records": {
+            "A": {
+              "status": "ok",
+              "records": [
+                "104.20.26.136",
+                "172.66.157.237"
+              ]
+            },
+            "AAAA": {
+              "status": "ok",
+              "records": [
+                "2606:4700:10::ac42:9ded",
+                "2606:4700:10::6814:1a88"
+              ]
+            },
+            "MX": {
+              "status": "ok",
+              "records": [
+                "0 ."
+              ]
+            },
+            "NS": {
+              "status": "ok",
+              "records": [
+                "mitch.ns.cloudflare.com.",
+                "katelyn.ns.cloudflare.com."
+              ]
+            },
+            "TXT": {
+              "status": "ok",
+              "records": [
+                "\"_uyh0vgv5ukyofwj3ddwspnni01vmlyy\"",
+                "\"v=spf1 -all\""
+              ]
+            }
+          },
+          "interpretation": "DNS记录不证明网站安全",
+          "checked_at": "2026-12-06T13:21:19.699433+00:00"
+        },
+        "source_location": {
+          "tool": "dns_lookup",
+          "invocation_id": "94d2845d-3f95-4596-86da-c3975127a00e",
+          "checked_at": "2026-12-06T13:21:20.192782+00:00"
+        },
+        "source_url": "",
+        "extraction_method": "MCP:dns_lookup",
+        "confidence": null,
+        "verification_status": "observed_tool_result",
+        "active": 1,
+        "created_at": "2026-12-06 13:21:20.198631",
+        "artifact_id": null,
+        "case_id": "09bc22a851c84724b3645d1699dd323a",
+        "invocation_id": "94d2845d3f95459686dac3975127a00e"
+      },
+      {
+        "id": "dcf7a28f904648199b09eca1ba591615",
+        "evidence_type": "mcp_observation",
+        "content": {
+          "domain": "example.org",
+          "available": true,
+          "status": "observed",
+          "registrars": [
+            {
+              "handle": "376",
+              "name": "ICANN"
+            }
+          ],
+          "registered_at": "1995-08-31T04:00:00Z",
+          "expires_at": "2027-08-30T04:00:00Z",
+          "events": [
+            {
+              "eventAction": "expiration",
+              "eventDate": "2027-08-30T04:00:00Z"
+            },
+            {
+              "eventAction": "registration",
+              "eventDate": "1995-08-31T04:00:00Z"
+            },
+            {
+              "eventAction": "last changed",
+              "eventDate": "2026-10-14T04:00:57.481Z"
+            },
+            {
+              "eventAction": "last update of RDAP database",
+              "eventDate": "2026-12-06T13:21:33.339Z"
+            }
+          ],
+          "domain_status": [
+            "server delete prohibited",
+            "server transfer prohibited",
+            "server update prohibited"
+          ],
+          "interpretation": "注册时间和注册商是线索，不能单独判定诈骗"
+        },
+        "source_location": {
+          "tool": "rdap_lookup",
+          "invocation_id": "adc71511-4c46-4526-8887-325acad37ca0",
+          "checked_at": "2026-12-06T13:21:31.800881+00:00"
+        },
+        "source_url": "",
+        "extraction_method": "MCP:rdap_lookup",
+        "confidence": null,
+        "verification_status": "observed_tool_result",
+        "active": 1,
+        "created_at": "2026-12-06 13:21:31.807529",
+        "artifact_id": null,
+        "case_id": "09bc22a851c84724b3645d1699dd323a",
+        "invocation_id": "adc715114c4645268887325acad37ca0"
+      },
+      {
+        "id": "7729f682a50b4e41aa1ffcee414cfbdb",
+        "evidence_type": "mcp_observation",
+        "content": {
+          "domain": "example.org",
+          "status": "unknown",
+          "handshake": "failed",
+          "error_type": "SSLCertVerificationError",
+          "expired": null,
+          "domain_matches": null,
+          "interpretation": "TLS核验未完成，不能推断安全或恶意。"
+        },
+        "source_location": {
+          "tool": "tls_certificate_inspect",
+          "invocation_id": "efb67cc8-7010-4165-b112-622331f20c4d",
+          "checked_at": "2026-12-06T13:21:40.253425+00:00"
+        },
+        "source_url": "",
+        "extraction_method": "MCP:tls_certificate_inspect",
+        "confidence": null,
+        "verification_status": "observed_tool_result",
+        "active": 1,
+        "created_at": "2026-12-06 13:21:40.257384",
+        "artifact_id": null,
+        "case_id": "09bc22a851c84724b3645d1699dd323a",
+        "invocation_id": "efb67cc870104165b112622331f20c4d"
+      },
+      {
+        "id": "46a6a91deb5c4de9b8f9ae564011deb0",
+        "evidence_type": "mcp_observation",
+        "content": {
+          "domain": "example.org",
+          "claimed_brand": "甲测试有限公司",
+          "max_label_similarity": 0.0,
+          "punycode": false,
+          "many_subdomains": false,
+          "brand_only_in_subdomain": false,
+          "verification_status": "clue_only",
+          "malicious": null,
+          "interpretation": "相似性不是域名归属或恶意判定；缺少官方域名对照时无法确认冒充"
+        },
+        "source_location": {
+          "tool": "domain_similarity_check",
+          "invocation_id": "18acf2af-49ce-4174-8965-002da4112283",
+          "checked_at": "2026-12-06T13:21:47.734139+00:00"
+        },
+        "source_url": "",
+        "extraction_method": "MCP:domain_similarity_check",
+        "confidence": null,
+        "verification_status": "observed_tool_result",
+        "active": 0,
+        "created_at": "2026-12-06 13:21:47.738244",
+        "artifact_id": null,
+        "case_id": "09bc22a851c84724b3645d1699dd323a",
+        "invocation_id": "18acf2af49ce41748965002da4112283"
+      },
+      {
+        "id": "b487522e25bc4194adb75ebc34ce5826",
+        "evidence_type": "user_statement",
+        "content": "补充：要求先交培训费3000元。",
+        "source_location": {
+          "message_revision": 5
+        },
+        "source_url": "",
+        "extraction_method": "direct_text",
+        "confidence": null,
+        "verification_status": "user_provided",
+        "active": 1,
+        "created_at": "2026-12-06 13:21:54.904189",
+        "artifact_id": null,
+        "case_id": "09bc22a851c84724b3645d1699dd323a",
+        "invocation_id": null
+      },
+      {
+        "id": "a60070e0cbbf4dbcb47392d5632caa54",
+        "evidence_type": "user_statement",
+        "content": "更正：公司：乙测试有限公司",
+        "source_location": {
+          "message_revision": 6
+        },
+        "source_url": "",
+        "extraction_method": "direct_text",
+        "confidence": null,
+        "verification_status": "user_provided",
+        "active": 1,
+        "created_at": "2026-12-06 13:22:34.168628",
+        "artifact_id": null,
+        "case_id": "09bc22a851c84724b3645d1699dd323a",
+        "invocation_id": null
+      }
+    ],
+    "web_riskreport": [
+      {
+        "id": "f3b287119c7b4eb9b5cb15ed7cf3de88",
+        "revision": 2,
+        "risk_level": "high",
+        "content": {
+          "risk_level": "high",
+          "signals": [
+            {
+              "signal_id": "upfront_payment:ef2556f1-8d6b-4ba2-80ba-9cdd7c48e175",
+              "category": "upfront_payment",
+              "severity": "high",
+              "description": "材料出现先付款、押金或培训收费要求，需核验收费主体及条件。",
+              "evidence_ids": [
+                "ef2556f1-8d6b-4ba2-80ba-9cdd7c48e175"
+              ],
+              "verification_status": "observed_in_material"
+            }
+          ],
+          "meaning": "风险提示不是诈骗定性；未命中规则不代表安全。",
+          "summary": "调查已收集3条有效线索，当前发现1类风险提示；仍需独立核验主体与具体要求。",
+          "confirmed_facts": [
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "ef2556f1-8d6b-4ba2-80ba-9cdd7c48e175"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "461a4754-0668-4eb2-aea0-475ea5741300"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "52677ea9-acc0-488c-8342-ba5c10750d56"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_id": "ef2556f1-8d6b-4ba2-80ba-9cdd7c48e175",
+              "content": "测试招聘通知：入职前要求先交培训费3000元。",
+              "verification_status": "extracted_unverified",
+              "artifact_id": "2945f970-7fbb-4c32-bfcd-329ea56dab26",
+              "source_location": {
+                "segment_id": "7e44ba1b-f4e0-489d-b832-9e4c93814512",
+                "page_number": 1,
+                "paragraph_index": 0,
+                "bounding_box": [
+                  [
+                    30,
+                    79
+                  ],
+                  [
+                    857,
+                    79
+                  ],
+                  [
+                    857,
+                    120
+                  ],
+                  [
+                    30,
+                    120
+                  ]
+                ],
+                "location": {
+                  "image": 1
+                }
+              },
+              "original_filename": "memory.png",
+              "mime_type": "image/png",
+              "extraction_method": "PaddleOCR official MCP + CPU compatibility shim / PP-OCRv5 mobile",
+              "confidence": 1.0,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "461a4754-0668-4eb2-aea0-475ea5741300",
+              "content": "{\"artifact_id\": \"2945f970-7fbb-4c32-bfcd-329ea56dab26\", \"status\": \"no_code\", \"payloads\": [], \"opened\": false}",
+              "verification_status": "observed_tool_result",
+              "artifact_id": null,
+              "source_location": {
+                "tool": "qr_payload_decode",
+                "invocation_id": "4d7fb87c-e1be-4af5-bfe8-c5190dfd09b4",
+                "checked_at": "2026-12-06T13:18:38.806182+00:00"
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "MCP:qr_payload_decode",
+              "confidence": null,
+              "invocation_id": "4d7fb87c-e1be-4af5-bfe8-c5190dfd09b4"
+            },
+            {
+              "evidence_id": "52677ea9-acc0-488c-8342-ba5c10750d56",
+              "content": "请核验这张招聘截图。",
+              "verification_status": "user_provided",
+              "artifact_id": null,
+              "source_location": {
+                "message_revision": 2
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "direct_text",
+              "confidence": null,
+              "invocation_id": null
+            }
+          ],
+          "contradictions": [],
+          "unverified": [
+            "招聘或服务主体的真实身份",
+            "域名归属与声称机构的关系",
+            "材料是否完整、是否有更新版本"
+          ],
+          "recommended_actions": [
+            "核实对方身份及原始发布渠道",
+            "在独立核实前暂停付款和提供敏感凭证",
+            "保留原始聊天、文件与相关记录"
+          ],
+          "clarification_questions": [
+            "材料中未提取到公司名称、招聘平台网址、联系方式或收款账户等可验证主体信息。请提供招聘截图中的完整文字（尤其是发布方名称、链接、二维码、联系人、收款方式等）或原始图片以便进一步核验。"
+          ],
+          "provisional": true,
+          "execution_mode": "llm_tool_planning"
+        },
+        "created_at": "2026-12-06 13:19:27.237688",
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      },
+      {
+        "id": "2eddb5c9780049fea85e350c30468859",
+        "revision": 3,
+        "risk_level": "high",
+        "content": {
+          "risk_level": "high",
+          "signals": [
+            {
+              "signal_id": "upfront_payment:ef2556f1-8d6b-4ba2-80ba-9cdd7c48e175",
+              "category": "upfront_payment",
+              "severity": "high",
+              "description": "材料出现先付款、押金或培训收费要求，需核验收费主体及条件。",
+              "evidence_ids": [
+                "ef2556f1-8d6b-4ba2-80ba-9cdd7c48e175"
+              ],
+              "verification_status": "observed_in_material"
+            }
+          ],
+          "meaning": "风险提示不是诈骗定性；未命中规则不代表安全。",
+          "summary": "调查已收集4条有效线索，当前发现1类风险提示；仍需独立核验主体与具体要求。",
+          "confirmed_facts": [
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "ef2556f1-8d6b-4ba2-80ba-9cdd7c48e175"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "461a4754-0668-4eb2-aea0-475ea5741300"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "52677ea9-acc0-488c-8342-ba5c10750d56"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "ec2a1ec4-7fae-448e-8b7f-90fa0cba7afb"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_id": "ef2556f1-8d6b-4ba2-80ba-9cdd7c48e175",
+              "content": "测试招聘通知：入职前要求先交培训费3000元。",
+              "verification_status": "extracted_unverified",
+              "artifact_id": "2945f970-7fbb-4c32-bfcd-329ea56dab26",
+              "source_location": {
+                "segment_id": "7e44ba1b-f4e0-489d-b832-9e4c93814512",
+                "page_number": 1,
+                "paragraph_index": 0,
+                "bounding_box": [
+                  [
+                    30,
+                    79
+                  ],
+                  [
+                    857,
+                    79
+                  ],
+                  [
+                    857,
+                    120
+                  ],
+                  [
+                    30,
+                    120
+                  ]
+                ],
+                "location": {
+                  "image": 1
+                }
+              },
+              "original_filename": "memory.png",
+              "mime_type": "image/png",
+              "extraction_method": "PaddleOCR official MCP + CPU compatibility shim / PP-OCRv5 mobile",
+              "confidence": 1.0,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "461a4754-0668-4eb2-aea0-475ea5741300",
+              "content": "{\"artifact_id\": \"2945f970-7fbb-4c32-bfcd-329ea56dab26\", \"status\": \"no_code\", \"payloads\": [], \"opened\": false}",
+              "verification_status": "observed_tool_result",
+              "artifact_id": null,
+              "source_location": {
+                "tool": "qr_payload_decode",
+                "invocation_id": "4d7fb87c-e1be-4af5-bfe8-c5190dfd09b4",
+                "checked_at": "2026-12-06T13:18:38.806182+00:00"
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "MCP:qr_payload_decode",
+              "confidence": null,
+              "invocation_id": "4d7fb87c-e1be-4af5-bfe8-c5190dfd09b4"
+            },
+            {
+              "evidence_id": "52677ea9-acc0-488c-8342-ba5c10750d56",
+              "content": "请核验这张招聘截图。",
+              "verification_status": "user_provided",
+              "artifact_id": null,
+              "source_location": {
+                "message_revision": 2
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "direct_text",
+              "confidence": null,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "ec2a1ec4-7fae-448e-8b7f-90fa0cba7afb",
+              "content": "公司：甲测试有限公司",
+              "verification_status": "user_provided",
+              "artifact_id": null,
+              "source_location": {
+                "message_revision": 3
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "direct_text",
+              "confidence": null,
+              "invocation_id": null
+            }
+          ],
+          "contradictions": [],
+          "unverified": [
+            "招聘或服务主体的真实身份",
+            "域名归属与声称机构的关系",
+            "材料是否完整、是否有更新版本"
+          ],
+          "recommended_actions": [
+            "核实对方身份及原始发布渠道",
+            "在独立核实前暂停付款和提供敏感凭证",
+            "保留原始聊天、文件与相关记录"
+          ],
+          "clarification_questions": [
+            "材料中未提取到公司名称、招聘平台网址、联系方式或收款账户等可验证主体信息。请提供招聘截图中的完整文字（尤其是发布方名称、链接、二维码、联系人、收款方式等）或原始图片以便进一步核验。"
+          ],
+          "provisional": true,
+          "execution_mode": "llm_tool_planning"
+        },
+        "created_at": "2026-12-06 13:20:18.963150",
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      },
+      {
+        "id": "97e46ac04e484c0ba46ae2fb2ca0944d",
+        "revision": 4,
+        "risk_level": "high",
+        "content": {
+          "risk_level": "high",
+          "signals": [
+            {
+              "signal_id": "upfront_payment:ef2556f1-8d6b-4ba2-80ba-9cdd7c48e175",
+              "category": "upfront_payment",
+              "severity": "high",
+              "description": "材料出现先付款、押金或培训收费要求，需核验收费主体及条件。",
+              "evidence_ids": [
+                "ef2556f1-8d6b-4ba2-80ba-9cdd7c48e175"
+              ],
+              "verification_status": "observed_in_material"
+            }
+          ],
+          "meaning": "风险提示不是诈骗定性；未命中规则不代表安全。",
+          "summary": "调查已收集9条有效线索，当前发现1类风险提示；仍需独立核验主体与具体要求。",
+          "confirmed_facts": [
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "ef2556f1-8d6b-4ba2-80ba-9cdd7c48e175"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "461a4754-0668-4eb2-aea0-475ea5741300"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "52677ea9-acc0-488c-8342-ba5c10750d56"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "ec2a1ec4-7fae-448e-8b7f-90fa0cba7afb"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "0ab98da7-89e8-43c9-a109-73a661b6e805"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "08cd0983-442e-43a2-9b3b-e1a24d495cf3"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "dcf7a28f-9046-4819-9b09-eca1ba591615"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "7729f682-a50b-4e41-aa1f-fcee414cfbdb"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_id": "ef2556f1-8d6b-4ba2-80ba-9cdd7c48e175",
+              "content": "测试招聘通知：入职前要求先交培训费3000元。",
+              "verification_status": "extracted_unverified",
+              "artifact_id": "2945f970-7fbb-4c32-bfcd-329ea56dab26",
+              "source_location": {
+                "segment_id": "7e44ba1b-f4e0-489d-b832-9e4c93814512",
+                "page_number": 1,
+                "paragraph_index": 0,
+                "bounding_box": [
+                  [
+                    30,
+                    79
+                  ],
+                  [
+                    857,
+                    79
+                  ],
+                  [
+                    857,
+                    120
+                  ],
+                  [
+                    30,
+                    120
+                  ]
+                ],
+                "location": {
+                  "image": 1
+                }
+              },
+              "original_filename": "memory.png",
+              "mime_type": "image/png",
+              "extraction_method": "PaddleOCR official MCP + CPU compatibility shim / PP-OCRv5 mobile",
+              "confidence": 1.0,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "461a4754-0668-4eb2-aea0-475ea5741300",
+              "content": "{\"artifact_id\": \"2945f970-7fbb-4c32-bfcd-329ea56dab26\", \"status\": \"no_code\", \"payloads\": [], \"opened\": false}",
+              "verification_status": "observed_tool_result",
+              "artifact_id": null,
+              "source_location": {
+                "tool": "qr_payload_decode",
+                "invocation_id": "4d7fb87c-e1be-4af5-bfe8-c5190dfd09b4",
+                "checked_at": "2026-12-06T13:18:38.806182+00:00"
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "MCP:qr_payload_decode",
+              "confidence": null,
+              "invocation_id": "4d7fb87c-e1be-4af5-bfe8-c5190dfd09b4"
+            },
+            {
+              "evidence_id": "52677ea9-acc0-488c-8342-ba5c10750d56",
+              "content": "请核验这张招聘截图。",
+              "verification_status": "user_provided",
+              "artifact_id": null,
+              "source_location": {
+                "message_revision": 2
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "direct_text",
+              "confidence": null,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "ec2a1ec4-7fae-448e-8b7f-90fa0cba7afb",
+              "content": "公司：甲测试有限公司",
+              "verification_status": "user_provided",
+              "artifact_id": null,
+              "source_location": {
+                "message_revision": 3
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "direct_text",
+              "confidence": null,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "0ab98da7-89e8-43c9-a109-73a661b6e805",
+              "content": "报名网址：https://example.org",
+              "verification_status": "user_provided",
+              "artifact_id": null,
+              "source_location": {
+                "message_revision": 4
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "direct_text",
+              "confidence": null,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "08cd0983-442e-43a2-9b3b-e1a24d495cf3",
+              "content": "{\"domain\": \"example.org\", \"records\": {\"A\": {\"status\": \"ok\", \"records\": [\"104.20.26.136\", \"172.66.157.237\"]}, \"AAAA\": {\"status\": \"ok\", \"records\": [\"2606:4700:10::ac42:9ded\", \"2606:4700:10::6814:1a88\"]}, \"MX\": {\"status\": \"ok\", \"records\": [\"0 .\"]}, \"NS\": {\"status\": \"ok\", \"records\": [\"mitch.ns.cloudflare.com.\", \"katelyn.ns.cloudflare.com.\"]}, \"TXT\": {\"status\": \"ok\", \"records\": [\"\\\"_uyh0vgv5ukyofwj3ddwspnni01vmlyy\\\"\", \"\\\"v=spf1 -all\\\"\"]}}, \"interpretation\": \"DNS记录不证明网站安全\", \"checked_at\": \"2026-12-06T13:21:19.699433+00:00\"}",
+              "verification_status": "observed_tool_result",
+              "artifact_id": null,
+              "source_location": {
+                "tool": "dns_lookup",
+                "invocation_id": "94d2845d-3f95-4596-86da-c3975127a00e",
+                "checked_at": "2026-12-06T13:21:20.192782+00:00"
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "MCP:dns_lookup",
+              "confidence": null,
+              "invocation_id": "94d2845d-3f95-4596-86da-c3975127a00e"
+            },
+            {
+              "evidence_id": "dcf7a28f-9046-4819-9b09-eca1ba591615",
+              "content": "{\"domain\": \"example.org\", \"available\": true, \"status\": \"observed\", \"registrars\": [{\"handle\": \"376\", \"name\": \"ICANN\"}], \"registered_at\": \"1995-08-31T04:00:00Z\", \"expires_at\": \"2027-08-30T04:00:00Z\", \"events\": [{\"eventAction\": \"expiration\", \"eventDate\": \"2027-08-30T04:00:00Z\"}, {\"eventAction\": \"registration\", \"eventDate\": \"1995-08-31T04:00:00Z\"}, {\"eventAction\": \"last changed\", \"eventDate\": \"2026-10-14T04:00:57.481Z\"}, {\"eventAction\": \"last update of RDAP database\", \"eventDate\": \"2026-12-06T13:21:33.339Z\"}], \"domain_status\": [\"server delete prohibited\", \"server transfer prohibited\", \"server update prohibited\"], \"interpretation\": \"注册时间和注册商是线索，不能单独判定诈骗\"}",
+              "verification_status": "observed_tool_result",
+              "artifact_id": null,
+              "source_location": {
+                "tool": "rdap_lookup",
+                "invocation_id": "adc71511-4c46-4526-8887-325acad37ca0",
+                "checked_at": "2026-12-06T13:21:31.800881+00:00"
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "MCP:rdap_lookup",
+              "confidence": null,
+              "invocation_id": "adc71511-4c46-4526-8887-325acad37ca0"
+            },
+            {
+              "evidence_id": "7729f682-a50b-4e41-aa1f-fcee414cfbdb",
+              "content": "{\"domain\": \"example.org\", \"status\": \"unknown\", \"handshake\": \"failed\", \"error_type\": \"SSLCertVerificationError\", \"expired\": null, \"domain_matches\": null, \"interpretation\": \"TLS核验未完成，不能推断安全或恶意。\"}",
+              "verification_status": "observed_tool_result",
+              "artifact_id": null,
+              "source_location": {
+                "tool": "tls_certificate_inspect",
+                "invocation_id": "efb67cc8-7010-4165-b112-622331f20c4d",
+                "checked_at": "2026-12-06T13:21:40.253425+00:00"
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "MCP:tls_certificate_inspect",
+              "confidence": null,
+              "invocation_id": "efb67cc8-7010-4165-b112-622331f20c4d"
+            },
+            {
+              "evidence_id": "46a6a91d-eb5c-4de9-b8f9-ae564011deb0",
+              "content": "{\"domain\": \"example.org\", \"claimed_brand\": \"甲测试有限公司\", \"max_label_similarity\": 0.0, \"punycode\": false, \"many_subdomains\": false, \"brand_only_in_subdomain\": false, \"verification_status\": \"clue_only\", \"malicious\": null, \"interpretation\": \"相似性不是域名归属或恶意判定；缺少官方域名对照时无法确认冒充\"}",
+              "verification_status": "observed_tool_result",
+              "artifact_id": null,
+              "source_location": {
+                "tool": "domain_similarity_check",
+                "invocation_id": "18acf2af-49ce-4174-8965-002da4112283",
+                "checked_at": "2026-12-06T13:21:47.734139+00:00"
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "MCP:domain_similarity_check",
+              "confidence": null,
+              "invocation_id": "18acf2af-49ce-4174-8965-002da4112283"
+            }
+          ],
+          "contradictions": [],
+          "unverified": [
+            "招聘或服务主体的真实身份",
+            "域名归属与声称机构的关系",
+            "材料是否完整、是否有更新版本"
+          ],
+          "recommended_actions": [
+            "核实对方身份及原始发布渠道",
+            "在独立核实前暂停付款和提供敏感凭证",
+            "保留原始聊天、文件与相关记录"
+          ],
+          "clarification_questions": [
+            "请提供甲测试有限公司的官方注册信息（如统一社会信用代码、工商登记网址）或其真实官网域名，以便核验‘example.org’是否为其合法使用平台。"
+          ],
+          "provisional": true,
+          "execution_mode": "llm_tool_planning"
+        },
+        "created_at": "2026-12-06 13:21:52.167950",
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      },
+      {
+        "id": "5ea8b403149d407db0956da9eacc7aee",
+        "revision": 5,
+        "risk_level": "high",
+        "content": {
+          "risk_level": "high",
+          "signals": [
+            {
+              "signal_id": "upfront_payment:ef2556f1-8d6b-4ba2-80ba-9cdd7c48e175",
+              "category": "upfront_payment",
+              "severity": "high",
+              "description": "材料出现先付款、押金或培训收费要求，需核验收费主体及条件。",
+              "evidence_ids": [
+                "ef2556f1-8d6b-4ba2-80ba-9cdd7c48e175"
+              ],
+              "verification_status": "observed_in_material"
+            },
+            {
+              "signal_id": "upfront_payment:b487522e-25bc-4194-adb7-5ebc34ce5826",
+              "category": "upfront_payment",
+              "severity": "high",
+              "description": "材料出现先付款、押金或培训收费要求，需核验收费主体及条件。",
+              "evidence_ids": [
+                "b487522e-25bc-4194-adb7-5ebc34ce5826"
+              ],
+              "verification_status": "observed_in_material"
+            }
+          ],
+          "meaning": "风险提示不是诈骗定性；未命中规则不代表安全。",
+          "summary": "调查已收集10条有效线索，当前发现2类风险提示；仍需独立核验主体与具体要求。",
+          "confirmed_facts": [
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "ef2556f1-8d6b-4ba2-80ba-9cdd7c48e175"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "461a4754-0668-4eb2-aea0-475ea5741300"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "52677ea9-acc0-488c-8342-ba5c10750d56"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "ec2a1ec4-7fae-448e-8b7f-90fa0cba7afb"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "0ab98da7-89e8-43c9-a109-73a661b6e805"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "08cd0983-442e-43a2-9b3b-e1a24d495cf3"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "dcf7a28f-9046-4819-9b09-eca1ba591615"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "7729f682-a50b-4e41-aa1f-fcee414cfbdb"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_id": "ef2556f1-8d6b-4ba2-80ba-9cdd7c48e175",
+              "content": "测试招聘通知：入职前要求先交培训费3000元。",
+              "verification_status": "extracted_unverified",
+              "artifact_id": "2945f970-7fbb-4c32-bfcd-329ea56dab26",
+              "source_location": {
+                "segment_id": "7e44ba1b-f4e0-489d-b832-9e4c93814512",
+                "page_number": 1,
+                "paragraph_index": 0,
+                "bounding_box": [
+                  [
+                    30,
+                    79
+                  ],
+                  [
+                    857,
+                    79
+                  ],
+                  [
+                    857,
+                    120
+                  ],
+                  [
+                    30,
+                    120
+                  ]
+                ],
+                "location": {
+                  "image": 1
+                }
+              },
+              "original_filename": "memory.png",
+              "mime_type": "image/png",
+              "extraction_method": "PaddleOCR official MCP + CPU compatibility shim / PP-OCRv5 mobile",
+              "confidence": 1.0,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "461a4754-0668-4eb2-aea0-475ea5741300",
+              "content": "{\"artifact_id\": \"2945f970-7fbb-4c32-bfcd-329ea56dab26\", \"status\": \"no_code\", \"payloads\": [], \"opened\": false}",
+              "verification_status": "observed_tool_result",
+              "artifact_id": null,
+              "source_location": {
+                "tool": "qr_payload_decode",
+                "invocation_id": "4d7fb87c-e1be-4af5-bfe8-c5190dfd09b4",
+                "checked_at": "2026-12-06T13:18:38.806182+00:00"
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "MCP:qr_payload_decode",
+              "confidence": null,
+              "invocation_id": "4d7fb87c-e1be-4af5-bfe8-c5190dfd09b4"
+            },
+            {
+              "evidence_id": "52677ea9-acc0-488c-8342-ba5c10750d56",
+              "content": "请核验这张招聘截图。",
+              "verification_status": "user_provided",
+              "artifact_id": null,
+              "source_location": {
+                "message_revision": 2
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "direct_text",
+              "confidence": null,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "ec2a1ec4-7fae-448e-8b7f-90fa0cba7afb",
+              "content": "公司：甲测试有限公司",
+              "verification_status": "user_provided",
+              "artifact_id": null,
+              "source_location": {
+                "message_revision": 3
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "direct_text",
+              "confidence": null,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "0ab98da7-89e8-43c9-a109-73a661b6e805",
+              "content": "报名网址：https://example.org",
+              "verification_status": "user_provided",
+              "artifact_id": null,
+              "source_location": {
+                "message_revision": 4
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "direct_text",
+              "confidence": null,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "08cd0983-442e-43a2-9b3b-e1a24d495cf3",
+              "content": "{\"domain\": \"example.org\", \"records\": {\"A\": {\"status\": \"ok\", \"records\": [\"104.20.26.136\", \"172.66.157.237\"]}, \"AAAA\": {\"status\": \"ok\", \"records\": [\"2606:4700:10::ac42:9ded\", \"2606:4700:10::6814:1a88\"]}, \"MX\": {\"status\": \"ok\", \"records\": [\"0 .\"]}, \"NS\": {\"status\": \"ok\", \"records\": [\"mitch.ns.cloudflare.com.\", \"katelyn.ns.cloudflare.com.\"]}, \"TXT\": {\"status\": \"ok\", \"records\": [\"\\\"_uyh0vgv5ukyofwj3ddwspnni01vmlyy\\\"\", \"\\\"v=spf1 -all\\\"\"]}}, \"interpretation\": \"DNS记录不证明网站安全\", \"checked_at\": \"2026-12-06T13:21:19.699433+00:00\"}",
+              "verification_status": "observed_tool_result",
+              "artifact_id": null,
+              "source_location": {
+                "tool": "dns_lookup",
+                "invocation_id": "94d2845d-3f95-4596-86da-c3975127a00e",
+                "checked_at": "2026-12-06T13:21:20.192782+00:00"
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "MCP:dns_lookup",
+              "confidence": null,
+              "invocation_id": "94d2845d-3f95-4596-86da-c3975127a00e"
+            },
+            {
+              "evidence_id": "dcf7a28f-9046-4819-9b09-eca1ba591615",
+              "content": "{\"domain\": \"example.org\", \"available\": true, \"status\": \"observed\", \"registrars\": [{\"handle\": \"376\", \"name\": \"ICANN\"}], \"registered_at\": \"1995-08-31T04:00:00Z\", \"expires_at\": \"2027-08-30T04:00:00Z\", \"events\": [{\"eventAction\": \"expiration\", \"eventDate\": \"2027-08-30T04:00:00Z\"}, {\"eventAction\": \"registration\", \"eventDate\": \"1995-08-31T04:00:00Z\"}, {\"eventAction\": \"last changed\", \"eventDate\": \"2026-10-14T04:00:57.481Z\"}, {\"eventAction\": \"last update of RDAP database\", \"eventDate\": \"2026-12-06T13:21:33.339Z\"}], \"domain_status\": [\"server delete prohibited\", \"server transfer prohibited\", \"server update prohibited\"], \"interpretation\": \"注册时间和注册商是线索，不能单独判定诈骗\"}",
+              "verification_status": "observed_tool_result",
+              "artifact_id": null,
+              "source_location": {
+                "tool": "rdap_lookup",
+                "invocation_id": "adc71511-4c46-4526-8887-325acad37ca0",
+                "checked_at": "2026-12-06T13:21:31.800881+00:00"
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "MCP:rdap_lookup",
+              "confidence": null,
+              "invocation_id": "adc71511-4c46-4526-8887-325acad37ca0"
+            },
+            {
+              "evidence_id": "7729f682-a50b-4e41-aa1f-fcee414cfbdb",
+              "content": "{\"domain\": \"example.org\", \"status\": \"unknown\", \"handshake\": \"failed\", \"error_type\": \"SSLCertVerificationError\", \"expired\": null, \"domain_matches\": null, \"interpretation\": \"TLS核验未完成，不能推断安全或恶意。\"}",
+              "verification_status": "observed_tool_result",
+              "artifact_id": null,
+              "source_location": {
+                "tool": "tls_certificate_inspect",
+                "invocation_id": "efb67cc8-7010-4165-b112-622331f20c4d",
+                "checked_at": "2026-12-06T13:21:40.253425+00:00"
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "MCP:tls_certificate_inspect",
+              "confidence": null,
+              "invocation_id": "efb67cc8-7010-4165-b112-622331f20c4d"
+            },
+            {
+              "evidence_id": "46a6a91d-eb5c-4de9-b8f9-ae564011deb0",
+              "content": "{\"domain\": \"example.org\", \"claimed_brand\": \"甲测试有限公司\", \"max_label_similarity\": 0.0, \"punycode\": false, \"many_subdomains\": false, \"brand_only_in_subdomain\": false, \"verification_status\": \"clue_only\", \"malicious\": null, \"interpretation\": \"相似性不是域名归属或恶意判定；缺少官方域名对照时无法确认冒充\"}",
+              "verification_status": "observed_tool_result",
+              "artifact_id": null,
+              "source_location": {
+                "tool": "domain_similarity_check",
+                "invocation_id": "18acf2af-49ce-4174-8965-002da4112283",
+                "checked_at": "2026-12-06T13:21:47.734139+00:00"
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "MCP:domain_similarity_check",
+              "confidence": null,
+              "invocation_id": "18acf2af-49ce-4174-8965-002da4112283"
+            },
+            {
+              "evidence_id": "b487522e-25bc-4194-adb7-5ebc34ce5826",
+              "content": "补充：要求先交培训费3000元。",
+              "verification_status": "user_provided",
+              "artifact_id": null,
+              "source_location": {
+                "message_revision": 5
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "direct_text",
+              "confidence": null,
+              "invocation_id": null
+            }
+          ],
+          "contradictions": [],
+          "unverified": [
+            "招聘或服务主体的真实身份",
+            "域名归属与声称机构的关系",
+            "材料是否完整、是否有更新版本"
+          ],
+          "recommended_actions": [
+            "核实对方身份及原始发布渠道",
+            "在独立核实前暂停付款和提供敏感凭证",
+            "保留原始聊天、文件与相关记录"
+          ],
+          "clarification_questions": [
+            "请提供甲测试有限公司的官方注册信息（如统一社会信用代码、工商登记网址）或其真实官网域名，以便核验‘example.org’是否为其合法使用平台。"
+          ],
+          "knowledge_sources": [],
+          "tool_observations": [],
+          "provisional": true,
+          "execution_mode": "llm_tool_planning"
+        },
+        "created_at": "2026-12-06 13:22:31.636594",
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      },
+      {
+        "id": "e6979be80aae4b3080f0b3fdaff96097",
+        "revision": 6,
+        "risk_level": "high",
+        "content": {
+          "risk_level": "high",
+          "signals": [
+            {
+              "signal_id": "upfront_payment:ef2556f1-8d6b-4ba2-80ba-9cdd7c48e175",
+              "category": "upfront_payment",
+              "severity": "high",
+              "description": "材料出现先付款、押金或培训收费要求，需核验收费主体及条件。",
+              "evidence_ids": [
+                "ef2556f1-8d6b-4ba2-80ba-9cdd7c48e175"
+              ],
+              "verification_status": "observed_in_material"
+            },
+            {
+              "signal_id": "upfront_payment:b487522e-25bc-4194-adb7-5ebc34ce5826",
+              "category": "upfront_payment",
+              "severity": "high",
+              "description": "材料出现先付款、押金或培训收费要求，需核验收费主体及条件。",
+              "evidence_ids": [
+                "b487522e-25bc-4194-adb7-5ebc34ce5826"
+              ],
+              "verification_status": "observed_in_material"
+            }
+          ],
+          "meaning": "风险提示不是诈骗定性；未命中规则不代表安全。",
+          "summary": "调查已收集9条有效线索，当前发现2类风险提示；仍需独立核验主体与具体要求。",
+          "confirmed_facts": [
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "ef2556f1-8d6b-4ba2-80ba-9cdd7c48e175"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "461a4754-0668-4eb2-aea0-475ea5741300"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "52677ea9-acc0-488c-8342-ba5c10750d56"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "0ab98da7-89e8-43c9-a109-73a661b6e805"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "08cd0983-442e-43a2-9b3b-e1a24d495cf3"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "dcf7a28f-9046-4819-9b09-eca1ba591615"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "7729f682-a50b-4e41-aa1f-fcee414cfbdb"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "b487522e-25bc-4194-adb7-5ebc34ce5826"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_id": "ef2556f1-8d6b-4ba2-80ba-9cdd7c48e175",
+              "content": "测试招聘通知：入职前要求先交培训费3000元。",
+              "verification_status": "extracted_unverified",
+              "artifact_id": "2945f970-7fbb-4c32-bfcd-329ea56dab26",
+              "source_location": {
+                "segment_id": "7e44ba1b-f4e0-489d-b832-9e4c93814512",
+                "page_number": 1,
+                "paragraph_index": 0,
+                "bounding_box": [
+                  [
+                    30,
+                    79
+                  ],
+                  [
+                    857,
+                    79
+                  ],
+                  [
+                    857,
+                    120
+                  ],
+                  [
+                    30,
+                    120
+                  ]
+                ],
+                "location": {
+                  "image": 1
+                }
+              },
+              "original_filename": "memory.png",
+              "mime_type": "image/png",
+              "extraction_method": "PaddleOCR official MCP + CPU compatibility shim / PP-OCRv5 mobile",
+              "confidence": 1.0,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "461a4754-0668-4eb2-aea0-475ea5741300",
+              "content": "{\"artifact_id\": \"2945f970-7fbb-4c32-bfcd-329ea56dab26\", \"status\": \"no_code\", \"payloads\": [], \"opened\": false}",
+              "verification_status": "observed_tool_result",
+              "artifact_id": null,
+              "source_location": {
+                "tool": "qr_payload_decode",
+                "invocation_id": "4d7fb87c-e1be-4af5-bfe8-c5190dfd09b4",
+                "checked_at": "2026-12-06T13:18:38.806182+00:00"
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "MCP:qr_payload_decode",
+              "confidence": null,
+              "invocation_id": "4d7fb87c-e1be-4af5-bfe8-c5190dfd09b4"
+            },
+            {
+              "evidence_id": "52677ea9-acc0-488c-8342-ba5c10750d56",
+              "content": "请核验这张招聘截图。",
+              "verification_status": "user_provided",
+              "artifact_id": null,
+              "source_location": {
+                "message_revision": 2
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "direct_text",
+              "confidence": null,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "0ab98da7-89e8-43c9-a109-73a661b6e805",
+              "content": "报名网址：https://example.org",
+              "verification_status": "user_provided",
+              "artifact_id": null,
+              "source_location": {
+                "message_revision": 4
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "direct_text",
+              "confidence": null,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "08cd0983-442e-43a2-9b3b-e1a24d495cf3",
+              "content": "{\"domain\": \"example.org\", \"records\": {\"A\": {\"status\": \"ok\", \"records\": [\"104.20.26.136\", \"172.66.157.237\"]}, \"AAAA\": {\"status\": \"ok\", \"records\": [\"2606:4700:10::ac42:9ded\", \"2606:4700:10::6814:1a88\"]}, \"MX\": {\"status\": \"ok\", \"records\": [\"0 .\"]}, \"NS\": {\"status\": \"ok\", \"records\": [\"mitch.ns.cloudflare.com.\", \"katelyn.ns.cloudflare.com.\"]}, \"TXT\": {\"status\": \"ok\", \"records\": [\"\\\"_uyh0vgv5ukyofwj3ddwspnni01vmlyy\\\"\", \"\\\"v=spf1 -all\\\"\"]}}, \"interpretation\": \"DNS记录不证明网站安全\", \"checked_at\": \"2026-12-06T13:21:19.699433+00:00\"}",
+              "verification_status": "observed_tool_result",
+              "artifact_id": null,
+              "source_location": {
+                "tool": "dns_lookup",
+                "invocation_id": "94d2845d-3f95-4596-86da-c3975127a00e",
+                "checked_at": "2026-12-06T13:21:20.192782+00:00"
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "MCP:dns_lookup",
+              "confidence": null,
+              "invocation_id": "94d2845d-3f95-4596-86da-c3975127a00e"
+            },
+            {
+              "evidence_id": "dcf7a28f-9046-4819-9b09-eca1ba591615",
+              "content": "{\"domain\": \"example.org\", \"available\": true, \"status\": \"observed\", \"registrars\": [{\"handle\": \"376\", \"name\": \"ICANN\"}], \"registered_at\": \"1995-08-31T04:00:00Z\", \"expires_at\": \"2027-08-30T04:00:00Z\", \"events\": [{\"eventAction\": \"expiration\", \"eventDate\": \"2027-08-30T04:00:00Z\"}, {\"eventAction\": \"registration\", \"eventDate\": \"1995-08-31T04:00:00Z\"}, {\"eventAction\": \"last changed\", \"eventDate\": \"2026-10-14T04:00:57.481Z\"}, {\"eventAction\": \"last update of RDAP database\", \"eventDate\": \"2026-12-06T13:21:33.339Z\"}], \"domain_status\": [\"server delete prohibited\", \"server transfer prohibited\", \"server update prohibited\"], \"interpretation\": \"注册时间和注册商是线索，不能单独判定诈骗\"}",
+              "verification_status": "observed_tool_result",
+              "artifact_id": null,
+              "source_location": {
+                "tool": "rdap_lookup",
+                "invocation_id": "adc71511-4c46-4526-8887-325acad37ca0",
+                "checked_at": "2026-12-06T13:21:31.800881+00:00"
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "MCP:rdap_lookup",
+              "confidence": null,
+              "invocation_id": "adc71511-4c46-4526-8887-325acad37ca0"
+            },
+            {
+              "evidence_id": "7729f682-a50b-4e41-aa1f-fcee414cfbdb",
+              "content": "{\"domain\": \"example.org\", \"status\": \"unknown\", \"handshake\": \"failed\", \"error_type\": \"SSLCertVerificationError\", \"expired\": null, \"domain_matches\": null, \"interpretation\": \"TLS核验未完成，不能推断安全或恶意。\"}",
+              "verification_status": "observed_tool_result",
+              "artifact_id": null,
+              "source_location": {
+                "tool": "tls_certificate_inspect",
+                "invocation_id": "efb67cc8-7010-4165-b112-622331f20c4d",
+                "checked_at": "2026-12-06T13:21:40.253425+00:00"
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "MCP:tls_certificate_inspect",
+              "confidence": null,
+              "invocation_id": "efb67cc8-7010-4165-b112-622331f20c4d"
+            },
+            {
+              "evidence_id": "b487522e-25bc-4194-adb7-5ebc34ce5826",
+              "content": "补充：要求先交培训费3000元。",
+              "verification_status": "user_provided",
+              "artifact_id": null,
+              "source_location": {
+                "message_revision": 5
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "direct_text",
+              "confidence": null,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "a60070e0-cbbf-4dbc-b473-92d5632caa54",
+              "content": "更正：公司：乙测试有限公司",
+              "verification_status": "user_provided",
+              "artifact_id": null,
+              "source_location": {
+                "message_revision": 6
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "direct_text",
+              "confidence": null,
+              "invocation_id": null
+            }
+          ],
+          "contradictions": [],
+          "unverified": [
+            "招聘或服务主体的真实身份",
+            "域名归属与声称机构的关系",
+            "材料是否完整、是否有更新版本"
+          ],
+          "recommended_actions": [
+            "核实对方身份及原始发布渠道",
+            "在独立核实前暂停付款和提供敏感凭证",
+            "保留原始聊天、文件与相关记录"
+          ],
+          "clarification_questions": [
+            "请提供乙测试有限公司的官方注册信息（如统一社会信用代码、工商登记网址）或其真实官网域名，以便核验‘example.org’是否为其合法使用平台。"
+          ],
+          "knowledge_sources": [],
+          "tool_observations": [],
+          "provisional": true,
+          "execution_mode": "llm_tool_planning"
+        },
+        "created_at": "2026-12-06 13:23:12.923225",
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      }
+    ],
+    "web_investigationjob": [
+      {
+        "id": "afd1c27f4f2647fc92b6b8f016cb6b37",
+        "kind": "parse",
+        "status": "completed",
+        "progress": [
+          {
+            "name": "parse_request",
+            "status": "completed",
+            "duration_ms": 161664,
+            "at": "2026-12-06T13:18:38.864468+00:00"
+          },
+          {
+            "name": "artifact_parsing",
+            "status": "completed",
+            "duration_ms": 121733,
+            "at": "2026-12-06T13:18:38.848701+00:00"
+          },
+          {
+            "name": "PaddleOCR.ocr",
+            "status": "completed",
+            "duration_ms": 111976,
+            "at": "2026-12-06T13:18:29.139505+00:00"
+          },
+          {
+            "name": "qr_payload_decode",
+            "status": "completed",
+            "duration_ms": 9506,
+            "at": "2026-12-06T13:18:38.819123+00:00"
+          }
+        ],
+        "checkpoint": {},
+        "result": {
+          "segments": 1,
+          "engine": "PaddleOCR official MCP + CPU compatibility shim / PP-OCRv5 mobile",
+          "duration_ms": 111960
+        },
+        "trace_id": "d16c5c944f1745c888a5d14e91c0b06d",
+        "retry_count": 0,
+        "error": "",
+        "created_at": "2026-12-06 13:15:57.337908",
+        "updated_at": "2026-12-06 13:18:38.916441",
+        "lease_until": null,
+        "artifact_id": "2945f9707fbb4c32bfcd329ea56dab26",
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      },
+      {
+        "id": "099dd3f82e254d4392d55eda1ee11a72",
+        "kind": "investigate",
+        "status": "completed",
+        "progress": [
+          {
+            "name": "extract_entities",
+            "status": "completed",
+            "duration_ms": 24,
+            "at": "2026-12-06T13:19:17.686392+00:00"
+          },
+          {
+            "name": "load_case_state",
+            "status": "completed",
+            "duration_ms": 68,
+            "at": "2026-12-06T13:19:17.711547+00:00"
+          },
+          {
+            "name": "retrieve_case_memory",
+            "status": "completed",
+            "duration_ms": 602,
+            "at": "2026-12-06T13:19:18.343935+00:00"
+          },
+          {
+            "name": "llm_reasoning",
+            "status": "completed",
+            "duration_ms": 5262,
+            "at": "2026-12-06T13:19:23.627990+00:00"
+          },
+          {
+            "name": "retrieve_case_memory",
+            "status": "completed",
+            "duration_ms": 22,
+            "at": "2026-12-06T13:19:23.924026+00:00"
+          },
+          {
+            "name": "llm_reasoning",
+            "status": "completed",
+            "duration_ms": 3243,
+            "at": "2026-12-06T13:19:27.193495+00:00"
+          }
+        ],
+        "checkpoint": {
+          "last_tool": "search_anti_fraud_knowledge",
+          "calls": 4,
+          "loop": 1,
+          "signatures": [
+            "7232020ef628b790ecbdd12689adb9f054ed34292b4c522a7c6a1fcfa3f5f8ee",
+            "6e3957f756996a94e921779f8c1a1234fcaf41300d23b983d1bfe46acca39838",
+            "bc46dd72c4130cbd05d207a0c0b1b166b04ceaeb586b425b412d2b380ba1969f",
+            "cf21f8285e795522edc83b9092ce8c5bfe510b5d60ee4c4f7965ddbaf7084d21"
+          ],
+          "observations": [
+            {
+              "tool": "extract_entities",
+              "result": {
+                "urls": [],
+                "domains": [],
+                "phones": [],
+                "emails": [],
+                "amounts": [
+                  "3000元"
+                ],
+                "jobs": [],
+                "companies": []
+              },
+              "replayed_committed": false
+            },
+            {
+              "tool": "classify_scenario",
+              "result": {
+                "scenario": "recruitment",
+                "method": "keyword_clues",
+                "scores": {
+                  "recruitment": 3,
+                  "refund": 0,
+                  "loan": 0,
+                  "impersonation": 0
+                }
+              },
+              "replayed_committed": false
+            },
+            {
+              "tool": "evaluate_risk_signals",
+              "result": {
+                "risk_level": "high",
+                "signals": [
+                  {
+                    "signal_id": "upfront_payment:ef2556f1-8d6b-4ba2-80ba-9cdd7c48e175",
+                    "category": "upfront_payment",
+                    "severity": "high",
+                    "description": "材料出现先付款、押金或培训收费要求，需核验收费主体及条件。",
+                    "evidence_ids": [
+                      "ef2556f1-8d6b-4ba2-80ba-9cdd7c48e175"
+                    ],
+                    "verification_status": "observed_in_material"
+                  }
+                ],
+                "meaning": "风险提示不是诈骗定性；未命中规则不代表安全。"
+              },
+              "replayed_committed": false
+            },
+            {
+              "tool": "search_anti_fraud_knowledge",
+              "result": {
+                "mode": "bm25",
+                "documents": [
+                  {
+                    "document_id": "job-warnings-2023",
+                    "title": "招聘陷阱中的证据与主体区分",
+                    "source": "人社公开防范提示的自主摘要",
+                    "published_at": "2023-06-12",
+                    "updated_at": null,
+                    "category": "recruitment",
+                    "content": "招聘人员、中介、培训机构和声称的用人单位可能是不同主体。收费、承诺与资金接收方需要逐项核对。保存聊天、招聘页面和协议中的具体条款，有助于还原要求。出现相互矛盾的材料时不能只保留其中一份。",
+                    "source_url": "https://chinajob.mohrss.gov.cn/h5/c/2023-06-12/380039.shtml",
+                    "license": "本项目作者摘要；原文版权归原权利人",
+                    "rrf_score": 0.01639344262295082
+                  },
+                  {
+                    "document_id": "moe-job-fees-2023",
+                    "title": "毕业生求职中的收费与培训贷提示",
+                    "source": "教育部公开求职提示的自主摘要",
+                    "published_at": "2023-04-20",
+                    "updated_at": null,
+                    "category": "recruitment",
+                    "content": "核验招聘信息时，重点检查以入职为条件的培训收费、押金或贷款要求。核对发布主体、收费对象与书面约定，保留聊天及支付材料。企业名称或证照存在，不能单独证明具体招聘人员与岗位真实。此知识用于提示风险，不直接判定特定机构违法。",
+                    "source_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202304/t20230420_1056465.html",
+                    "license": "本项目作者摘要；链接原文版权归原权利人，未转载全文",
+                    "rrf_score": 0.016129032258064516
+                  },
+                  {
+                    "document_id": "moe-job-2024",
+                    "title": "招聘来源与承诺核实",
+                    "source": "教育部公开提示的自主摘要",
+                    "published_at": "2024-05-21",
+                    "updated_at": null,
+                    "category": "recruitment",
+                    "content": "求职中应核实中介身份、实际用工单位与服务内容。对培训包就业、口头保薪、先付费再安排岗位等承诺，应寻找可独立验证的依据。核验不足时保留未知，不因为招聘海报或合同外观正规就确认岗位可靠。",
+                    "source_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202405/t20240521_1131747.html",
+                    "license": "本项目作者摘要；原文版权归原权利人",
+                    "rrf_score": 0.015873015873015872
+                  }
+                ],
+                "reranker": {
+                  "available": false,
+                  "reason": "No verified existing reranker configuration; RRF ordering retained.",
+                  "local_option": "BAAI/bge-reranker-v2-m3 (optional separate CPU environment, not provisioned)"
+                },
+                "fallback_error": null
+              },
+              "replayed_committed": false
+            }
+          ]
+        },
+        "result": {
+          "needs_input": true,
+          "questions": [
+            "材料中未提取到公司名称、招聘平台网址、联系方式或收款账户等可验证主体信息。请提供招聘截图中的完整文字（尤其是发布方名称、链接、二维码、联系人、收款方式等）或原始图片以便进一步核验。"
+          ],
+          "risk_level": "high"
+        },
+        "trace_id": "3000a2ff5f0d4afc86b5613fb821182a",
+        "retry_count": 0,
+        "error": "",
+        "created_at": "2026-12-06 13:18:41.659265",
+        "updated_at": "2026-12-06 13:19:27.354556",
+        "lease_until": null,
+        "artifact_id": null,
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      },
+      {
+        "id": "896b088b8e4b44d798d228168d59b732",
+        "kind": "investigate",
+        "status": "completed",
+        "progress": [
+          {
+            "name": "extract_entities",
+            "status": "completed",
+            "duration_ms": 32,
+            "at": "2026-12-06T13:20:11.404458+00:00"
+          },
+          {
+            "name": "load_case_state",
+            "status": "completed",
+            "duration_ms": 80,
+            "at": "2026-12-06T13:20:11.433676+00:00"
+          },
+          {
+            "name": "retrieve_case_memory",
+            "status": "completed",
+            "duration_ms": 668,
+            "at": "2026-12-06T13:20:12.150989+00:00"
+          },
+          {
+            "name": "llm_reasoning",
+            "status": "completed",
+            "duration_ms": 6737,
+            "at": "2026-12-06T13:20:18.915824+00:00"
+          }
+        ],
+        "checkpoint": {},
+        "result": {
+          "needs_input": true,
+          "questions": [
+            "材料中未提取到公司名称、招聘平台网址、联系方式或收款账户等可验证主体信息。请提供招聘截图中的完整文字（尤其是发布方名称、链接、二维码、联系人、收款方式等）或原始图片以便进一步核验。"
+          ],
+          "risk_level": "high"
+        },
+        "trace_id": "60dfeacde3274ebdbb813caabf622a46",
+        "retry_count": 0,
+        "error": "",
+        "created_at": "2026-12-06 13:19:31.151792",
+        "updated_at": "2026-12-06 13:20:19.066964",
+        "lease_until": null,
+        "artifact_id": null,
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      },
+      {
+        "id": "67db9705f3a34defa157bd047981f9e2",
+        "kind": "investigate",
+        "status": "completed",
+        "progress": [
+          {
+            "name": "extract_entities",
+            "status": "completed",
+            "duration_ms": 26,
+            "at": "2026-12-06T13:20:55.931211+00:00"
+          },
+          {
+            "name": "load_case_state",
+            "status": "completed",
+            "duration_ms": 73,
+            "at": "2026-12-06T13:20:55.959625+00:00"
+          },
+          {
+            "name": "retrieve_case_memory",
+            "status": "completed",
+            "duration_ms": 825,
+            "at": "2026-12-06T13:20:56.814479+00:00"
+          },
+          {
+            "name": "llm_reasoning",
+            "status": "completed",
+            "duration_ms": 6396,
+            "at": "2026-12-06T13:21:03.244324+00:00"
+          },
+          {
+            "name": "mcp_tool_discovery",
+            "status": "completed",
+            "duration_ms": 7424,
+            "at": "2026-12-06T13:21:10.705215+00:00"
+          },
+          {
+            "name": "retrieve_case_memory",
+            "status": "completed",
+            "duration_ms": 24,
+            "at": "2026-12-06T13:21:47.813626+00:00"
+          },
+          {
+            "name": "llm_reasoning",
+            "status": "completed",
+            "duration_ms": 4288,
+            "at": "2026-12-06T13:21:52.125805+00:00"
+          }
+        ],
+        "checkpoint": {
+          "last_tool": "domain_similarity_check",
+          "calls": 4,
+          "loop": 1,
+          "signatures": [
+            "8c5163f121229aeca4312d7ebf41dfe6cf9979471275ae955d1d87187f6ba9cf",
+            "f54e5e2955847ce0e8c6b5cd9c8d438fad4d78be660b8ac4e57b368c6f9496d3",
+            "0869e19f83333065ba134b348d0b4860217c48e48f89acb0908532467a7252e0",
+            "0942c144ca4b6b241f3387d7a4a795d5a383279c1ce98eb64ac5a6e4871c336c"
+          ],
+          "observations": [
+            {
+              "tool": "mcp_tool_discovery",
+              "discovery": true,
+              "names": [
+                "dns_lookup",
+                "tls_certificate_inspect",
+                "rdap_lookup",
+                "domain_similarity_check",
+                "qr_payload_decode"
+              ]
+            },
+            {
+              "tool": "dns_lookup",
+              "result": {
+                "server": "ScamCheck Security",
+                "tool": "dns_lookup",
+                "input_schema": {
+                  "properties": {
+                    "domain": {
+                      "title": "Domain",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "domain"
+                  ],
+                  "title": "dns_lookupArguments",
+                  "type": "object"
+                },
+                "result": {
+                  "domain": "example.org",
+                  "records": {
+                    "A": {
+                      "status": "ok",
+                      "records": [
+                        "104.20.26.136",
+                        "172.66.157.237"
+                      ]
+                    },
+                    "AAAA": {
+                      "status": "ok",
+                      "records": [
+                        "2606:4700:10::ac42:9ded",
+                        "2606:4700:10::6814:1a88"
+                      ]
+                    },
+                    "MX": {
+                      "status": "ok",
+                      "records": [
+                        "0 ."
+                      ]
+                    },
+                    "NS": {
+                      "status": "ok",
+                      "records": [
+                        "mitch.ns.cloudflare.com.",
+                        "katelyn.ns.cloudflare.com."
+                      ]
+                    },
+                    "TXT": {
+                      "status": "ok",
+                      "records": [
+                        "\"_uyh0vgv5ukyofwj3ddwspnni01vmlyy\"",
+                        "\"v=spf1 -all\""
+                      ]
+                    }
+                  },
+                  "interpretation": "DNS记录不证明网站安全",
+                  "checked_at": "2026-12-06T13:21:19.699433+00:00"
+                },
+                "status": "completed",
+                "protocol_status": "completed",
+                "retry_count": 0,
+                "duration_ms": 9427
+              },
+              "replayed_committed": false
+            },
+            {
+              "tool": "rdap_lookup",
+              "result": {
+                "server": "ScamCheck Security",
+                "tool": "rdap_lookup",
+                "input_schema": {
+                  "properties": {
+                    "domain": {
+                      "title": "Domain",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "domain"
+                  ],
+                  "title": "rdap_lookupArguments",
+                  "type": "object"
+                },
+                "result": {
+                  "domain": "example.org",
+                  "available": true,
+                  "status": "observed",
+                  "registrars": [
+                    {
+                      "handle": "376",
+                      "name": "ICANN"
+                    }
+                  ],
+                  "registered_at": "1995-08-31T04:00:00Z",
+                  "expires_at": "2027-08-30T04:00:00Z",
+                  "events": [
+                    {
+                      "eventAction": "expiration",
+                      "eventDate": "2027-08-30T04:00:00Z"
+                    },
+                    {
+                      "eventAction": "registration",
+                      "eventDate": "1995-08-31T04:00:00Z"
+                    },
+                    {
+                      "eventAction": "last changed",
+                      "eventDate": "2026-10-14T04:00:57.481Z"
+                    },
+                    {
+                      "eventAction": "last update of RDAP database",
+                      "eventDate": "2026-12-06T13:21:33.339Z"
+                    }
+                  ],
+                  "domain_status": [
+                    "server delete prohibited",
+                    "server transfer prohibited",
+                    "server update prohibited"
+                  ],
+                  "interpretation": "注册时间和注册商是线索，不能单独判定诈骗"
+                },
+                "status": "completed",
+                "protocol_status": "completed",
+                "retry_count": 0,
+                "duration_ms": 11523
+              },
+              "replayed_committed": false
+            },
+            {
+              "tool": "tls_certificate_inspect",
+              "result": {
+                "server": "ScamCheck Security",
+                "tool": "tls_certificate_inspect",
+                "input_schema": {
+                  "properties": {
+                    "domain": {
+                      "title": "Domain",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "domain"
+                  ],
+                  "title": "tls_certificate_inspectArguments",
+                  "type": "object"
+                },
+                "result": {
+                  "domain": "example.org",
+                  "status": "unknown",
+                  "handshake": "failed",
+                  "error_type": "SSLCertVerificationError",
+                  "expired": null,
+                  "domain_matches": null,
+                  "interpretation": "TLS核验未完成，不能推断安全或恶意。"
+                },
+                "status": "unknown",
+                "protocol_status": "completed",
+                "retry_count": 0,
+                "duration_ms": 8365,
+                "error": "SSLCertVerificationError"
+              },
+              "replayed_committed": false
+            },
+            {
+              "tool": "domain_similarity_check",
+              "result": {
+                "server": "ScamCheck Security",
+                "tool": "domain_similarity_check",
+                "input_schema": {
+                  "properties": {
+                    "domain": {
+                      "title": "Domain",
+                      "type": "string"
+                    },
+                    "claimed_brand": {
+                      "title": "Claimed Brand",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "domain",
+                    "claimed_brand"
+                  ],
+                  "title": "domain_similarity_checkArguments",
+                  "type": "object"
+                },
+                "result": {
+                  "domain": "example.org",
+                  "claimed_brand": "甲测试有限公司",
+                  "max_label_similarity": 0.0,
+                  "punycode": false,
+                  "many_subdomains": false,
+                  "brand_only_in_subdomain": false,
+                  "verification_status": "clue_only",
+                  "malicious": null,
+                  "interpretation": "相似性不是域名归属或恶意判定；缺少官方域名对照时无法确认冒充"
+                },
+                "status": "completed",
+                "protocol_status": "completed",
+                "retry_count": 0,
+                "duration_ms": 7408
+              },
+              "replayed_committed": false
+            }
+          ]
+        },
+        "result": {
+          "needs_input": true,
+          "questions": [
+            "请提供甲测试有限公司的官方注册信息（如统一社会信用代码、工商登记网址）或其真实官网域名，以便核验‘example.org’是否为其合法使用平台。"
+          ],
+          "risk_level": "high"
+        },
+        "trace_id": "0be68e8d3dd44fd7b696e1e0aeacb09f",
+        "retry_count": 0,
+        "error": "",
+        "created_at": "2026-12-06 13:20:21.968967",
+        "updated_at": "2026-12-06 13:21:52.297889",
+        "lease_until": null,
+        "artifact_id": null,
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      },
+      {
+        "id": "f2a49ed59ac74eefa8a12b40aebe58a9",
+        "kind": "investigate",
+        "status": "completed",
+        "progress": [
+          {
+            "name": "extract_entities",
+            "status": "completed",
+            "duration_ms": 23,
+            "at": "2026-12-06T13:22:24.441806+00:00"
+          },
+          {
+            "name": "load_case_state",
+            "status": "completed",
+            "duration_ms": 63,
+            "at": "2026-12-06T13:22:24.464683+00:00"
+          },
+          {
+            "name": "retrieve_case_memory",
+            "status": "completed",
+            "duration_ms": 561,
+            "at": "2026-12-06T13:22:25.049729+00:00"
+          },
+          {
+            "name": "llm_reasoning",
+            "status": "completed",
+            "duration_ms": 6473,
+            "at": "2026-12-06T13:22:31.548396+00:00"
+          },
+          {
+            "name": "generate_risk_report",
+            "status": "completed",
+            "duration_ms": 31,
+            "at": "2026-12-06T13:22:31.609278+00:00"
+          },
+          {
+            "name": "clarification_persistence",
+            "status": "completed",
+            "duration_ms": 35,
+            "at": "2026-12-06T13:22:31.668003+00:00"
+          }
+        ],
+        "checkpoint": {},
+        "result": {
+          "needs_input": true,
+          "questions": [
+            "请提供甲测试有限公司的官方注册信息（如统一社会信用代码、工商登记网址）或其真实官网域名，以便核验‘example.org’是否为其合法使用平台。"
+          ],
+          "risk_level": "high"
+        },
+        "trace_id": "cea452c99b4b4d129ffd2136bae149c5",
+        "retry_count": 0,
+        "error": "",
+        "created_at": "2026-12-06 13:21:54.908183",
+        "updated_at": "2026-12-06 13:22:31.750998",
+        "lease_until": null,
+        "artifact_id": null,
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      },
+      {
+        "id": "3deac45860334279850d5fff46df135a",
+        "kind": "investigate",
+        "status": "completed",
+        "progress": [
+          {
+            "name": "extract_entities",
+            "status": "completed",
+            "duration_ms": 27,
+            "at": "2026-12-06T13:23:05.956729+00:00"
+          },
+          {
+            "name": "load_case_state",
+            "status": "completed",
+            "duration_ms": 63,
+            "at": "2026-12-06T13:23:05.978792+00:00"
+          },
+          {
+            "name": "retrieve_case_memory",
+            "status": "completed",
+            "duration_ms": 495,
+            "at": "2026-12-06T13:23:06.498025+00:00"
+          },
+          {
+            "name": "llm_reasoning",
+            "status": "completed",
+            "duration_ms": 6292,
+            "at": "2026-12-06T13:23:12.814789+00:00"
+          },
+          {
+            "name": "generate_risk_report",
+            "status": "completed",
+            "duration_ms": 48,
+            "at": "2026-12-06T13:23:12.891586+00:00"
+          },
+          {
+            "name": "clarification_persistence",
+            "status": "completed",
+            "duration_ms": 54,
+            "at": "2026-12-06T13:23:12.974175+00:00"
+          }
+        ],
+        "checkpoint": {},
+        "result": {
+          "needs_input": true,
+          "questions": [
+            "请提供乙测试有限公司的官方注册信息（如统一社会信用代码、工商登记网址）或其真实官网域名，以便核验‘example.org’是否为其合法使用平台。"
+          ],
+          "risk_level": "high"
+        },
+        "trace_id": "860f0f0f64ac4ed7b24fff8439cb77d8",
+        "retry_count": 0,
+        "error": "",
+        "created_at": "2026-12-06 13:22:34.173422",
+        "updated_at": "2026-12-06 13:23:13.088970",
+        "lease_until": null,
+        "artifact_id": null,
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      }
+    ],
+    "web_casememoryrevision": [
+      {
+        "id": 1,
+        "revision": 2,
+        "before": {},
+        "after": {
+          "pending_questions": [
+            "材料中未提取到公司名称、招聘平台网址、联系方式或收款账户等可验证主体信息。请提供招聘截图中的完整文字（尤其是发布方名称、链接、二维码、联系人、收款方式等）或原始图片以便进一步核验。"
+          ],
+          "summary": "调查已收集3条有效线索，当前发现1类风险提示；仍需独立核验主体与具体要求。"
+        },
+        "reason": "awaiting_clarification",
+        "created_at": "2026-12-06 13:19:27.247006",
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      },
+      {
+        "id": 2,
+        "revision": 3,
+        "before": {
+          "pending_questions": [
+            "材料中未提取到公司名称、招聘平台网址、联系方式或收款账户等可验证主体信息。请提供招聘截图中的完整文字（尤其是发布方名称、链接、二维码、联系人、收款方式等）或原始图片以便进一步核验。"
+          ],
+          "summary": "调查已收集3条有效线索，当前发现1类风险提示；仍需独立核验主体与具体要求。"
+        },
+        "after": {
+          "pending_questions": [
+            "材料中未提取到公司名称、招聘平台网址、联系方式或收款账户等可验证主体信息。请提供招聘截图中的完整文字（尤其是发布方名称、链接、二维码、联系人、收款方式等）或原始图片以便进一步核验。"
+          ],
+          "summary": "调查已收集4条有效线索，当前发现1类风险提示；仍需独立核验主体与具体要求。"
+        },
+        "reason": "awaiting_clarification",
+        "created_at": "2026-12-06 13:20:18.974945",
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      },
+      {
+        "id": 3,
+        "revision": 4,
+        "before": {
+          "pending_questions": [
+            "材料中未提取到公司名称、招聘平台网址、联系方式或收款账户等可验证主体信息。请提供招聘截图中的完整文字（尤其是发布方名称、链接、二维码、联系人、收款方式等）或原始图片以便进一步核验。"
+          ],
+          "summary": "调查已收集4条有效线索，当前发现1类风险提示；仍需独立核验主体与具体要求。"
+        },
+        "after": {
+          "pending_questions": [
+            "请提供甲测试有限公司的官方注册信息（如统一社会信用代码、工商登记网址）或其真实官网域名，以便核验‘example.org’是否为其合法使用平台。"
+          ],
+          "summary": "调查已收集9条有效线索，当前发现1类风险提示；仍需独立核验主体与具体要求。"
+        },
+        "reason": "awaiting_clarification",
+        "created_at": "2026-12-06 13:21:52.176357",
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      },
+      {
+        "id": 4,
+        "revision": 5,
+        "before": {
+          "pending_questions": [
+            "请提供甲测试有限公司的官方注册信息（如统一社会信用代码、工商登记网址）或其真实官网域名，以便核验‘example.org’是否为其合法使用平台。"
+          ],
+          "summary": "调查已收集9条有效线索，当前发现1类风险提示；仍需独立核验主体与具体要求。"
+        },
+        "after": {
+          "pending_questions": [
+            "请提供甲测试有限公司的官方注册信息（如统一社会信用代码、工商登记网址）或其真实官网域名，以便核验‘example.org’是否为其合法使用平台。"
+          ],
+          "summary": "调查已收集10条有效线索，当前发现2类风险提示；仍需独立核验主体与具体要求。"
+        },
+        "reason": "awaiting_clarification",
+        "created_at": "2026-12-06 13:22:31.644135",
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      },
+      {
+        "id": 5,
+        "revision": 6,
+        "before": {
+          "active_ids": [
+            "ef2556f1-8d6b-4ba2-80ba-9cdd7c48e175",
+            "461a4754-0668-4eb2-aea0-475ea5741300",
+            "52677ea9-acc0-488c-8342-ba5c10750d56",
+            "ec2a1ec4-7fae-448e-8b7f-90fa0cba7afb",
+            "0ab98da7-89e8-43c9-a109-73a661b6e805",
+            "08cd0983-442e-43a2-9b3b-e1a24d495cf3",
+            "dcf7a28f-9046-4819-9b09-eca1ba591615",
+            "7729f682-a50b-4e41-aa1f-fcee414cfbdb",
+            "46a6a91d-eb5c-4de9-b8f9-ae564011deb0",
+            "b487522e-25bc-4194-adb7-5ebc34ce5826"
+          ]
+        },
+        "after": {
+          "superseded_ids": [
+            "ec2a1ec4-7fae-448e-8b7f-90fa0cba7afb",
+            "46a6a91d-eb5c-4de9-b8f9-ae564011deb0"
+          ]
+        },
+        "reason": "user_explicit_correction",
+        "created_at": "2026-12-06 13:22:34.172023",
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      },
+      {
+        "id": 6,
+        "revision": 6,
+        "before": {
+          "pending_questions": [
+            "请提供甲测试有限公司的官方注册信息（如统一社会信用代码、工商登记网址）或其真实官网域名，以便核验‘example.org’是否为其合法使用平台。"
+          ],
+          "summary": "调查已收集10条有效线索，当前发现2类风险提示；仍需独立核验主体与具体要求。"
+        },
+        "after": {
+          "pending_questions": [
+            "请提供乙测试有限公司的官方注册信息（如统一社会信用代码、工商登记网址）或其真实官网域名，以便核验‘example.org’是否为其合法使用平台。"
+          ],
+          "summary": "调查已收集9条有效线索，当前发现2类风险提示；仍需独立核验主体与具体要求。"
+        },
+        "reason": "awaiting_clarification",
+        "created_at": "2026-12-06 13:23:12.933566",
+        "case_id": "09bc22a851c84724b3645d1699dd323a"
+      }
+    ],
+    "web_toolinvocation": [
+      {
+        "id": "4d7fb87ce1be4af5bfe8c5190dfd09b4",
+        "signature": "82fbe2254b6533e2a81515162b1960ab7be8d000b9ed9ea74742fd8825901f5b",
+        "name": "qr_payload_decode",
+        "kind": "mcp",
+        "status": "completed",
+        "arguments_hash": "9d931bddc36c65a5bb22ca37b1f77a47f91a30b45a0b7661788fde3b67f35ced",
+        "result": {
+          "server": "ScamCheck Security",
+          "tool": "qr_payload_decode",
+          "input_schema": {
+            "properties": {
+              "artifact_id": {
+                "title": "Artifact Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "artifact_id"
+            ],
+            "title": "qr_payload_decodeArguments",
+            "type": "object"
+          },
+          "result": {
+            "artifact_id": "2945f970-7fbb-4c32-bfcd-329ea56dab26",
+            "status": "no_code",
+            "payloads": [],
+            "opened": false
+          },
+          "status": "completed",
+          "protocol_status": "completed",
+          "retry_count": 0,
+          "duration_ms": 9470
+        },
+        "span_id": "394adbbe4be6434f99cc329d5659997e",
+        "retry_count": 0,
+        "duration_ms": 9480,
+        "error": "",
+        "started_at": "2026-12-06 13:18:29.296373",
+        "ended_at": "2026-12-06 13:18:38.815334",
+        "case_id": "09bc22a851c84724b3645d1699dd323a",
+        "job_id": "afd1c27f4f2647fc92b6b8f016cb6b37"
+      },
+      {
+        "id": "87dc926c6ad24e34a9508365fc73ff44",
+        "signature": "7232020ef628b790ecbdd12689adb9f054ed34292b4c522a7c6a1fcfa3f5f8ee",
+        "name": "extract_entities",
+        "kind": "tool",
+        "status": "completed",
+        "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "result": {
+          "urls": [],
+          "domains": [],
+          "phones": [],
+          "emails": [],
+          "amounts": [
+            "3000元"
+          ],
+          "jobs": [],
+          "companies": []
+        },
+        "span_id": "68d1f489f37f4f24a2cc7c35df7e8c2b",
+        "retry_count": 0,
+        "duration_ms": 5,
+        "error": "",
+        "started_at": "2026-12-06 13:19:23.648963",
+        "ended_at": "2026-12-06 13:19:23.677213",
+        "case_id": "09bc22a851c84724b3645d1699dd323a",
+        "job_id": "099dd3f82e254d4392d55eda1ee11a72"
+      },
+      {
+        "id": "ffbbf3b4840a4400acd9015d33ff1d92",
+        "signature": "6e3957f756996a94e921779f8c1a1234fcaf41300d23b983d1bfe46acca39838",
+        "name": "classify_scenario",
+        "kind": "tool",
+        "status": "completed",
+        "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "result": {
+          "scenario": "recruitment",
+          "method": "keyword_clues",
+          "scores": {
+            "recruitment": 3,
+            "refund": 0,
+            "loan": 0,
+            "impersonation": 0
+          }
+        },
+        "span_id": "cf36cc18942d410e974e1014f67d05f0",
+        "retry_count": 0,
+        "duration_ms": 3,
+        "error": "",
+        "started_at": "2026-12-06 13:19:23.707873",
+        "ended_at": "2026-12-06 13:19:23.733436",
+        "case_id": "09bc22a851c84724b3645d1699dd323a",
+        "job_id": "099dd3f82e254d4392d55eda1ee11a72"
+      },
+      {
+        "id": "3ccc5e126ee04c8ea6f7f531d3b2032a",
+        "signature": "bc46dd72c4130cbd05d207a0c0b1b166b04ceaeb586b425b412d2b380ba1969f",
+        "name": "evaluate_risk_signals",
+        "kind": "tool",
+        "status": "completed",
+        "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "result": {
+          "risk_level": "high",
+          "signals": [
+            {
+              "signal_id": "upfront_payment:ef2556f1-8d6b-4ba2-80ba-9cdd7c48e175",
+              "category": "upfront_payment",
+              "severity": "high",
+              "description": "材料出现先付款、押金或培训收费要求，需核验收费主体及条件。",
+              "evidence_ids": [
+                "ef2556f1-8d6b-4ba2-80ba-9cdd7c48e175"
+              ],
+              "verification_status": "observed_in_material"
+            }
+          ],
+          "meaning": "风险提示不是诈骗定性；未命中规则不代表安全。"
+        },
+        "span_id": "f44d8253d9f24bb188d199810ca22a6f",
+        "retry_count": 0,
+        "duration_ms": 7,
+        "error": "",
+        "started_at": "2026-12-06 13:19:23.761968",
+        "ended_at": "2026-12-06 13:19:23.792873",
+        "case_id": "09bc22a851c84724b3645d1699dd323a",
+        "job_id": "099dd3f82e254d4392d55eda1ee11a72"
+      },
+      {
+        "id": "c88280da29bd4f5e83e3a4afb2c6b04e",
+        "signature": "cf21f8285e795522edc83b9092ce8c5bfe510b5d60ee4c4f7965ddbaf7084d21",
+        "name": "search_anti_fraud_knowledge",
+        "kind": "tool",
+        "status": "completed",
+        "arguments_hash": "9b990674464a8bbc2802a52517b188ba3d41c8f3bb344aeea8493282bb8a8103",
+        "result": {
+          "mode": "bm25",
+          "documents": [
+            {
+              "document_id": "job-warnings-2023",
+              "title": "招聘陷阱中的证据与主体区分",
+              "source": "人社公开防范提示的自主摘要",
+              "published_at": "2023-06-12",
+              "updated_at": null,
+              "category": "recruitment",
+              "content": "招聘人员、中介、培训机构和声称的用人单位可能是不同主体。收费、承诺与资金接收方需要逐项核对。保存聊天、招聘页面和协议中的具体条款，有助于还原要求。出现相互矛盾的材料时不能只保留其中一份。",
+              "source_url": "https://chinajob.mohrss.gov.cn/h5/c/2023-06-12/380039.shtml",
+              "license": "本项目作者摘要；原文版权归原权利人",
+              "rrf_score": 0.01639344262295082
+            },
+            {
+              "document_id": "moe-job-fees-2023",
+              "title": "毕业生求职中的收费与培训贷提示",
+              "source": "教育部公开求职提示的自主摘要",
+              "published_at": "2023-04-20",
+              "updated_at": null,
+              "category": "recruitment",
+              "content": "核验招聘信息时，重点检查以入职为条件的培训收费、押金或贷款要求。核对发布主体、收费对象与书面约定，保留聊天及支付材料。企业名称或证照存在，不能单独证明具体招聘人员与岗位真实。此知识用于提示风险，不直接判定特定机构违法。",
+              "source_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202304/t20230420_1056465.html",
+              "license": "本项目作者摘要；链接原文版权归原权利人，未转载全文",
+              "rrf_score": 0.016129032258064516
+            },
+            {
+              "document_id": "moe-job-2024",
+              "title": "招聘来源与承诺核实",
+              "source": "教育部公开提示的自主摘要",
+              "published_at": "2024-05-21",
+              "updated_at": null,
+              "category": "recruitment",
+              "content": "求职中应核实中介身份、实际用工单位与服务内容。对培训包就业、口头保薪、先付费再安排岗位等承诺，应寻找可独立验证的依据。核验不足时保留未知，不因为招聘海报或合同外观正规就确认岗位可靠。",
+              "source_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202405/t20240521_1131747.html",
+              "license": "本项目作者摘要；原文版权归原权利人",
+              "rrf_score": 0.015873015873015872
+            }
+          ],
+          "reranker": {
+            "available": false,
+            "reason": "No verified existing reranker configuration; RRF ordering retained.",
+            "local_option": "BAAI/bge-reranker-v2-m3 (optional separate CPU environment, not provisioned)"
+          },
+          "fallback_error": null
+        },
+        "span_id": "d07bee1d5c68415a9f15f40a111dd29c",
+        "retry_count": 0,
+        "duration_ms": 10,
+        "error": "",
+        "started_at": "2026-12-06 13:19:23.824184",
+        "ended_at": "2026-12-06 13:19:23.856307",
+        "case_id": "09bc22a851c84724b3645d1699dd323a",
+        "job_id": "099dd3f82e254d4392d55eda1ee11a72"
+      },
+      {
+        "id": "94d2845d3f95459686dac3975127a00e",
+        "signature": "8c5163f121229aeca4312d7ebf41dfe6cf9979471275ae955d1d87187f6ba9cf",
+        "name": "dns_lookup",
+        "kind": "mcp",
+        "status": "completed",
+        "arguments_hash": "0a1c2d71ed78a61293c36cc00ef24c36e61a7114186d33b7d78a67f157eed347",
+        "result": {
+          "server": "ScamCheck Security",
+          "tool": "dns_lookup",
+          "input_schema": {
+            "properties": {
+              "domain": {
+                "title": "Domain",
+                "type": "string"
+              }
+            },
+            "required": [
+              "domain"
+            ],
+            "title": "dns_lookupArguments",
+            "type": "object"
+          },
+          "result": {
+            "domain": "example.org",
+            "records": {
+              "A": {
+                "status": "ok",
+                "records": [
+                  "104.20.26.136",
+                  "172.66.157.237"
+                ]
+              },
+              "AAAA": {
+                "status": "ok",
+                "records": [
+                  "2606:4700:10::ac42:9ded",
+                  "2606:4700:10::6814:1a88"
+                ]
+              },
+              "MX": {
+                "status": "ok",
+                "records": [
+                  "0 ."
+                ]
+              },
+              "NS": {
+                "status": "ok",
+                "records": [
+                  "mitch.ns.cloudflare.com.",
+                  "katelyn.ns.cloudflare.com."
+                ]
+              },
+              "TXT": {
+                "status": "ok",
+                "records": [
+                  "\"_uyh0vgv5ukyofwj3ddwspnni01vmlyy\"",
+                  "\"v=spf1 -all\""
+                ]
+              }
+            },
+            "interpretation": "DNS记录不证明网站安全",
+            "checked_at": "2026-12-06T13:21:19.699433+00:00"
+          },
+          "status": "completed",
+          "protocol_status": "completed",
+          "retry_count": 0,
+          "duration_ms": 9427
+        },
+        "span_id": "7d68daad4f864e07b132e311ac2b87e7",
+        "retry_count": 0,
+        "duration_ms": 9445,
+        "error": "",
+        "started_at": "2026-12-06 13:21:10.725464",
+        "ended_at": "2026-12-06 13:21:20.204056",
+        "case_id": "09bc22a851c84724b3645d1699dd323a",
+        "job_id": "67db9705f3a34defa157bd047981f9e2"
+      },
+      {
+        "id": "adc715114c4645268887325acad37ca0",
+        "signature": "f54e5e2955847ce0e8c6b5cd9c8d438fad4d78be660b8ac4e57b368c6f9496d3",
+        "name": "rdap_lookup",
+        "kind": "mcp",
+        "status": "completed",
+        "arguments_hash": "0a1c2d71ed78a61293c36cc00ef24c36e61a7114186d33b7d78a67f157eed347",
+        "result": {
+          "server": "ScamCheck Security",
+          "tool": "rdap_lookup",
+          "input_schema": {
+            "properties": {
+              "domain": {
+                "title": "Domain",
+                "type": "string"
+              }
+            },
+            "required": [
+              "domain"
+            ],
+            "title": "rdap_lookupArguments",
+            "type": "object"
+          },
+          "result": {
+            "domain": "example.org",
+            "available": true,
+            "status": "observed",
+            "registrars": [
+              {
+                "handle": "376",
+                "name": "ICANN"
+              }
+            ],
+            "registered_at": "1995-08-31T04:00:00Z",
+            "expires_at": "2027-08-30T04:00:00Z",
+            "events": [
+              {
+                "eventAction": "expiration",
+                "eventDate": "2027-08-30T04:00:00Z"
+              },
+              {
+                "eventAction": "registration",
+                "eventDate": "1995-08-31T04:00:00Z"
+              },
+              {
+                "eventAction": "last changed",
+                "eventDate": "2026-10-14T04:00:57.481Z"
+              },
+              {
+                "eventAction": "last update of RDAP database",
+                "eventDate": "2026-12-06T13:21:33.339Z"
+              }
+            ],
+            "domain_status": [
+              "server delete prohibited",
+              "server transfer prohibited",
+              "server update prohibited"
+            ],
+            "interpretation": "注册时间和注册商是线索，不能单独判定诈骗"
+          },
+          "status": "completed",
+          "protocol_status": "completed",
+          "retry_count": 0,
+          "duration_ms": 11523
+        },
+        "span_id": "0663c72d552544bb872ae0d3f61c4e49",
+        "retry_count": 0,
+        "duration_ms": 11538,
+        "error": "",
+        "started_at": "2026-12-06 13:21:20.243679",
+        "ended_at": "2026-12-06 13:21:31.814264",
+        "case_id": "09bc22a851c84724b3645d1699dd323a",
+        "job_id": "67db9705f3a34defa157bd047981f9e2"
+      },
+      {
+        "id": "efb67cc870104165b112622331f20c4d",
+        "signature": "0869e19f83333065ba134b348d0b4860217c48e48f89acb0908532467a7252e0",
+        "name": "tls_certificate_inspect",
+        "kind": "mcp",
+        "status": "unknown",
+        "arguments_hash": "0a1c2d71ed78a61293c36cc00ef24c36e61a7114186d33b7d78a67f157eed347",
+        "result": {
+          "server": "ScamCheck Security",
+          "tool": "tls_certificate_inspect",
+          "input_schema": {
+            "properties": {
+              "domain": {
+                "title": "Domain",
+                "type": "string"
+              }
+            },
+            "required": [
+              "domain"
+            ],
+            "title": "tls_certificate_inspectArguments",
+            "type": "object"
+          },
+          "result": {
+            "domain": "example.org",
+            "status": "unknown",
+            "handshake": "failed",
+            "error_type": "SSLCertVerificationError",
+            "expired": null,
+            "domain_matches": null,
+            "interpretation": "TLS核验未完成，不能推断安全或恶意。"
+          },
+          "status": "unknown",
+          "protocol_status": "completed",
+          "retry_count": 0,
+          "duration_ms": 8365,
+          "error": "SSLCertVerificationError"
+        },
+        "span_id": "7a1e3a30f5e743c2bc2134a84c1edbf8",
+        "retry_count": 0,
+        "duration_ms": 8374,
+        "error": "SSLCertVerificationError",
+        "started_at": "2026-12-06 13:21:31.856335",
+        "ended_at": "2026-12-06 13:21:40.261443",
+        "case_id": "09bc22a851c84724b3645d1699dd323a",
+        "job_id": "67db9705f3a34defa157bd047981f9e2"
+      },
+      {
+        "id": "18acf2af49ce41748965002da4112283",
+        "signature": "0942c144ca4b6b241f3387d7a4a795d5a383279c1ce98eb64ac5a6e4871c336c",
+        "name": "domain_similarity_check",
+        "kind": "mcp",
+        "status": "completed",
+        "arguments_hash": "23300e64754ab1676aaae9549c68b895486330e74cdb882060e1e91d6599c556",
+        "result": {
+          "server": "ScamCheck Security",
+          "tool": "domain_similarity_check",
+          "input_schema": {
+            "properties": {
+              "domain": {
+                "title": "Domain",
+                "type": "string"
+              },
+              "claimed_brand": {
+                "title": "Claimed Brand",
+                "type": "string"
+              }
+            },
+            "required": [
+              "domain",
+              "claimed_brand"
+            ],
+            "title": "domain_similarity_checkArguments",
+            "type": "object"
+          },
+          "result": {
+            "domain": "example.org",
+            "claimed_brand": "甲测试有限公司",
+            "max_label_similarity": 0.0,
+            "punycode": false,
+            "many_subdomains": false,
+            "brand_only_in_subdomain": false,
+            "verification_status": "clue_only",
+            "malicious": null,
+            "interpretation": "相似性不是域名归属或恶意判定；缺少官方域名对照时无法确认冒充"
+          },
+          "status": "completed",
+          "protocol_status": "completed",
+          "retry_count": 0,
+          "duration_ms": 7408
+        },
+        "span_id": "90586542f5e64f4fb657fd86b2e2a4aa",
+        "retry_count": 0,
+        "duration_ms": 7418,
+        "error": "",
+        "started_at": "2026-12-06 13:21:40.294476",
+        "ended_at": "2026-12-06 13:21:47.742502",
+        "case_id": "09bc22a851c84724b3645d1699dd323a",
+        "job_id": "67db9705f3a34defa157bd047981f9e2"
+      }
+    ],
+    "web_trace": [
+      {
+        "id": 1,
+        "trace_id": "d16c5c944f1745c888a5d14e91c0b06d",
+        "input": "Parse artifact=2945f970-7fbb-4c32-bfcd-329ea56dab26",
+        "output": "Artifact parsing completed.",
+        "status": "success",
+        "model": "",
+        "started_at": "2026-12-06 13:15:57.347746",
+        "ended_at": "2026-12-06 13:18:38.877579",
+        "duration_ms": 161529,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cost": 0.0,
+        "error": "",
+        "user_id": 1,
+        "practice_attempt_id": null,
+        "friend_id": null
+      },
+      {
+        "id": 2,
+        "trace_id": "3000a2ff5f0d4afc86b5613fb821182a",
+        "input": "ScamCheck case=09bc22a8-51c8-4724-b364-5d1699dd323a revision=2",
+        "output": {
+          "risk_level": "high",
+          "needs_input": true
+        },
+        "status": "success",
+        "model": "qwen-plus",
+        "started_at": "2026-12-06 13:19:17.454204",
+        "ended_at": "2026-12-06 13:19:27.297241",
+        "duration_ms": 9843,
+        "input_tokens": 3553,
+        "output_tokens": 195,
+        "total_tokens": 3748,
+        "cost": 0.003232,
+        "error": "",
+        "user_id": 1,
+        "practice_attempt_id": null,
+        "friend_id": null
+      },
+      {
+        "id": 3,
+        "trace_id": "60dfeacde3274ebdbb813caabf622a46",
+        "input": "ScamCheck case=09bc22a8-51c8-4724-b364-5d1699dd323a revision=3",
+        "output": {
+          "risk_level": "high",
+          "needs_input": true
+        },
+        "status": "success",
+        "model": "qwen-plus",
+        "started_at": "2026-12-06 13:20:11.133123",
+        "ended_at": "2026-12-06 13:20:19.026453",
+        "duration_ms": 7893,
+        "input_tokens": 2632,
+        "output_tokens": 110,
+        "total_tokens": 2742,
+        "cost": 0.002326,
+        "error": "",
+        "user_id": 1,
+        "practice_attempt_id": null,
+        "friend_id": null
+      },
+      {
+        "id": 4,
+        "trace_id": "0be68e8d3dd44fd7b696e1e0aeacb09f",
+        "input": "ScamCheck case=09bc22a8-51c8-4724-b364-5d1699dd323a revision=4",
+        "output": {
+          "risk_level": "high",
+          "needs_input": true
+        },
+        "status": "success",
+        "model": "qwen-plus",
+        "started_at": "2026-12-06 13:20:55.720454",
+        "ended_at": "2026-12-06 13:21:52.233222",
+        "duration_ms": 56512,
+        "input_tokens": 7793,
+        "output_tokens": 240,
+        "total_tokens": 8033,
+        "cost": 0.006714,
+        "error": "",
+        "user_id": 1,
+        "practice_attempt_id": null,
+        "friend_id": null
+      },
+      {
+        "id": 5,
+        "trace_id": "cea452c99b4b4d129ffd2136bae149c5",
+        "input": "ScamCheck case=09bc22a8-51c8-4724-b364-5d1699dd323a revision=5",
+        "output": {
+          "risk_level": "high",
+          "needs_input": true
+        },
+        "status": "success",
+        "model": "qwen-plus",
+        "started_at": "2026-12-06 13:22:24.236558",
+        "ended_at": "2026-12-06 13:22:31.712591",
+        "duration_ms": 7476,
+        "input_tokens": 4220,
+        "output_tokens": 118,
+        "total_tokens": 4338,
+        "cost": 0.003612,
+        "error": "",
+        "user_id": 1,
+        "practice_attempt_id": null,
+        "friend_id": null
+      },
+      {
+        "id": 6,
+        "trace_id": "860f0f0f64ac4ed7b24fff8439cb77d8",
+        "input": "ScamCheck case=09bc22a8-51c8-4724-b364-5d1699dd323a revision=6",
+        "output": {
+          "risk_level": "high",
+          "needs_input": true
+        },
+        "status": "success",
+        "model": "qwen-plus",
+        "started_at": "2026-12-06 13:23:05.763894",
+        "ended_at": "2026-12-06 13:23:13.043004",
+        "duration_ms": 7279,
+        "input_tokens": 4012,
+        "output_tokens": 117,
+        "total_tokens": 4129,
+        "cost": 0.003444,
+        "error": "",
+        "user_id": 1,
+        "practice_attempt_id": null,
+        "friend_id": null
+      }
+    ],
+    "web_span": [
+      {
+        "id": 1,
+        "span_type": "tool",
+        "name": "parse_request",
+        "status": "success",
+        "started_at": "2026-12-06 13:15:57.200173",
+        "ended_at": "2026-12-06 13:18:38.864468",
+        "duration_ms": 161664,
+        "input": {
+          "count": 1
+        },
+        "output": "Parse request completed.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 0,
+        "trace_id": 1,
+        "metadata": {},
+        "parent_span_id": null,
+        "span_id": "0faf973ece99402dac19e5cf6c322ea3"
+      },
+      {
+        "id": 2,
+        "span_type": "tool",
+        "name": "artifact_validation",
+        "status": "success",
+        "started_at": "2026-12-06 13:15:57.200173",
+        "ended_at": "2026-12-06 13:15:57.375058",
+        "duration_ms": 174,
+        "input": {
+          "count": 1
+        },
+        "output": "Size, MIME, structure checked before storage.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 1,
+        "trace_id": 1,
+        "metadata": {},
+        "parent_span_id": "0faf973ece99402dac19e5cf6c322ea3",
+        "span_id": "e52a5c4d38ad4e6a8ddc1c7184105cdb"
+      },
+      {
+        "id": 3,
+        "span_type": "tool",
+        "name": "artifact_parsing",
+        "status": "success",
+        "started_at": "2026-12-06 13:16:37.114958",
+        "ended_at": "2026-12-06 13:18:38.848701",
+        "duration_ms": 121733,
+        "input": {
+          "count": 1
+        },
+        "output": "",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 1,
+        "trace_id": 1,
+        "metadata": {},
+        "parent_span_id": "0faf973ece99402dac19e5cf6c322ea3",
+        "span_id": "850f74c4fb694bc98d53b1b3c0bf425e"
+      },
+      {
+        "id": 4,
+        "span_type": "mcp",
+        "name": "PaddleOCR.ocr",
+        "status": "success",
+        "started_at": "2026-12-06 13:16:37.163020",
+        "ended_at": "2026-12-06 13:18:29.139505",
+        "duration_ms": 111976,
+        "input": {
+          "server": "PaddleOCR local",
+          "count": 1
+        },
+        "output": "Local OCR via real MCP; text omitted.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 2,
+        "trace_id": 1,
+        "metadata": {},
+        "parent_span_id": "850f74c4fb694bc98d53b1b3c0bf425e",
+        "span_id": "14e57b36ff7849d8afa58baa0ec2d238"
+      },
+      {
+        "id": 5,
+        "span_type": "mcp",
+        "name": "qr_payload_decode",
+        "status": "success",
+        "started_at": "2026-12-06 13:18:29.313114",
+        "ended_at": "2026-12-06 13:18:38.819123",
+        "duration_ms": 9506,
+        "input": {
+          "tool": "qr_payload_decode"
+        },
+        "output": "Result committed; source content omitted.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 3,
+        "trace_id": 1,
+        "metadata": {
+          "invocation_id": "4d7fb87c-e1be-4af5-bfe8-c5190dfd09b4",
+          "arguments_hash": "9d931bddc36c65a5bb22ca37b1f77a47f91a30b45a0b7661788fde3b67f35ced",
+          "resumed_incomplete": false,
+          "status": "completed",
+          "retry_count": 0,
+          "input_schema": {
+            "properties": {
+              "artifact_id": {
+                "title": "Artifact Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "artifact_id"
+            ],
+            "title": "qr_payload_decodeArguments",
+            "type": "object"
+          }
+        },
+        "parent_span_id": "850f74c4fb694bc98d53b1b3c0bf425e",
+        "span_id": "394adbbe4be6434f99cc329d5659997e"
+      },
+      {
+        "id": 6,
+        "span_type": "tool",
+        "name": "investigation",
+        "status": "success",
+        "started_at": "2026-12-06 13:19:17.484945",
+        "ended_at": "2026-12-06 13:19:27.283383",
+        "duration_ms": 9798,
+        "input": {
+          "count": 1
+        },
+        "output": "Investigation checkpoint/report persisted.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 0,
+        "trace_id": 2,
+        "metadata": {},
+        "parent_span_id": null,
+        "span_id": "385c0b7682524879a9b7c28edb0dcdb5"
+      },
+      {
+        "id": 7,
+        "span_type": "retrieval",
+        "name": "load_case_state",
+        "status": "success",
+        "started_at": "2026-12-06 13:19:17.628503",
+        "ended_at": "2026-12-06 13:19:17.696455",
+        "duration_ms": 67,
+        "input": {},
+        "output": "Completed; source contents omitted from trace.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 1,
+        "trace_id": 2,
+        "metadata": {},
+        "parent_span_id": "385c0b7682524879a9b7c28edb0dcdb5",
+        "span_id": "15e2ff259c9446b99daefa5b09e024d9"
+      },
+      {
+        "id": 8,
+        "span_type": "tool",
+        "name": "extract_entities",
+        "status": "success",
+        "started_at": "2026-12-06 13:19:17.645678",
+        "ended_at": "2026-12-06 13:19:17.671757",
+        "duration_ms": 26,
+        "input": {
+          "dispatch": "framework"
+        },
+        "output": "Completed; source contents omitted from trace.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 2,
+        "trace_id": 2,
+        "metadata": {},
+        "parent_span_id": "385c0b7682524879a9b7c28edb0dcdb5",
+        "span_id": "129aebe9e3714c7f849e13cf8354ff4c"
+      },
+      {
+        "id": 9,
+        "span_type": "tool",
+        "name": "retrieve_case_memory",
+        "status": "success",
+        "started_at": "2026-12-06 13:19:17.725477",
+        "ended_at": "2026-12-06 13:19:18.330140",
+        "duration_ms": 604,
+        "input": {
+          "dispatch": "framework"
+        },
+        "output": "Completed; source contents omitted from trace.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 3,
+        "trace_id": 2,
+        "metadata": {},
+        "parent_span_id": "385c0b7682524879a9b7c28edb0dcdb5",
+        "span_id": "9b8ea350466b45a48f57491cc0cce69b"
+      },
+      {
+        "id": 10,
+        "span_type": "llm",
+        "name": "llm_reasoning",
+        "status": "success",
+        "started_at": "2026-12-06 13:19:18.351991",
+        "ended_at": "2026-12-06 13:19:23.612753",
+        "duration_ms": 5260,
+        "input": {
+          "model": "qwen-plus"
+        },
+        "output": "Completed; source contents omitted from trace.",
+        "model": "qwen-plus",
+        "input_tokens": 1239,
+        "output_tokens": 68,
+        "error": "",
+        "order": 4,
+        "trace_id": 2,
+        "metadata": {
+          "selected_tools": [
+            "extract_entities",
+            "classify_scenario",
+            "evaluate_risk_signals",
+            "search_anti_fraud_knowledge"
+          ],
+          "needs_input": false,
+          "finish": false
+        },
+        "parent_span_id": "385c0b7682524879a9b7c28edb0dcdb5",
+        "span_id": "403b9f8a760d49518df19634e02ef4f3"
+      },
+      {
+        "id": 11,
+        "span_type": "tool",
+        "name": "extract_entities",
+        "status": "success",
+        "started_at": "2026-12-06 13:19:23.659371",
+        "ended_at": "2026-12-06 13:19:23.681478",
+        "duration_ms": 22,
+        "input": {
+          "tool": "extract_entities"
+        },
+        "output": "Result committed; source content omitted.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 5,
+        "trace_id": 2,
+        "metadata": {
+          "invocation_id": "87dc926c-6ad2-4e34-a950-8365fc73ff44",
+          "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "resumed_incomplete": false,
+          "status": "completed",
+          "retry_count": 0,
+          "input_schema": {}
+        },
+        "parent_span_id": "385c0b7682524879a9b7c28edb0dcdb5",
+        "span_id": "68d1f489f37f4f24a2cc7c35df7e8c2b"
+      },
+      {
+        "id": 12,
+        "span_type": "tool",
+        "name": "classify_scenario",
+        "status": "success",
+        "started_at": "2026-12-06 13:19:23.717580",
+        "ended_at": "2026-12-06 13:19:23.737494",
+        "duration_ms": 19,
+        "input": {
+          "tool": "classify_scenario"
+        },
+        "output": "Result committed; source content omitted.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 6,
+        "trace_id": 2,
+        "metadata": {
+          "invocation_id": "ffbbf3b4-840a-4400-acd9-015d33ff1d92",
+          "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "resumed_incomplete": false,
+          "status": "completed",
+          "retry_count": 0,
+          "input_schema": {}
+        },
+        "parent_span_id": "385c0b7682524879a9b7c28edb0dcdb5",
+        "span_id": "cf36cc18942d410e974e1014f67d05f0"
+      },
+      {
+        "id": 13,
+        "span_type": "tool",
+        "name": "evaluate_risk_signals",
+        "status": "success",
+        "started_at": "2026-12-06 13:19:23.772578",
+        "ended_at": "2026-12-06 13:19:23.798856",
+        "duration_ms": 26,
+        "input": {
+          "tool": "evaluate_risk_signals"
+        },
+        "output": "Result committed; source content omitted.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 7,
+        "trace_id": 2,
+        "metadata": {
+          "invocation_id": "3ccc5e12-6ee0-4c8e-a6f7-f531d3b2032a",
+          "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "resumed_incomplete": false,
+          "status": "completed",
+          "retry_count": 0,
+          "input_schema": {}
+        },
+        "parent_span_id": "385c0b7682524879a9b7c28edb0dcdb5",
+        "span_id": "f44d8253d9f24bb188d199810ca22a6f"
+      },
+      {
+        "id": 14,
+        "span_type": "tool",
+        "name": "search_anti_fraud_knowledge",
+        "status": "success",
+        "started_at": "2026-12-06 13:19:23.833382",
+        "ended_at": "2026-12-06 13:19:23.861824",
+        "duration_ms": 28,
+        "input": {
+          "tool": "search_anti_fraud_knowledge"
+        },
+        "output": "Result committed; source content omitted.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 8,
+        "trace_id": 2,
+        "metadata": {
+          "invocation_id": "c88280da-29bd-4f5e-83e3-a4afb2c6b04e",
+          "arguments_hash": "9b990674464a8bbc2802a52517b188ba3d41c8f3bb344aeea8493282bb8a8103",
+          "resumed_incomplete": false,
+          "status": "completed",
+          "retry_count": 0,
+          "input_schema": {}
+        },
+        "parent_span_id": "385c0b7682524879a9b7c28edb0dcdb5",
+        "span_id": "d07bee1d5c68415a9f15f40a111dd29c"
+      },
+      {
+        "id": 15,
+        "span_type": "tool",
+        "name": "retrieve_case_memory",
+        "status": "success",
+        "started_at": "2026-12-06 13:19:23.885543",
+        "ended_at": "2026-12-06 13:19:23.908743",
+        "duration_ms": 23,
+        "input": {
+          "dispatch": "framework"
+        },
+        "output": "Completed; source contents omitted from trace.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 9,
+        "trace_id": 2,
+        "metadata": {},
+        "parent_span_id": "385c0b7682524879a9b7c28edb0dcdb5",
+        "span_id": "85c345b4902142ab90a1dc091c84b30b"
+      },
+      {
+        "id": 16,
+        "span_type": "llm",
+        "name": "llm_reasoning",
+        "status": "success",
+        "started_at": "2026-12-06 13:19:23.933502",
+        "ended_at": "2026-12-06 13:19:27.177570",
+        "duration_ms": 3244,
+        "input": {
+          "model": "qwen-plus"
+        },
+        "output": "Completed; source contents omitted from trace.",
+        "model": "qwen-plus",
+        "input_tokens": 2314,
+        "output_tokens": 127,
+        "error": "",
+        "order": 10,
+        "trace_id": 2,
+        "metadata": {
+          "selected_tools": [
+            "extract_entities",
+            "classify_scenario",
+            "evaluate_risk_signals",
+            "search_anti_fraud_knowledge"
+          ],
+          "needs_input": true,
+          "finish": false
+        },
+        "parent_span_id": "385c0b7682524879a9b7c28edb0dcdb5",
+        "span_id": "c6cb01470a534571aa05f392776610a3"
+      },
+      {
+        "id": 17,
+        "span_type": "tool",
+        "name": "investigation",
+        "status": "success",
+        "started_at": "2026-12-06 13:20:11.170372",
+        "ended_at": "2026-12-06 13:20:19.009053",
+        "duration_ms": 7838,
+        "input": {
+          "count": 1
+        },
+        "output": "Investigation checkpoint/report persisted.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 0,
+        "trace_id": 3,
+        "metadata": {},
+        "parent_span_id": null,
+        "span_id": "e0c99a09bf3340078fff81f252027f1e"
+      },
+      {
+        "id": 18,
+        "span_type": "retrieval",
+        "name": "load_case_state",
+        "status": "success",
+        "started_at": "2026-12-06 13:20:11.333741",
+        "ended_at": "2026-12-06 13:20:11.416340",
+        "duration_ms": 82,
+        "input": {},
+        "output": "Completed; source contents omitted from trace.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 1,
+        "trace_id": 3,
+        "metadata": {},
+        "parent_span_id": "e0c99a09bf3340078fff81f252027f1e",
+        "span_id": "2ab4732183d6472e8b7694ce61765c3d"
+      },
+      {
+        "id": 19,
+        "span_type": "tool",
+        "name": "extract_entities",
+        "status": "success",
+        "started_at": "2026-12-06 13:20:11.355992",
+        "ended_at": "2026-12-06 13:20:11.383944",
+        "duration_ms": 27,
+        "input": {
+          "dispatch": "framework"
+        },
+        "output": "Completed; source contents omitted from trace.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 2,
+        "trace_id": 3,
+        "metadata": {},
+        "parent_span_id": "e0c99a09bf3340078fff81f252027f1e",
+        "span_id": "27ec3b41ad0b46fb95e417ef70cfcf81"
+      },
+      {
+        "id": 20,
+        "span_type": "tool",
+        "name": "retrieve_case_memory",
+        "status": "success",
+        "started_at": "2026-12-06 13:20:11.446211",
+        "ended_at": "2026-12-06 13:20:12.137947",
+        "duration_ms": 691,
+        "input": {
+          "dispatch": "framework"
+        },
+        "output": "Completed; source contents omitted from trace.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 3,
+        "trace_id": 3,
+        "metadata": {},
+        "parent_span_id": "e0c99a09bf3340078fff81f252027f1e",
+        "span_id": "fdc402b2ffc04aa79413243cc88ce128"
+      },
+      {
+        "id": 21,
+        "span_type": "llm",
+        "name": "llm_reasoning",
+        "status": "success",
+        "started_at": "2026-12-06 13:20:12.160444",
+        "ended_at": "2026-12-06 13:20:18.897750",
+        "duration_ms": 6737,
+        "input": {
+          "model": "qwen-plus"
+        },
+        "output": "Completed; source contents omitted from trace.",
+        "model": "qwen-plus",
+        "input_tokens": 2632,
+        "output_tokens": 110,
+        "error": "",
+        "order": 4,
+        "trace_id": 3,
+        "metadata": {
+          "selected_tools": [
+            "extract_entities",
+            "classify_scenario",
+            "evaluate_risk_signals",
+            "build_evidence_graph"
+          ],
+          "needs_input": true,
+          "finish": false
+        },
+        "parent_span_id": "e0c99a09bf3340078fff81f252027f1e",
+        "span_id": "54be366d6028460297f3d507d4923dbb"
+      },
+      {
+        "id": 22,
+        "span_type": "tool",
+        "name": "investigation",
+        "status": "success",
+        "started_at": "2026-12-06 13:20:55.748939",
+        "ended_at": "2026-12-06 13:21:52.214634",
+        "duration_ms": 56465,
+        "input": {
+          "count": 1
+        },
+        "output": "Investigation checkpoint/report persisted.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 0,
+        "trace_id": 4,
+        "metadata": {},
+        "parent_span_id": null,
+        "span_id": "f60a474c0e954ee8a380173aabe5095f"
+      },
+      {
+        "id": 23,
+        "span_type": "retrieval",
+        "name": "load_case_state",
+        "status": "success",
+        "started_at": "2026-12-06 13:20:55.869361",
+        "ended_at": "2026-12-06 13:20:55.941579",
+        "duration_ms": 72,
+        "input": {},
+        "output": "Completed; source contents omitted from trace.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 1,
+        "trace_id": 4,
+        "metadata": {},
+        "parent_span_id": "f60a474c0e954ee8a380173aabe5095f",
+        "span_id": "3e892efd2003497094fa8a703b65b7a0"
+      },
+      {
+        "id": 24,
+        "span_type": "tool",
+        "name": "extract_entities",
+        "status": "success",
+        "started_at": "2026-12-06 13:20:55.888557",
+        "ended_at": "2026-12-06 13:20:55.915747",
+        "duration_ms": 27,
+        "input": {
+          "dispatch": "framework"
+        },
+        "output": "Completed; source contents omitted from trace.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 2,
+        "trace_id": 4,
+        "metadata": {},
+        "parent_span_id": "f60a474c0e954ee8a380173aabe5095f",
+        "span_id": "333e58e0e30448eb9ab62104bc1f278b"
+      },
+      {
+        "id": 25,
+        "span_type": "tool",
+        "name": "retrieve_case_memory",
+        "status": "success",
+        "started_at": "2026-12-06 13:20:55.970441",
+        "ended_at": "2026-12-06 13:20:56.796296",
+        "duration_ms": 825,
+        "input": {
+          "dispatch": "framework"
+        },
+        "output": "Completed; source contents omitted from trace.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 3,
+        "trace_id": 4,
+        "metadata": {},
+        "parent_span_id": "f60a474c0e954ee8a380173aabe5095f",
+        "span_id": "1f5e66ff76134566a8fd738e7e51b029"
+      },
+      {
+        "id": 26,
+        "span_type": "llm",
+        "name": "llm_reasoning",
+        "status": "success",
+        "started_at": "2026-12-06 13:20:56.828094",
+        "ended_at": "2026-12-06 13:21:03.184302",
+        "duration_ms": 6356,
+        "input": {
+          "model": "qwen-plus"
+        },
+        "output": "Completed; source contents omitted from trace.",
+        "model": "qwen-plus",
+        "input_tokens": 2897,
+        "output_tokens": 78,
+        "error": "",
+        "order": 4,
+        "trace_id": 4,
+        "metadata": {
+          "selected_tools": [
+            "dns_lookup",
+            "rdap_lookup",
+            "tls_certificate_inspect",
+            "domain_similarity_check"
+          ],
+          "needs_input": false,
+          "finish": false
+        },
+        "parent_span_id": "f60a474c0e954ee8a380173aabe5095f",
+        "span_id": "327e859f55574a549a8dacb90dbf7dae"
+      },
+      {
+        "id": 27,
+        "span_type": "mcp",
+        "name": "mcp_tool_discovery",
+        "status": "success",
+        "started_at": "2026-12-06 13:21:03.263270",
+        "ended_at": "2026-12-06 13:21:10.681195",
+        "duration_ms": 7417,
+        "input": {
+          "server": "ScamCheck Security"
+        },
+        "output": "Completed; source contents omitted from trace.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 5,
+        "trace_id": 4,
+        "metadata": {
+          "tool_count": 5,
+          "server": "ScamCheck Security"
+        },
+        "parent_span_id": "f60a474c0e954ee8a380173aabe5095f",
+        "span_id": "ffe2daeca715466b9d4d3349674627e9"
+      },
+      {
+        "id": 28,
+        "span_type": "mcp",
+        "name": "dns_lookup",
+        "status": "success",
+        "started_at": "2026-12-06 13:21:10.740090",
+        "ended_at": "2026-12-06 13:21:20.207999",
+        "duration_ms": 9467,
+        "input": {
+          "tool": "dns_lookup"
+        },
+        "output": "Result committed; source content omitted.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 6,
+        "trace_id": 4,
+        "metadata": {
+          "invocation_id": "94d2845d-3f95-4596-86da-c3975127a00e",
+          "arguments_hash": "0a1c2d71ed78a61293c36cc00ef24c36e61a7114186d33b7d78a67f157eed347",
+          "resumed_incomplete": false,
+          "status": "completed",
+          "retry_count": 0,
+          "input_schema": {
+            "properties": {
+              "domain": {
+                "title": "Domain",
+                "type": "string"
+              }
+            },
+            "required": [
+              "domain"
+            ],
+            "title": "dns_lookupArguments",
+            "type": "object"
+          }
+        },
+        "parent_span_id": "f60a474c0e954ee8a380173aabe5095f",
+        "span_id": "7d68daad4f864e07b132e311ac2b87e7"
+      },
+      {
+        "id": 29,
+        "span_type": "mcp",
+        "name": "rdap_lookup",
+        "status": "success",
+        "started_at": "2026-12-06 13:21:20.255754",
+        "ended_at": "2026-12-06 13:21:31.818309",
+        "duration_ms": 11562,
+        "input": {
+          "tool": "rdap_lookup"
+        },
+        "output": "Result committed; source content omitted.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 7,
+        "trace_id": 4,
+        "metadata": {
+          "invocation_id": "adc71511-4c46-4526-8887-325acad37ca0",
+          "arguments_hash": "0a1c2d71ed78a61293c36cc00ef24c36e61a7114186d33b7d78a67f157eed347",
+          "resumed_incomplete": false,
+          "status": "completed",
+          "retry_count": 0,
+          "input_schema": {
+            "properties": {
+              "domain": {
+                "title": "Domain",
+                "type": "string"
+              }
+            },
+            "required": [
+              "domain"
+            ],
+            "title": "rdap_lookupArguments",
+            "type": "object"
+          }
+        },
+        "parent_span_id": "f60a474c0e954ee8a380173aabe5095f",
+        "span_id": "0663c72d552544bb872ae0d3f61c4e49"
+      },
+      {
+        "id": 30,
+        "span_type": "mcp",
+        "name": "tls_certificate_inspect",
+        "status": "failed",
+        "started_at": "2026-12-06 13:21:31.868791",
+        "ended_at": "2026-12-06 13:21:40.264630",
+        "duration_ms": 8395,
+        "input": {
+          "tool": "tls_certificate_inspect"
+        },
+        "output": "Result committed; source content omitted.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "SSLCertVerificationError",
+        "order": 8,
+        "trace_id": 4,
+        "metadata": {
+          "invocation_id": "efb67cc8-7010-4165-b112-622331f20c4d",
+          "arguments_hash": "0a1c2d71ed78a61293c36cc00ef24c36e61a7114186d33b7d78a67f157eed347",
+          "resumed_incomplete": false,
+          "status": "unknown",
+          "retry_count": 0,
+          "input_schema": {
+            "properties": {
+              "domain": {
+                "title": "Domain",
+                "type": "string"
+              }
+            },
+            "required": [
+              "domain"
+            ],
+            "title": "tls_certificate_inspectArguments",
+            "type": "object"
+          }
+        },
+        "parent_span_id": "f60a474c0e954ee8a380173aabe5095f",
+        "span_id": "7a1e3a30f5e743c2bc2134a84c1edbf8"
+      },
+      {
+        "id": 31,
+        "span_type": "mcp",
+        "name": "domain_similarity_check",
+        "status": "success",
+        "started_at": "2026-12-06 13:21:40.307268",
+        "ended_at": "2026-12-06 13:21:47.744876",
+        "duration_ms": 7437,
+        "input": {
+          "tool": "domain_similarity_check"
+        },
+        "output": "Result committed; source content omitted.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 9,
+        "trace_id": 4,
+        "metadata": {
+          "invocation_id": "18acf2af-49ce-4174-8965-002da4112283",
+          "arguments_hash": "23300e64754ab1676aaae9549c68b895486330e74cdb882060e1e91d6599c556",
+          "resumed_incomplete": false,
+          "status": "completed",
+          "retry_count": 0,
+          "input_schema": {
+            "properties": {
+              "domain": {
+                "title": "Domain",
+                "type": "string"
+              },
+              "claimed_brand": {
+                "title": "Claimed Brand",
+                "type": "string"
+              }
+            },
+            "required": [
+              "domain",
+              "claimed_brand"
+            ],
+            "title": "domain_similarity_checkArguments",
+            "type": "object"
+          }
+        },
+        "parent_span_id": "f60a474c0e954ee8a380173aabe5095f",
+        "span_id": "90586542f5e64f4fb657fd86b2e2a4aa"
+      },
+      {
+        "id": 32,
+        "span_type": "tool",
+        "name": "retrieve_case_memory",
+        "status": "success",
+        "started_at": "2026-12-06 13:21:47.773754",
+        "ended_at": "2026-12-06 13:21:47.799388",
+        "duration_ms": 25,
+        "input": {
+          "dispatch": "framework"
+        },
+        "output": "Completed; source contents omitted from trace.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 10,
+        "trace_id": 4,
+        "metadata": {},
+        "parent_span_id": "f60a474c0e954ee8a380173aabe5095f",
+        "span_id": "8cb874bd3ecf4ddfba0337dd6b28bc81"
+      },
+      {
+        "id": 33,
+        "span_type": "llm",
+        "name": "llm_reasoning",
+        "status": "success",
+        "started_at": "2026-12-06 13:21:47.823796",
+        "ended_at": "2026-12-06 13:21:52.112322",
+        "duration_ms": 4288,
+        "input": {
+          "model": "qwen-plus"
+        },
+        "output": "Completed; source contents omitted from trace.",
+        "model": "qwen-plus",
+        "input_tokens": 4896,
+        "output_tokens": 162,
+        "error": "",
+        "order": 11,
+        "trace_id": 4,
+        "metadata": {
+          "selected_tools": [
+            "search_anti_fraud_knowledge",
+            "record_evidence"
+          ],
+          "needs_input": true,
+          "finish": false
+        },
+        "parent_span_id": "f60a474c0e954ee8a380173aabe5095f",
+        "span_id": "609dd99c2d8546c7bcd3eeb8127ad5e3"
+      },
+      {
+        "id": 34,
+        "span_type": "tool",
+        "name": "investigation",
+        "status": "success",
+        "started_at": "2026-12-06 13:22:24.267822",
+        "ended_at": "2026-12-06 13:22:31.699656",
+        "duration_ms": 7431,
+        "input": {
+          "count": 1
+        },
+        "output": "Investigation checkpoint/report persisted.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 0,
+        "trace_id": 5,
+        "metadata": {},
+        "parent_span_id": null,
+        "span_id": "af2ba29edf9f49c9b5250520bee477f5"
+      },
+      {
+        "id": 35,
+        "span_type": "retrieval",
+        "name": "load_case_state",
+        "status": "success",
+        "started_at": "2026-12-06 13:22:24.384846",
+        "ended_at": "2026-12-06 13:22:24.451828",
+        "duration_ms": 66,
+        "input": {},
+        "output": "Completed; source contents omitted from trace.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 1,
+        "trace_id": 5,
+        "metadata": {},
+        "parent_span_id": "af2ba29edf9f49c9b5250520bee477f5",
+        "span_id": "bbb2a6242af147d8b067c2d53b46936b"
+      },
+      {
+        "id": 36,
+        "span_type": "tool",
+        "name": "extract_entities",
+        "status": "success",
+        "started_at": "2026-12-06 13:22:24.403434",
+        "ended_at": "2026-12-06 13:22:24.428915",
+        "duration_ms": 25,
+        "input": {
+          "dispatch": "framework"
+        },
+        "output": "Completed; source contents omitted from trace.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 2,
+        "trace_id": 5,
+        "metadata": {},
+        "parent_span_id": "af2ba29edf9f49c9b5250520bee477f5",
+        "span_id": "d4caca53958348c5b31c7d04d4d41ddd"
+      },
+      {
+        "id": 37,
+        "span_type": "tool",
+        "name": "retrieve_case_memory",
+        "status": "success",
+        "started_at": "2026-12-06 13:22:24.475309",
+        "ended_at": "2026-12-06 13:22:25.034376",
+        "duration_ms": 559,
+        "input": {
+          "dispatch": "framework"
+        },
+        "output": "Completed; source contents omitted from trace.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 3,
+        "trace_id": 5,
+        "metadata": {},
+        "parent_span_id": "af2ba29edf9f49c9b5250520bee477f5",
+        "span_id": "7c275677d0a74f3bb80692200c3f3e10"
+      },
+      {
+        "id": 38,
+        "span_type": "llm",
+        "name": "llm_reasoning",
+        "status": "success",
+        "started_at": "2026-12-06 13:22:25.061496",
+        "ended_at": "2026-12-06 13:22:31.532731",
+        "duration_ms": 6471,
+        "input": {
+          "model": "qwen-plus"
+        },
+        "output": "Completed; source contents omitted from trace.",
+        "model": "qwen-plus",
+        "input_tokens": 4220,
+        "output_tokens": 118,
+        "error": "",
+        "order": 4,
+        "trace_id": 5,
+        "metadata": {
+          "selected_tools": [
+            "rdap_lookup",
+            "dns_lookup",
+            "tls_certificate_inspect",
+            "domain_similarity_check"
+          ],
+          "needs_input": true,
+          "finish": false
+        },
+        "parent_span_id": "af2ba29edf9f49c9b5250520bee477f5",
+        "span_id": "80d3578980b348adbc54308abbbdd429"
+      },
+      {
+        "id": 39,
+        "span_type": "tool",
+        "name": "generate_risk_report",
+        "status": "success",
+        "started_at": "2026-12-06 13:22:31.560867",
+        "ended_at": "2026-12-06 13:22:31.595544",
+        "duration_ms": 34,
+        "input": {
+          "provisional": true
+        },
+        "output": "Completed; source contents omitted from trace.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 5,
+        "trace_id": 5,
+        "metadata": {},
+        "parent_span_id": "af2ba29edf9f49c9b5250520bee477f5",
+        "span_id": "c3bc29a0b96c46f390adc84416aed02a"
+      },
+      {
+        "id": 40,
+        "span_type": "tool",
+        "name": "clarification_persistence",
+        "status": "success",
+        "started_at": "2026-12-06 13:22:31.617835",
+        "ended_at": "2026-12-06 13:22:31.652506",
+        "duration_ms": 34,
+        "input": {},
+        "output": "Completed; source contents omitted from trace.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 6,
+        "trace_id": 5,
+        "metadata": {},
+        "parent_span_id": "af2ba29edf9f49c9b5250520bee477f5",
+        "span_id": "d6a28317c43c493c8b6857c6cd86ab0c"
+      },
+      {
+        "id": 41,
+        "span_type": "tool",
+        "name": "investigation",
+        "status": "success",
+        "started_at": "2026-12-06 13:23:05.795420",
+        "ended_at": "2026-12-06 13:23:13.024313",
+        "duration_ms": 7228,
+        "input": {
+          "count": 1
+        },
+        "output": "Investigation checkpoint/report persisted.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 0,
+        "trace_id": 6,
+        "metadata": {},
+        "parent_span_id": null,
+        "span_id": "06c8e6ec388f4d568c3dd6a05d8ca45b"
+      },
+      {
+        "id": 42,
+        "span_type": "retrieval",
+        "name": "load_case_state",
+        "status": "success",
+        "started_at": "2026-12-06 13:23:05.902818",
+        "ended_at": "2026-12-06 13:23:05.964680",
+        "duration_ms": 61,
+        "input": {},
+        "output": "Completed; source contents omitted from trace.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 1,
+        "trace_id": 6,
+        "metadata": {},
+        "parent_span_id": "06c8e6ec388f4d568c3dd6a05d8ca45b",
+        "span_id": "5676ca3176824df2ab5a3f42a85d1318"
+      },
+      {
+        "id": 43,
+        "span_type": "tool",
+        "name": "extract_entities",
+        "status": "success",
+        "started_at": "2026-12-06 13:23:05.917860",
+        "ended_at": "2026-12-06 13:23:05.939889",
+        "duration_ms": 22,
+        "input": {
+          "dispatch": "framework"
+        },
+        "output": "Completed; source contents omitted from trace.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 2,
+        "trace_id": 6,
+        "metadata": {},
+        "parent_span_id": "06c8e6ec388f4d568c3dd6a05d8ca45b",
+        "span_id": "4473fbaf754a406d823f18902271f462"
+      },
+      {
+        "id": 44,
+        "span_type": "tool",
+        "name": "retrieve_case_memory",
+        "status": "success",
+        "started_at": "2026-12-06 13:23:05.990197",
+        "ended_at": "2026-12-06 13:23:06.481408",
+        "duration_ms": 491,
+        "input": {
+          "dispatch": "framework"
+        },
+        "output": "Completed; source contents omitted from trace.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 3,
+        "trace_id": 6,
+        "metadata": {},
+        "parent_span_id": "06c8e6ec388f4d568c3dd6a05d8ca45b",
+        "span_id": "3284b42d57ac4e009bd5dc17b2472667"
+      },
+      {
+        "id": 45,
+        "span_type": "llm",
+        "name": "llm_reasoning",
+        "status": "success",
+        "started_at": "2026-12-06 13:23:06.508503",
+        "ended_at": "2026-12-06 13:23:12.800143",
+        "duration_ms": 6291,
+        "input": {
+          "model": "qwen-plus"
+        },
+        "output": "Completed; source contents omitted from trace.",
+        "model": "qwen-plus",
+        "input_tokens": 4012,
+        "output_tokens": 117,
+        "error": "",
+        "order": 4,
+        "trace_id": 6,
+        "metadata": {
+          "selected_tools": [
+            "rdap_lookup",
+            "dns_lookup",
+            "tls_certificate_inspect",
+            "domain_similarity_check"
+          ],
+          "needs_input": true,
+          "finish": false
+        },
+        "parent_span_id": "06c8e6ec388f4d568c3dd6a05d8ca45b",
+        "span_id": "78bd180541ff48f4afb6a75434b32d14"
+      },
+      {
+        "id": 46,
+        "span_type": "tool",
+        "name": "generate_risk_report",
+        "status": "success",
+        "started_at": "2026-12-06 13:23:12.829469",
+        "ended_at": "2026-12-06 13:23:12.872222",
+        "duration_ms": 42,
+        "input": {
+          "provisional": true
+        },
+        "output": "Completed; source contents omitted from trace.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 5,
+        "trace_id": 6,
+        "metadata": {},
+        "parent_span_id": "06c8e6ec388f4d568c3dd6a05d8ca45b",
+        "span_id": "e504c015077545489ab8d8c03b774a2c"
+      },
+      {
+        "id": 47,
+        "span_type": "tool",
+        "name": "clarification_persistence",
+        "status": "success",
+        "started_at": "2026-12-06 13:23:12.904290",
+        "ended_at": "2026-12-06 13:23:12.951245",
+        "duration_ms": 46,
+        "input": {},
+        "output": "Completed; source contents omitted from trace.",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "error": "",
+        "order": 6,
+        "trace_id": 6,
+        "metadata": {},
+        "parent_span_id": "06c8e6ec388f4d568c3dd6a05d8ca45b",
+        "span_id": "b9c6545d93a14d7fb8a2f7a3811baa1d"
+      }
+    ]
+  }
+}

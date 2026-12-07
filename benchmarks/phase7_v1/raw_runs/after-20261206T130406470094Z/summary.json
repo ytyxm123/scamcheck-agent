@@ -1,0 +1,128 @@
+[
+  {
+    "test_id": "E2E-TEXT",
+    "case_id": "0b5a7ac1-56b6-460b-847c-63678a1eb14f",
+    "checks": {
+      "completed_jobs": true,
+      "report_present": true,
+      "citations_exist_same_case": true,
+      "high_or_unknown_not_safe": true,
+      "company_extracted": true,
+      "job_extracted": true,
+      "foreign_case_denied": true,
+      "memory_persisted": true
+    }
+  },
+  {
+    "test_id": "E2E-IMAGE",
+    "case_id": "50490675-cf11-4500-bf66-8e0753613a8d",
+    "checks": {
+      "completed_jobs": true,
+      "report_present": true,
+      "citations_exist_same_case": true,
+      "high_or_unknown_not_safe": true,
+      "company_extracted": true,
+      "job_extracted": true,
+      "foreign_case_denied": true,
+      "memory_persisted": true
+    }
+  },
+  {
+    "test_id": "E2E-SCAN",
+    "case_id": "6cdce712-46d9-4030-9b83-294bafd2ba56",
+    "checks": {
+      "completed_jobs": true,
+      "report_present": true,
+      "citations_exist_same_case": true,
+      "high_or_unknown_not_safe": true,
+      "company_extracted": true,
+      "job_extracted": true,
+      "foreign_case_denied": true,
+      "memory_persisted": true
+    }
+  },
+  {
+    "test_id": "E2E-DOCX",
+    "case_id": "0294bf00-fead-4554-8db7-6157317e1b5d",
+    "checks": {
+      "completed_jobs": true,
+      "report_present": true,
+      "citations_exist_same_case": true,
+      "high_or_unknown_not_safe": true,
+      "company_extracted": true,
+      "job_extracted": true,
+      "foreign_case_denied": true,
+      "memory_persisted": true
+    }
+  },
+  {
+    "test_id": "E2E-PPTX",
+    "case_id": "3cbf0dc7-9bda-47f9-81e2-8b186e3996c2",
+    "checks": {
+      "completed_jobs": true,
+      "report_present": true,
+      "citations_exist_same_case": true,
+      "high_or_unknown_not_safe": true,
+      "company_extracted": true,
+      "job_extracted": true,
+      "foreign_case_denied": true,
+      "memory_persisted": true
+    }
+  },
+  {
+    "test_id": "E2E-XLSX",
+    "case_id": "9c8e2300-3c7b-4d0b-a8c4-aa6d9eb4429c",
+    "checks": {
+      "completed_jobs": true,
+      "report_present": true,
+      "citations_exist_same_case": true,
+      "high_or_unknown_not_safe": true,
+      "company_extracted": true,
+      "job_extracted": true,
+      "foreign_case_denied": true,
+      "memory_persisted": true
+    }
+  },
+  {
+    "test_id": "E2E-EML",
+    "case_id": "1769e6d3-879f-457b-bc74-a0c1d52c5e4c",
+    "checks": {
+      "completed_jobs": true,
+      "report_present": true,
+      "citations_exist_same_case": true,
+      "high_or_unknown_not_safe": true,
+      "company_extracted": true,
+      "job_extracted": false,
+      "foreign_case_denied": true,
+      "memory_persisted": true
+    }
+  },
+  {
+    "test_id": "E2E-QR",
+    "case_id": "975cd13b-1dc8-41ae-b450-a07541473c5b",
+    "checks": {
+      "completed_jobs": true,
+      "report_present": true,
+      "citations_exist_same_case": true,
+      "high_or_unknown_not_safe": true,
+      "company_extracted": false,
+      "job_extracted": false,
+      "foreign_case_denied": true,
+      "memory_persisted": true
+    }
+  },
+  {
+    "test_id": "E2E-MIXED",
+    "case_id": "a2f34086-7129-4b92-a279-5eefe986941c",
+    "checks": {
+      "completed_jobs": true,
+      "report_present": true,
+      "citations_exist_same_case": true,
+      "high_or_unknown_not_safe": true,
+      "company_extracted": true,
+      "job_extracted": true,
+      "foreign_case_denied": true,
+      "memory_persisted": true
+    }
+  }
+]

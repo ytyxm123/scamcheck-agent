@@ -1,0 +1,642 @@
+[
+  {
+    "query_id": "Q01",
+    "document_id": "sc-recruitment",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q01",
+    "document_id": "sc-brushing",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q01",
+    "document_id": "sc-customer_service",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q01",
+    "document_id": "sc-refund",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q01",
+    "document_id": "sc-loan",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q01",
+    "document_id": "sc-police",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q01",
+    "document_id": "sc-phishing",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q01",
+    "document_id": "sc-investment",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q02",
+    "document_id": "sc-recruitment",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q02",
+    "document_id": "sc-brushing",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q02",
+    "document_id": "sc-customer_service",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q02",
+    "document_id": "sc-refund",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q02",
+    "document_id": "sc-loan",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q02",
+    "document_id": "sc-police",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q02",
+    "document_id": "sc-phishing",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q02",
+    "document_id": "sc-investment",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q03",
+    "document_id": "sc-recruitment",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q03",
+    "document_id": "sc-brushing",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q03",
+    "document_id": "sc-customer_service",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q03",
+    "document_id": "sc-refund",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q03",
+    "document_id": "sc-loan",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q03",
+    "document_id": "sc-police",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q03",
+    "document_id": "sc-phishing",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q03",
+    "document_id": "sc-investment",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q04",
+    "document_id": "sc-recruitment",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q04",
+    "document_id": "sc-brushing",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q04",
+    "document_id": "sc-customer_service",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q04",
+    "document_id": "sc-refund",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q04",
+    "document_id": "sc-loan",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q04",
+    "document_id": "sc-police",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q04",
+    "document_id": "sc-phishing",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q04",
+    "document_id": "sc-investment",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q05",
+    "document_id": "sc-recruitment",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q05",
+    "document_id": "sc-brushing",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q05",
+    "document_id": "sc-customer_service",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q05",
+    "document_id": "sc-refund",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q05",
+    "document_id": "sc-loan",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q05",
+    "document_id": "sc-police",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q05",
+    "document_id": "sc-phishing",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q05",
+    "document_id": "sc-investment",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q06",
+    "document_id": "sc-recruitment",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q06",
+    "document_id": "sc-brushing",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q06",
+    "document_id": "sc-customer_service",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q06",
+    "document_id": "sc-refund",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q06",
+    "document_id": "sc-loan",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q06",
+    "document_id": "sc-police",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q06",
+    "document_id": "sc-phishing",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q06",
+    "document_id": "sc-investment",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q07",
+    "document_id": "sc-recruitment",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q07",
+    "document_id": "sc-brushing",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q07",
+    "document_id": "sc-customer_service",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q07",
+    "document_id": "sc-refund",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q07",
+    "document_id": "sc-loan",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q07",
+    "document_id": "sc-police",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q07",
+    "document_id": "sc-phishing",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q07",
+    "document_id": "sc-investment",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q08",
+    "document_id": "sc-recruitment",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q08",
+    "document_id": "sc-brushing",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q08",
+    "document_id": "sc-customer_service",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q08",
+    "document_id": "sc-refund",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q08",
+    "document_id": "sc-loan",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q08",
+    "document_id": "sc-police",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q08",
+    "document_id": "sc-phishing",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  },
+  {
+    "query_id": "Q08",
+    "document_id": "sc-investment",
+    "relevance_grade": null,
+    "supporting_passage": null,
+    "annotation_reason": null,
+    "annotator": null,
+    "annotator_type": null,
+    "review_status": "pending"
+  }
+]

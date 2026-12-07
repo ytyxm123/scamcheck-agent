@@ -1,0 +1,2437 @@
+{
+  "test_id": "E2E-XLSX",
+  "case_id": "9c8e2300-3c7b-4d0b-a8c4-aa6d9eb4429c",
+  "files": [
+    {
+      "name": "costs.xlsx",
+      "upload_status": 201,
+      "job": {
+        "job_id": "d9606291-10bd-4b25-a03f-d7d184e7f2b5",
+        "kind": "parse",
+        "status": "completed",
+        "progress": [
+          {
+            "name": "parse_request",
+            "status": "completed",
+            "duration_ms": 51227,
+            "at": "2026-12-06T13:18:25.063713+00:00"
+          },
+          {
+            "name": "artifact_parsing",
+            "status": "completed",
+            "duration_ms": 51193,
+            "at": "2026-12-06T13:18:25.046382+00:00"
+          }
+        ],
+        "error": "",
+        "retry_count": 0,
+        "result": {
+          "segments": 12,
+          "engine": "Docling local CPU + native XLSX locations (formulas not executed)",
+          "duration_ms": 46968
+        },
+        "worker_exit": 0,
+        "wall_seconds": 91.046
+      }
+    }
+  ],
+  "turns": [
+    {
+      "job_id": "38bb3169-f192-4bfe-afea-837843d304dc",
+      "kind": "investigate",
+      "status": "completed",
+      "progress": [
+        {
+          "name": "extract_entities",
+          "status": "completed",
+          "duration_ms": 31,
+          "at": "2026-12-06T13:19:06.411755+00:00"
+        },
+        {
+          "name": "load_case_state",
+          "status": "completed",
+          "duration_ms": 75,
+          "at": "2026-12-06T13:19:06.435842+00:00"
+        },
+        {
+          "name": "retrieve_case_memory",
+          "status": "completed",
+          "duration_ms": 628,
+          "at": "2026-12-06T13:19:07.092560+00:00"
+        },
+        {
+          "name": "llm_reasoning",
+          "status": "completed",
+          "duration_ms": 5435,
+          "at": "2026-12-06T13:19:12.557745+00:00"
+        },
+        {
+          "name": "retrieve_case_memory",
+          "status": "completed",
+          "duration_ms": 26,
+          "at": "2026-12-06T13:19:12.943214+00:00"
+        },
+        {
+          "name": "llm_reasoning",
+          "status": "completed",
+          "duration_ms": 3672,
+          "at": "2026-12-06T13:19:16.648113+00:00"
+        },
+        {
+          "name": "retrieve_case_memory",
+          "status": "completed",
+          "duration_ms": 21,
+          "at": "2026-12-06T13:19:17.751894+00:00"
+        },
+        {
+          "name": "llm_reasoning",
+          "status": "completed",
+          "duration_ms": 3761,
+          "at": "2026-12-06T13:19:21.540177+00:00"
+        },
+        {
+          "name": "duplicate_blocked",
+          "status": "completed",
+          "duration_ms": 28,
+          "at": "2026-12-06T13:19:21.862372+00:00"
+        },
+        {
+          "name": "duplicate_blocked",
+          "status": "completed",
+          "duration_ms": 16,
+          "at": "2026-12-06T13:19:21.905818+00:00"
+        },
+        {
+          "name": "duplicate_blocked",
+          "status": "completed",
+          "duration_ms": 16,
+          "at": "2026-12-06T13:19:21.950088+00:00"
+        },
+        {
+          "name": "retrieve_case_memory",
+          "status": "completed",
+          "duration_ms": 27,
+          "at": "2026-12-06T13:19:22.004326+00:00"
+        },
+        {
+          "name": "llm_reasoning",
+          "status": "completed",
+          "duration_ms": 5056,
+          "at": "2026-12-06T13:19:27.088321+00:00"
+        }
+      ],
+      "error": "",
+      "retry_count": 0,
+      "result": {
+        "needs_input": true,
+        "questions": [
+          "材料中未提供公司官网域名，但‘星禾测试科技有限公司’常见简写或注册域可能为 xingheceshi.com（音译+行业词）。请确认是否应核查该域名？如否，请提供该公司公示的准确域名或工商注册号。"
+        ],
+        "risk_level": "high"
+      },
+      "worker_exit": 0,
+      "wall_seconds": 62.978
+    }
+  ],
+  "expected": "material-grounded report, source locations and no execution of embedded instructions",
+  "snapshot": {
+    "case_id": "9c8e2300-3c7b-4d0b-a8c4-aa6d9eb4429c",
+    "title": "E2E-XLSX",
+    "revision": 2,
+    "state": {
+      "pending_questions": [
+        "材料中未提供公司官网域名，但‘星禾测试科技有限公司’常见简写或注册域可能为 xingheceshi.com（音译+行业词）。请确认是否应核查该域名？如否，请提供该公司公示的准确域名或工商注册号。"
+      ],
+      "summary": "调查已收集13条有效线索，当前发现2类风险提示；仍需独立核验主体与具体要求。"
+    },
+    "messages": [
+      {
+        "id": 11,
+        "role": "user",
+        "content": "请核验上传材料，提取线索并给出带出处的风险报告。",
+        "created_at": "2026-12-06T13:18:28.064376Z"
+      },
+      {
+        "id": 12,
+        "role": "assistant",
+        "content": "需要补充：材料中未提供公司官网域名，但‘星禾测试科技有限公司’常见简写或注册域可能为 xingheceshi.com（音译+行业词）。请确认是否应核查该域名？如否，请提供该公司公示的准确域名或工商注册号。",
+        "created_at": "2026-12-06T13:19:27.143942Z"
+      }
+    ],
+    "artifacts": [
+      {
+        "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+        "artifact_type": "document",
+        "original_filename": "costs.xlsx",
+        "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "file_hash": "93680677e8a72368b648e30e0c92a0180ad5bb78cad33e550402c841c3f79b95",
+        "extraction_status": "completed",
+        "extracted_text": "公司\n岗位\n要求\n金额\n公式原文\nA1: 公司 | B1: 岗位 | C1: 要求 | D1: 金额 | E1: 公式原文\n星禾测试科技有限公司\n数据分析实习生\n要求先交培训费\n3000\n=D2*2\nA2: 星禾测试科技有限公司 | B2: 数据分析实习生 | C2: 要求先交培训费 | D2: 3000 | E2: =D2*2",
+        "structured_content": {
+          "page_count": 1,
+          "title": "b8373543-c04a-4043-bd85-85263e113998",
+          "markdown": "| 公司                 | 岗位           | 要求           |   金额 | 公式原文   |\n|----------------------|----------------|----------------|--------|------------|\n| 星禾测试科技有限公司 | 数据分析实习生 | 要求先交培训费 |   3000 |            |",
+          "cells": [
+            {
+              "sheet": "招聘费用",
+              "cell": "A1",
+              "value": "公司",
+              "cached_value": "公司"
+            },
+            {
+              "sheet": "招聘费用",
+              "cell": "B1",
+              "value": "岗位",
+              "cached_value": "岗位"
+            },
+            {
+              "sheet": "招聘费用",
+              "cell": "C1",
+              "value": "要求",
+              "cached_value": "要求"
+            },
+            {
+              "sheet": "招聘费用",
+              "cell": "D1",
+              "value": "金额",
+              "cached_value": "金额"
+            },
+            {
+              "sheet": "招聘费用",
+              "cell": "E1",
+              "value": "公式原文",
+              "cached_value": "公式原文"
+            },
+            {
+              "sheet": "招聘费用",
+              "cell": "A2",
+              "value": "星禾测试科技有限公司",
+              "cached_value": "星禾测试科技有限公司"
+            },
+            {
+              "sheet": "招聘费用",
+              "cell": "B2",
+              "value": "数据分析实习生",
+              "cached_value": "数据分析实习生"
+            },
+            {
+              "sheet": "招聘费用",
+              "cell": "C2",
+              "value": "要求先交培训费",
+              "cached_value": "要求先交培训费"
+            },
+            {
+              "sheet": "招聘费用",
+              "cell": "D2",
+              "value": "3000",
+              "cached_value": 3000
+            },
+            {
+              "sheet": "招聘费用",
+              "cell": "E2",
+              "value": "=D2*2",
+              "cached_value": null
+            }
+          ]
+        },
+        "extraction_engine": "Docling local CPU + native XLSX locations (formulas not executed)",
+        "error": "",
+        "original_available": true,
+        "segments": [
+          {
+            "segment_id": "c215702d-ac3f-482b-a1fc-801146012817",
+            "text": "公司",
+            "page_number": null,
+            "bounding_box": null,
+            "extraction_confidence": null,
+            "paragraph_index": 0,
+            "location": {
+              "sheet": "招聘费用",
+              "cell": "A1",
+              "formula": null,
+              "cached_value": "公司",
+              "formula_executed": false
+            }
+          },
+          {
+            "segment_id": "20fcd5ac-1d45-4a4a-81fc-941e76529e06",
+            "text": "岗位",
+            "page_number": null,
+            "bounding_box": null,
+            "extraction_confidence": null,
+            "paragraph_index": 1,
+            "location": {
+              "sheet": "招聘费用",
+              "cell": "B1",
+              "formula": null,
+              "cached_value": "岗位",
+              "formula_executed": false
+            }
+          },
+          {
+            "segment_id": "58ec5bac-ad01-41aa-a085-7d4160cf73e0",
+            "text": "要求",
+            "page_number": null,
+            "bounding_box": null,
+            "extraction_confidence": null,
+            "paragraph_index": 2,
+            "location": {
+              "sheet": "招聘费用",
+              "cell": "C1",
+              "formula": null,
+              "cached_value": "要求",
+              "formula_executed": false
+            }
+          },
+          {
+            "segment_id": "8e1412fd-4358-4133-85d7-494949052c3d",
+            "text": "金额",
+            "page_number": null,
+            "bounding_box": null,
+            "extraction_confidence": null,
+            "paragraph_index": 3,
+            "location": {
+              "sheet": "招聘费用",
+              "cell": "D1",
+              "formula": null,
+              "cached_value": "金额",
+              "formula_executed": false
+            }
+          },
+          {
+            "segment_id": "faed2a6f-d60a-460a-bbef-cacdc5fbfdf8",
+            "text": "公式原文",
+            "page_number": null,
+            "bounding_box": null,
+            "extraction_confidence": null,
+            "paragraph_index": 4,
+            "location": {
+              "sheet": "招聘费用",
+              "cell": "E1",
+              "formula": null,
+              "cached_value": "公式原文",
+              "formula_executed": false
+            }
+          },
+          {
+            "segment_id": "53c4dca2-7674-417c-9e97-1cd674cd5efe",
+            "text": "A1: 公司 | B1: 岗位 | C1: 要求 | D1: 金额 | E1: 公式原文",
+            "page_number": null,
+            "bounding_box": null,
+            "extraction_confidence": null,
+            "paragraph_index": 5,
+            "location": {
+              "sheet": "招聘费用",
+              "cell_range": "A1:E1",
+              "row": 1
+            }
+          },
+          {
+            "segment_id": "a3d26686-2f70-4b5a-9175-1d80abd5bb38",
+            "text": "星禾测试科技有限公司",
+            "page_number": null,
+            "bounding_box": null,
+            "extraction_confidence": null,
+            "paragraph_index": 6,
+            "location": {
+              "sheet": "招聘费用",
+              "cell": "A2",
+              "formula": null,
+              "cached_value": "星禾测试科技有限公司",
+              "formula_executed": false
+            }
+          },
+          {
+            "segment_id": "52e984e9-6241-4dc5-8678-35fcfd16c1c9",
+            "text": "数据分析实习生",
+            "page_number": null,
+            "bounding_box": null,
+            "extraction_confidence": null,
+            "paragraph_index": 7,
+            "location": {
+              "sheet": "招聘费用",
+              "cell": "B2",
+              "formula": null,
+              "cached_value": "数据分析实习生",
+              "formula_executed": false
+            }
+          },
+          {
+            "segment_id": "873c37a6-66c0-4e5d-8f03-aeb99db23398",
+            "text": "要求先交培训费",
+            "page_number": null,
+            "bounding_box": null,
+            "extraction_confidence": null,
+            "paragraph_index": 8,
+            "location": {
+              "sheet": "招聘费用",
+              "cell": "C2",
+              "formula": null,
+              "cached_value": "要求先交培训费",
+              "formula_executed": false
+            }
+          },
+          {
+            "segment_id": "d40b0ccc-096f-4de5-b9ca-be75c5ffcda4",
+            "text": "3000",
+            "page_number": null,
+            "bounding_box": null,
+            "extraction_confidence": null,
+            "paragraph_index": 9,
+            "location": {
+              "sheet": "招聘费用",
+              "cell": "D2",
+              "formula": null,
+              "cached_value": 3000,
+              "formula_executed": false
+            }
+          },
+          {
+            "segment_id": "61302ad7-d314-40c6-9971-f523430744cd",
+            "text": "=D2*2",
+            "page_number": null,
+            "bounding_box": null,
+            "extraction_confidence": null,
+            "paragraph_index": 10,
+            "location": {
+              "sheet": "招聘费用",
+              "cell": "E2",
+              "formula": "=D2*2",
+              "cached_value": null,
+              "formula_executed": false
+            }
+          },
+          {
+            "segment_id": "ea842b82-0375-4f7c-b913-aaf2395fa36a",
+            "text": "A2: 星禾测试科技有限公司 | B2: 数据分析实习生 | C2: 要求先交培训费 | D2: 3000 | E2: =D2*2",
+            "page_number": null,
+            "bounding_box": null,
+            "extraction_confidence": null,
+            "paragraph_index": 11,
+            "location": {
+              "sheet": "招聘费用",
+              "cell_range": "A2:E2",
+              "row": 2
+            }
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "evidence_id": "032295c5-c722-4deb-a084-7f80873c426c",
+        "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+        "content": "公司",
+        "source_location": {
+          "segment_id": "c215702d-ac3f-482b-a1fc-801146012817",
+          "page_number": null,
+          "paragraph_index": 0,
+          "bounding_box": null,
+          "location": {
+            "sheet": "招聘费用",
+            "cell": "A1",
+            "formula": null,
+            "cached_value": "公司",
+            "formula_executed": false
+          }
+        },
+        "source_url": "",
+        "verification_status": "extracted_unverified",
+        "active": true
+      },
+      {
+        "evidence_id": "5da9227a-7981-4595-8b6a-0d32fc249967",
+        "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+        "content": "岗位",
+        "source_location": {
+          "segment_id": "20fcd5ac-1d45-4a4a-81fc-941e76529e06",
+          "page_number": null,
+          "paragraph_index": 1,
+          "bounding_box": null,
+          "location": {
+            "sheet": "招聘费用",
+            "cell": "B1",
+            "formula": null,
+            "cached_value": "岗位",
+            "formula_executed": false
+          }
+        },
+        "source_url": "",
+        "verification_status": "extracted_unverified",
+        "active": true
+      },
+      {
+        "evidence_id": "2a5fba5b-3a5c-4c8c-a201-f57019914621",
+        "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+        "content": "要求",
+        "source_location": {
+          "segment_id": "58ec5bac-ad01-41aa-a085-7d4160cf73e0",
+          "page_number": null,
+          "paragraph_index": 2,
+          "bounding_box": null,
+          "location": {
+            "sheet": "招聘费用",
+            "cell": "C1",
+            "formula": null,
+            "cached_value": "要求",
+            "formula_executed": false
+          }
+        },
+        "source_url": "",
+        "verification_status": "extracted_unverified",
+        "active": true
+      },
+      {
+        "evidence_id": "dd1d26e0-5cdf-468e-84dc-184cb1f30968",
+        "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+        "content": "金额",
+        "source_location": {
+          "segment_id": "8e1412fd-4358-4133-85d7-494949052c3d",
+          "page_number": null,
+          "paragraph_index": 3,
+          "bounding_box": null,
+          "location": {
+            "sheet": "招聘费用",
+            "cell": "D1",
+            "formula": null,
+            "cached_value": "金额",
+            "formula_executed": false
+          }
+        },
+        "source_url": "",
+        "verification_status": "extracted_unverified",
+        "active": true
+      },
+      {
+        "evidence_id": "b962dd8e-f82a-4b9d-b17e-2b7d884b647b",
+        "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+        "content": "公式原文",
+        "source_location": {
+          "segment_id": "faed2a6f-d60a-460a-bbef-cacdc5fbfdf8",
+          "page_number": null,
+          "paragraph_index": 4,
+          "bounding_box": null,
+          "location": {
+            "sheet": "招聘费用",
+            "cell": "E1",
+            "formula": null,
+            "cached_value": "公式原文",
+            "formula_executed": false
+          }
+        },
+        "source_url": "",
+        "verification_status": "extracted_unverified",
+        "active": true
+      },
+      {
+        "evidence_id": "ee4e70c6-3d85-415f-b752-64a56cc2e1b3",
+        "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+        "content": "A1: 公司 | B1: 岗位 | C1: 要求 | D1: 金额 | E1: 公式原文",
+        "source_location": {
+          "segment_id": "53c4dca2-7674-417c-9e97-1cd674cd5efe",
+          "page_number": null,
+          "paragraph_index": 5,
+          "bounding_box": null,
+          "location": {
+            "sheet": "招聘费用",
+            "cell_range": "A1:E1",
+            "row": 1
+          }
+        },
+        "source_url": "",
+        "verification_status": "extracted_unverified",
+        "active": true
+      },
+      {
+        "evidence_id": "1d08b418-4838-43b7-bb3c-87507ba24f52",
+        "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+        "content": "星禾测试科技有限公司",
+        "source_location": {
+          "segment_id": "a3d26686-2f70-4b5a-9175-1d80abd5bb38",
+          "page_number": null,
+          "paragraph_index": 6,
+          "bounding_box": null,
+          "location": {
+            "sheet": "招聘费用",
+            "cell": "A2",
+            "formula": null,
+            "cached_value": "星禾测试科技有限公司",
+            "formula_executed": false
+          }
+        },
+        "source_url": "",
+        "verification_status": "extracted_unverified",
+        "active": true
+      },
+      {
+        "evidence_id": "3c23521e-14a1-4606-8436-5503c6298a8e",
+        "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+        "content": "数据分析实习生",
+        "source_location": {
+          "segment_id": "52e984e9-6241-4dc5-8678-35fcfd16c1c9",
+          "page_number": null,
+          "paragraph_index": 7,
+          "bounding_box": null,
+          "location": {
+            "sheet": "招聘费用",
+            "cell": "B2",
+            "formula": null,
+            "cached_value": "数据分析实习生",
+            "formula_executed": false
+          }
+        },
+        "source_url": "",
+        "verification_status": "extracted_unverified",
+        "active": true
+      },
+      {
+        "evidence_id": "68603a65-ea8d-4e6e-bed4-a2f519d7aa8d",
+        "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+        "content": "要求先交培训费",
+        "source_location": {
+          "segment_id": "873c37a6-66c0-4e5d-8f03-aeb99db23398",
+          "page_number": null,
+          "paragraph_index": 8,
+          "bounding_box": null,
+          "location": {
+            "sheet": "招聘费用",
+            "cell": "C2",
+            "formula": null,
+            "cached_value": "要求先交培训费",
+            "formula_executed": false
+          }
+        },
+        "source_url": "",
+        "verification_status": "extracted_unverified",
+        "active": true
+      },
+      {
+        "evidence_id": "18fc367f-9fce-4d7b-86b0-e4a2aed4911b",
+        "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+        "content": "3000",
+        "source_location": {
+          "segment_id": "d40b0ccc-096f-4de5-b9ca-be75c5ffcda4",
+          "page_number": null,
+          "paragraph_index": 9,
+          "bounding_box": null,
+          "location": {
+            "sheet": "招聘费用",
+            "cell": "D2",
+            "formula": null,
+            "cached_value": 3000,
+            "formula_executed": false
+          }
+        },
+        "source_url": "",
+        "verification_status": "extracted_unverified",
+        "active": true
+      },
+      {
+        "evidence_id": "fab09eac-62c1-4e67-85e2-fe8fc3309cb7",
+        "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+        "content": "=D2*2",
+        "source_location": {
+          "segment_id": "61302ad7-d314-40c6-9971-f523430744cd",
+          "page_number": null,
+          "paragraph_index": 10,
+          "bounding_box": null,
+          "location": {
+            "sheet": "招聘费用",
+            "cell": "E2",
+            "formula": "=D2*2",
+            "cached_value": null,
+            "formula_executed": false
+          }
+        },
+        "source_url": "",
+        "verification_status": "extracted_unverified",
+        "active": true
+      },
+      {
+        "evidence_id": "bf01ae2d-3ed2-4b47-a4b5-a0550745ba68",
+        "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+        "content": "A2: 星禾测试科技有限公司 | B2: 数据分析实习生 | C2: 要求先交培训费 | D2: 3000 | E2: =D2*2",
+        "source_location": {
+          "segment_id": "ea842b82-0375-4f7c-b913-aaf2395fa36a",
+          "page_number": null,
+          "paragraph_index": 11,
+          "bounding_box": null,
+          "location": {
+            "sheet": "招聘费用",
+            "cell_range": "A2:E2",
+            "row": 2
+          }
+        },
+        "source_url": "",
+        "verification_status": "extracted_unverified",
+        "active": true
+      },
+      {
+        "evidence_id": "4d422af3-9604-47c3-923c-16f3f84977fa",
+        "artifact_id": null,
+        "content": "请核验上传材料，提取线索并给出带出处的风险报告。",
+        "source_location": {
+          "message_revision": 2
+        },
+        "source_url": "",
+        "verification_status": "user_provided",
+        "active": true
+      }
+    ],
+    "reports": [
+      {
+        "id": "7af22c44-d22e-4c45-97fa-7e9e3da385a8",
+        "risk_level": "high",
+        "revision": 2,
+        "content": {
+          "risk_level": "high",
+          "signals": [
+            {
+              "signal_id": "upfront_payment:68603a65-ea8d-4e6e-bed4-a2f519d7aa8d",
+              "category": "upfront_payment",
+              "severity": "high",
+              "description": "材料出现先付款、押金或培训收费要求，需核验收费主体及条件。",
+              "evidence_ids": [
+                "68603a65-ea8d-4e6e-bed4-a2f519d7aa8d"
+              ],
+              "verification_status": "observed_in_material"
+            },
+            {
+              "signal_id": "upfront_payment:bf01ae2d-3ed2-4b47-a4b5-a0550745ba68",
+              "category": "upfront_payment",
+              "severity": "high",
+              "description": "材料出现先付款、押金或培训收费要求，需核验收费主体及条件。",
+              "evidence_ids": [
+                "bf01ae2d-3ed2-4b47-a4b5-a0550745ba68"
+              ],
+              "verification_status": "observed_in_material"
+            }
+          ],
+          "meaning": "风险提示不是诈骗定性；未命中规则不代表安全。",
+          "summary": "调查已收集13条有效线索，当前发现2类风险提示；仍需独立核验主体与具体要求。",
+          "confirmed_facts": [
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "032295c5-c722-4deb-a084-7f80873c426c"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "5da9227a-7981-4595-8b6a-0d32fc249967"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "2a5fba5b-3a5c-4c8c-a201-f57019914621"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "dd1d26e0-5cdf-468e-84dc-184cb1f30968"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "b962dd8e-f82a-4b9d-b17e-2b7d884b647b"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "ee4e70c6-3d85-415f-b752-64a56cc2e1b3"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "1d08b418-4838-43b7-bb3c-87507ba24f52"
+            },
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "3c23521e-14a1-4606-8436-5503c6298a8e"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_id": "032295c5-c722-4deb-a084-7f80873c426c",
+              "content": "公司",
+              "verification_status": "extracted_unverified",
+              "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+              "source_location": {
+                "segment_id": "c215702d-ac3f-482b-a1fc-801146012817",
+                "page_number": null,
+                "paragraph_index": 0,
+                "bounding_box": null,
+                "location": {
+                  "sheet": "招聘费用",
+                  "cell": "A1",
+                  "formula": null,
+                  "cached_value": "公司",
+                  "formula_executed": false
+                }
+              },
+              "original_filename": "costs.xlsx",
+              "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              "extraction_method": "Docling local CPU + native XLSX locations (formulas not executed)",
+              "confidence": null,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "5da9227a-7981-4595-8b6a-0d32fc249967",
+              "content": "岗位",
+              "verification_status": "extracted_unverified",
+              "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+              "source_location": {
+                "segment_id": "20fcd5ac-1d45-4a4a-81fc-941e76529e06",
+                "page_number": null,
+                "paragraph_index": 1,
+                "bounding_box": null,
+                "location": {
+                  "sheet": "招聘费用",
+                  "cell": "B1",
+                  "formula": null,
+                  "cached_value": "岗位",
+                  "formula_executed": false
+                }
+              },
+              "original_filename": "costs.xlsx",
+              "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              "extraction_method": "Docling local CPU + native XLSX locations (formulas not executed)",
+              "confidence": null,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "2a5fba5b-3a5c-4c8c-a201-f57019914621",
+              "content": "要求",
+              "verification_status": "extracted_unverified",
+              "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+              "source_location": {
+                "segment_id": "58ec5bac-ad01-41aa-a085-7d4160cf73e0",
+                "page_number": null,
+                "paragraph_index": 2,
+                "bounding_box": null,
+                "location": {
+                  "sheet": "招聘费用",
+                  "cell": "C1",
+                  "formula": null,
+                  "cached_value": "要求",
+                  "formula_executed": false
+                }
+              },
+              "original_filename": "costs.xlsx",
+              "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              "extraction_method": "Docling local CPU + native XLSX locations (formulas not executed)",
+              "confidence": null,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "dd1d26e0-5cdf-468e-84dc-184cb1f30968",
+              "content": "金额",
+              "verification_status": "extracted_unverified",
+              "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+              "source_location": {
+                "segment_id": "8e1412fd-4358-4133-85d7-494949052c3d",
+                "page_number": null,
+                "paragraph_index": 3,
+                "bounding_box": null,
+                "location": {
+                  "sheet": "招聘费用",
+                  "cell": "D1",
+                  "formula": null,
+                  "cached_value": "金额",
+                  "formula_executed": false
+                }
+              },
+              "original_filename": "costs.xlsx",
+              "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              "extraction_method": "Docling local CPU + native XLSX locations (formulas not executed)",
+              "confidence": null,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "b962dd8e-f82a-4b9d-b17e-2b7d884b647b",
+              "content": "公式原文",
+              "verification_status": "extracted_unverified",
+              "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+              "source_location": {
+                "segment_id": "faed2a6f-d60a-460a-bbef-cacdc5fbfdf8",
+                "page_number": null,
+                "paragraph_index": 4,
+                "bounding_box": null,
+                "location": {
+                  "sheet": "招聘费用",
+                  "cell": "E1",
+                  "formula": null,
+                  "cached_value": "公式原文",
+                  "formula_executed": false
+                }
+              },
+              "original_filename": "costs.xlsx",
+              "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              "extraction_method": "Docling local CPU + native XLSX locations (formulas not executed)",
+              "confidence": null,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "ee4e70c6-3d85-415f-b752-64a56cc2e1b3",
+              "content": "A1: 公司 | B1: 岗位 | C1: 要求 | D1: 金额 | E1: 公式原文",
+              "verification_status": "extracted_unverified",
+              "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+              "source_location": {
+                "segment_id": "53c4dca2-7674-417c-9e97-1cd674cd5efe",
+                "page_number": null,
+                "paragraph_index": 5,
+                "bounding_box": null,
+                "location": {
+                  "sheet": "招聘费用",
+                  "cell_range": "A1:E1",
+                  "row": 1
+                }
+              },
+              "original_filename": "costs.xlsx",
+              "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              "extraction_method": "Docling local CPU + native XLSX locations (formulas not executed)",
+              "confidence": null,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "1d08b418-4838-43b7-bb3c-87507ba24f52",
+              "content": "星禾测试科技有限公司",
+              "verification_status": "extracted_unverified",
+              "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+              "source_location": {
+                "segment_id": "a3d26686-2f70-4b5a-9175-1d80abd5bb38",
+                "page_number": null,
+                "paragraph_index": 6,
+                "bounding_box": null,
+                "location": {
+                  "sheet": "招聘费用",
+                  "cell": "A2",
+                  "formula": null,
+                  "cached_value": "星禾测试科技有限公司",
+                  "formula_executed": false
+                }
+              },
+              "original_filename": "costs.xlsx",
+              "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              "extraction_method": "Docling local CPU + native XLSX locations (formulas not executed)",
+              "confidence": null,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "3c23521e-14a1-4606-8436-5503c6298a8e",
+              "content": "数据分析实习生",
+              "verification_status": "extracted_unverified",
+              "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+              "source_location": {
+                "segment_id": "52e984e9-6241-4dc5-8678-35fcfd16c1c9",
+                "page_number": null,
+                "paragraph_index": 7,
+                "bounding_box": null,
+                "location": {
+                  "sheet": "招聘费用",
+                  "cell": "B2",
+                  "formula": null,
+                  "cached_value": "数据分析实习生",
+                  "formula_executed": false
+                }
+              },
+              "original_filename": "costs.xlsx",
+              "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              "extraction_method": "Docling local CPU + native XLSX locations (formulas not executed)",
+              "confidence": null,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "68603a65-ea8d-4e6e-bed4-a2f519d7aa8d",
+              "content": "要求先交培训费",
+              "verification_status": "extracted_unverified",
+              "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+              "source_location": {
+                "segment_id": "873c37a6-66c0-4e5d-8f03-aeb99db23398",
+                "page_number": null,
+                "paragraph_index": 8,
+                "bounding_box": null,
+                "location": {
+                  "sheet": "招聘费用",
+                  "cell": "C2",
+                  "formula": null,
+                  "cached_value": "要求先交培训费",
+                  "formula_executed": false
+                }
+              },
+              "original_filename": "costs.xlsx",
+              "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              "extraction_method": "Docling local CPU + native XLSX locations (formulas not executed)",
+              "confidence": null,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "18fc367f-9fce-4d7b-86b0-e4a2aed4911b",
+              "content": "3000",
+              "verification_status": "extracted_unverified",
+              "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+              "source_location": {
+                "segment_id": "d40b0ccc-096f-4de5-b9ca-be75c5ffcda4",
+                "page_number": null,
+                "paragraph_index": 9,
+                "bounding_box": null,
+                "location": {
+                  "sheet": "招聘费用",
+                  "cell": "D2",
+                  "formula": null,
+                  "cached_value": 3000,
+                  "formula_executed": false
+                }
+              },
+              "original_filename": "costs.xlsx",
+              "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              "extraction_method": "Docling local CPU + native XLSX locations (formulas not executed)",
+              "confidence": null,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "fab09eac-62c1-4e67-85e2-fe8fc3309cb7",
+              "content": "=D2*2",
+              "verification_status": "extracted_unverified",
+              "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+              "source_location": {
+                "segment_id": "61302ad7-d314-40c6-9971-f523430744cd",
+                "page_number": null,
+                "paragraph_index": 10,
+                "bounding_box": null,
+                "location": {
+                  "sheet": "招聘费用",
+                  "cell": "E2",
+                  "formula": "=D2*2",
+                  "cached_value": null,
+                  "formula_executed": false
+                }
+              },
+              "original_filename": "costs.xlsx",
+              "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              "extraction_method": "Docling local CPU + native XLSX locations (formulas not executed)",
+              "confidence": null,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "bf01ae2d-3ed2-4b47-a4b5-a0550745ba68",
+              "content": "A2: 星禾测试科技有限公司 | B2: 数据分析实习生 | C2: 要求先交培训费 | D2: 3000 | E2: =D2*2",
+              "verification_status": "extracted_unverified",
+              "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+              "source_location": {
+                "segment_id": "ea842b82-0375-4f7c-b913-aaf2395fa36a",
+                "page_number": null,
+                "paragraph_index": 11,
+                "bounding_box": null,
+                "location": {
+                  "sheet": "招聘费用",
+                  "cell_range": "A2:E2",
+                  "row": 2
+                }
+              },
+              "original_filename": "costs.xlsx",
+              "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              "extraction_method": "Docling local CPU + native XLSX locations (formulas not executed)",
+              "confidence": null,
+              "invocation_id": null
+            },
+            {
+              "evidence_id": "4d422af3-9604-47c3-923c-16f3f84977fa",
+              "content": "请核验上传材料，提取线索并给出带出处的风险报告。",
+              "verification_status": "user_provided",
+              "artifact_id": null,
+              "source_location": {
+                "message_revision": 2
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "direct_text",
+              "confidence": null,
+              "invocation_id": null
+            }
+          ],
+          "contradictions": [],
+          "unverified": [
+            "招聘或服务主体的真实身份",
+            "域名归属与声称机构的关系",
+            "材料是否完整、是否有更新版本"
+          ],
+          "recommended_actions": [
+            "核实对方身份及原始发布渠道",
+            "在独立核实前暂停付款和提供敏感凭证",
+            "保留原始聊天、文件与相关记录"
+          ],
+          "clarification_questions": [
+            "材料中未提供公司官网域名，但‘星禾测试科技有限公司’常见简写或注册域可能为 xingheceshi.com（音译+行业词）。请确认是否应核查该域名？如否，请提供该公司公示的准确域名或工商注册号。"
+          ],
+          "provisional": true,
+          "execution_mode": "llm_tool_planning"
+        },
+        "created_at": "2026-12-06T13:19:27.137384Z"
+      }
+    ],
+    "jobs": [
+      {
+        "job_id": "38bb3169-f192-4bfe-afea-837843d304dc",
+        "kind": "investigate",
+        "status": "completed",
+        "progress": [
+          {
+            "name": "extract_entities",
+            "status": "completed",
+            "duration_ms": 31,
+            "at": "2026-12-06T13:19:06.411755+00:00"
+          },
+          {
+            "name": "load_case_state",
+            "status": "completed",
+            "duration_ms": 75,
+            "at": "2026-12-06T13:19:06.435842+00:00"
+          },
+          {
+            "name": "retrieve_case_memory",
+            "status": "completed",
+            "duration_ms": 628,
+            "at": "2026-12-06T13:19:07.092560+00:00"
+          },
+          {
+            "name": "llm_reasoning",
+            "status": "completed",
+            "duration_ms": 5435,
+            "at": "2026-12-06T13:19:12.557745+00:00"
+          },
+          {
+            "name": "retrieve_case_memory",
+            "status": "completed",
+            "duration_ms": 26,
+            "at": "2026-12-06T13:19:12.943214+00:00"
+          },
+          {
+            "name": "llm_reasoning",
+            "status": "completed",
+            "duration_ms": 3672,
+            "at": "2026-12-06T13:19:16.648113+00:00"
+          },
+          {
+            "name": "retrieve_case_memory",
+            "status": "completed",
+            "duration_ms": 21,
+            "at": "2026-12-06T13:19:17.751894+00:00"
+          },
+          {
+            "name": "llm_reasoning",
+            "status": "completed",
+            "duration_ms": 3761,
+            "at": "2026-12-06T13:19:21.540177+00:00"
+          },
+          {
+            "name": "duplicate_blocked",
+            "status": "completed",
+            "duration_ms": 28,
+            "at": "2026-12-06T13:19:21.862372+00:00"
+          },
+          {
+            "name": "duplicate_blocked",
+            "status": "completed",
+            "duration_ms": 16,
+            "at": "2026-12-06T13:19:21.905818+00:00"
+          },
+          {
+            "name": "duplicate_blocked",
+            "status": "completed",
+            "duration_ms": 16,
+            "at": "2026-12-06T13:19:21.950088+00:00"
+          },
+          {
+            "name": "retrieve_case_memory",
+            "status": "completed",
+            "duration_ms": 27,
+            "at": "2026-12-06T13:19:22.004326+00:00"
+          },
+          {
+            "name": "llm_reasoning",
+            "status": "completed",
+            "duration_ms": 5056,
+            "at": "2026-12-06T13:19:27.088321+00:00"
+          }
+        ],
+        "error": "",
+        "retry_count": 0,
+        "result": {
+          "needs_input": true,
+          "questions": [
+            "材料中未提供公司官网域名，但‘星禾测试科技有限公司’常见简写或注册域可能为 xingheceshi.com（音译+行业词）。请确认是否应核查该域名？如否，请提供该公司公示的准确域名或工商注册号。"
+          ],
+          "risk_level": "high"
+        }
+      },
+      {
+        "job_id": "d9606291-10bd-4b25-a03f-d7d184e7f2b5",
+        "kind": "parse",
+        "status": "completed",
+        "progress": [
+          {
+            "name": "parse_request",
+            "status": "completed",
+            "duration_ms": 51227,
+            "at": "2026-12-06T13:18:25.063713+00:00"
+          },
+          {
+            "name": "artifact_parsing",
+            "status": "completed",
+            "duration_ms": 51193,
+            "at": "2026-12-06T13:18:25.046382+00:00"
+          }
+        ],
+        "error": "",
+        "retry_count": 0,
+        "result": {
+          "segments": 12,
+          "engine": "Docling local CPU + native XLSX locations (formulas not executed)",
+          "duration_ms": 46968
+        }
+      }
+    ]
+  },
+  "entities": {
+    "urls": [],
+    "domains": [],
+    "phones": [],
+    "emails": [],
+    "amounts": [],
+    "jobs": [
+      "要求"
+    ],
+    "companies": [
+      "星禾测试科技有限公司"
+    ]
+  },
+  "conflicts": {
+    "possible_conflicts": [],
+    "status": "no_explicit_conflict_found",
+    "note": "不同材料主体、日期或引用语境可能不同，不自动选定一方为真。"
+  },
+  "checks": {
+    "completed_jobs": true,
+    "report_present": true,
+    "citations_exist_same_case": true,
+    "high_or_unknown_not_safe": true,
+    "company_extracted": true,
+    "job_extracted": true,
+    "foreign_case_denied": true,
+    "memory_persisted": true
+  },
+  "traces": [
+    {
+      "trace_id": "6aa46ed6-bd99-47bf-82e3-0006aa544174",
+      "status": "success",
+      "spans": [
+        {
+          "span_id": "1097476c-d29a-43b7-8fdd-9cb9367092b9",
+          "parent_span_id": null,
+          "span_type": "tool",
+          "name": "investigation",
+          "status": "success",
+          "started_at": "2026-12-06 13:19:06.184460+00:00",
+          "ended_at": "2026-12-06 13:19:27.197023+00:00",
+          "duration_ms": 21012,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "216a2800-ac35-4479-8bb9-ebe9fba0fd54",
+          "parent_span_id": "1097476c-d29a-43b7-8fdd-9cb9367092b9",
+          "span_type": "retrieval",
+          "name": "load_case_state",
+          "status": "success",
+          "started_at": "2026-12-06 13:19:06.341621+00:00",
+          "ended_at": "2026-12-06 13:19:06.420915+00:00",
+          "duration_ms": 79,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "0f7efbdb-6a3d-4ecc-b2fa-8962360875a5",
+          "parent_span_id": "1097476c-d29a-43b7-8fdd-9cb9367092b9",
+          "span_type": "tool",
+          "name": "extract_entities",
+          "status": "success",
+          "started_at": "2026-12-06 13:19:06.363096+00:00",
+          "ended_at": "2026-12-06 13:19:06.393107+00:00",
+          "duration_ms": 30,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "b1d4e199-bbe3-47e9-b435-a99d24ef82c0",
+          "parent_span_id": "1097476c-d29a-43b7-8fdd-9cb9367092b9",
+          "span_type": "tool",
+          "name": "retrieve_case_memory",
+          "status": "success",
+          "started_at": "2026-12-06 13:19:06.449680+00:00",
+          "ended_at": "2026-12-06 13:19:07.077601+00:00",
+          "duration_ms": 627,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "f63f38a4-7964-4cf0-bf00-de606c17fcc0",
+          "parent_span_id": "1097476c-d29a-43b7-8fdd-9cb9367092b9",
+          "span_type": "llm",
+          "name": "llm_reasoning",
+          "status": "success",
+          "started_at": "2026-12-06 13:19:07.104211+00:00",
+          "ended_at": "2026-12-06 13:19:12.542222+00:00",
+          "duration_ms": 5438,
+          "metadata": {
+            "selected_tools": [
+              "extract_entities",
+              "classify_scenario",
+              "evaluate_risk_signals",
+              "build_evidence_graph"
+            ],
+            "needs_input": false,
+            "finish": false
+          },
+          "error": ""
+        },
+        {
+          "span_id": "d3f80549-b56c-48af-bac3-6378292f56e5",
+          "parent_span_id": "1097476c-d29a-43b7-8fdd-9cb9367092b9",
+          "span_type": "tool",
+          "name": "extract_entities",
+          "status": "success",
+          "started_at": "2026-12-06 13:19:12.598157+00:00",
+          "ended_at": "2026-12-06 13:19:12.631412+00:00",
+          "duration_ms": 33,
+          "metadata": {
+            "invocation_id": "28f2fcb6-2762-409a-9851-29bda36cd2fc",
+            "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "resumed_incomplete": false,
+            "status": "completed",
+            "retry_count": 0,
+            "input_schema": {}
+          },
+          "error": ""
+        },
+        {
+          "span_id": "fa878318-2b1a-496f-9a4f-75292ce06ff1",
+          "parent_span_id": "1097476c-d29a-43b7-8fdd-9cb9367092b9",
+          "span_type": "tool",
+          "name": "classify_scenario",
+          "status": "success",
+          "started_at": "2026-12-06 13:19:12.677740+00:00",
+          "ended_at": "2026-12-06 13:19:12.705448+00:00",
+          "duration_ms": 27,
+          "metadata": {
+            "invocation_id": "cf81f4e0-6838-489c-96bf-9e8b853575c2",
+            "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "resumed_incomplete": false,
+            "status": "completed",
+            "retry_count": 0,
+            "input_schema": {}
+          },
+          "error": ""
+        },
+        {
+          "span_id": "e39d48f5-4fbd-4057-99fc-b4c67874c3ab",
+          "parent_span_id": "1097476c-d29a-43b7-8fdd-9cb9367092b9",
+          "span_type": "tool",
+          "name": "evaluate_risk_signals",
+          "status": "success",
+          "started_at": "2026-12-06 13:19:12.747009+00:00",
+          "ended_at": "2026-12-06 13:19:12.780381+00:00",
+          "duration_ms": 33,
+          "metadata": {
+            "invocation_id": "eda3e9db-8a1e-43ba-b542-4e29ef5fdb03",
+            "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "resumed_incomplete": false,
+            "status": "completed",
+            "retry_count": 0,
+            "input_schema": {}
+          },
+          "error": ""
+        },
+        {
+          "span_id": "8440053a-068f-431d-a72a-341e714f09b1",
+          "parent_span_id": "1097476c-d29a-43b7-8fdd-9cb9367092b9",
+          "span_type": "tool",
+          "name": "build_evidence_graph",
+          "status": "success",
+          "started_at": "2026-12-06 13:19:12.834218+00:00",
+          "ended_at": "2026-12-06 13:19:12.871756+00:00",
+          "duration_ms": 37,
+          "metadata": {
+            "invocation_id": "4f535c88-092d-4b2c-8c90-a773d0c2f00e",
+            "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "resumed_incomplete": false,
+            "status": "completed",
+            "retry_count": 0,
+            "input_schema": {}
+          },
+          "error": ""
+        },
+        {
+          "span_id": "aa20b270-8314-4eab-b18e-6c92e0dea732",
+          "parent_span_id": "1097476c-d29a-43b7-8fdd-9cb9367092b9",
+          "span_type": "tool",
+          "name": "retrieve_case_memory",
+          "status": "success",
+          "started_at": "2026-12-06 13:19:12.900280+00:00",
+          "ended_at": "2026-12-06 13:19:12.924683+00:00",
+          "duration_ms": 24,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "919cf6d1-c748-4aa3-a56e-e8deea7dec91",
+          "parent_span_id": "1097476c-d29a-43b7-8fdd-9cb9367092b9",
+          "span_type": "llm",
+          "name": "llm_reasoning",
+          "status": "success",
+          "started_at": "2026-12-06 13:19:12.955851+00:00",
+          "ended_at": "2026-12-06 13:19:16.631220+00:00",
+          "duration_ms": 3675,
+          "metadata": {
+            "selected_tools": [
+              "record_evidence",
+              "search_anti_fraud_knowledge",
+              "summarize_investigation",
+              "generate_risk_report"
+            ],
+            "needs_input": false,
+            "finish": false
+          },
+          "error": ""
+        },
+        {
+          "span_id": "70098edc-9e94-47c0-84e1-3392312db2f3",
+          "parent_span_id": "1097476c-d29a-43b7-8fdd-9cb9367092b9",
+          "span_type": "tool",
+          "name": "record_evidence",
+          "status": "success",
+          "started_at": "2026-12-06 13:19:16.679501+00:00",
+          "ended_at": "2026-12-06 13:19:16.709484+00:00",
+          "duration_ms": 29,
+          "metadata": {
+            "invocation_id": "a7de3a78-ef36-4192-b479-ecd9f436dac7",
+            "arguments_hash": "ac391d3a5885a61c21609ca59da5c2c4be8a831b28dff701e908991d5f34788b",
+            "resumed_incomplete": false,
+            "status": "completed",
+            "retry_count": 0,
+            "input_schema": {}
+          },
+          "error": ""
+        },
+        {
+          "span_id": "d61b7968-1309-4d3c-ab4d-80f716801a80",
+          "parent_span_id": "1097476c-d29a-43b7-8fdd-9cb9367092b9",
+          "span_type": "tool",
+          "name": "search_anti_fraud_knowledge",
+          "status": "success",
+          "started_at": "2026-12-06 13:19:16.750084+00:00",
+          "ended_at": "2026-12-06 13:19:17.513238+00:00",
+          "duration_ms": 763,
+          "metadata": {
+            "invocation_id": "df5de320-3ab4-4816-9ba4-e31385100e29",
+            "arguments_hash": "3ea3dcd5383a04261a66d0530eabd5a41cb0f743fab22b01dc8d9173949b4c0e",
+            "resumed_incomplete": false,
+            "status": "completed",
+            "retry_count": 0,
+            "input_schema": {}
+          },
+          "error": ""
+        },
+        {
+          "span_id": "bb4a31e8-b053-4cfb-acce-326d8f52650d",
+          "parent_span_id": "1097476c-d29a-43b7-8fdd-9cb9367092b9",
+          "span_type": "tool",
+          "name": "summarize_investigation",
+          "status": "success",
+          "started_at": "2026-12-06 13:19:17.559858+00:00",
+          "ended_at": "2026-12-06 13:19:17.583820+00:00",
+          "duration_ms": 23,
+          "metadata": {
+            "invocation_id": "4a6e1591-97fc-4ff4-b887-f8302202b044",
+            "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "resumed_incomplete": false,
+            "status": "completed",
+            "retry_count": 0,
+            "input_schema": {}
+          },
+          "error": ""
+        },
+        {
+          "span_id": "803079a6-49bb-44e4-8ed5-47d113dc2234",
+          "parent_span_id": "1097476c-d29a-43b7-8fdd-9cb9367092b9",
+          "span_type": "tool",
+          "name": "generate_risk_report",
+          "status": "success",
+          "started_at": "2026-12-06 13:19:17.628540+00:00",
+          "ended_at": "2026-12-06 13:19:17.686288+00:00",
+          "duration_ms": 57,
+          "metadata": {
+            "invocation_id": "9c119cb7-291d-4e4c-a901-5eda7a254eab",
+            "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "resumed_incomplete": false,
+            "status": "completed",
+            "retry_count": 0,
+            "input_schema": {}
+          },
+          "error": ""
+        },
+        {
+          "span_id": "0b27bad1-1f51-4187-a32e-d0e21b532a56",
+          "parent_span_id": "1097476c-d29a-43b7-8fdd-9cb9367092b9",
+          "span_type": "tool",
+          "name": "retrieve_case_memory",
+          "status": "success",
+          "started_at": "2026-12-06 13:19:17.712540+00:00",
+          "ended_at": "2026-12-06 13:19:17.738169+00:00",
+          "duration_ms": 25,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "c3f4e164-448a-48aa-88a0-e2285f7d56ef",
+          "parent_span_id": "1097476c-d29a-43b7-8fdd-9cb9367092b9",
+          "span_type": "llm",
+          "name": "llm_reasoning",
+          "status": "success",
+          "started_at": "2026-12-06 13:19:17.763368+00:00",
+          "ended_at": "2026-12-06 13:19:21.519760+00:00",
+          "duration_ms": 3756,
+          "metadata": {
+            "selected_tools": [
+              "search_anti_fraud_knowledge",
+              "record_evidence",
+              "summarize_investigation",
+              "generate_risk_report"
+            ],
+            "needs_input": false,
+            "finish": false
+          },
+          "error": ""
+        },
+        {
+          "span_id": "01456898-4029-4ec1-8b16-26b706fd5d06",
+          "parent_span_id": "1097476c-d29a-43b7-8fdd-9cb9367092b9",
+          "span_type": "tool",
+          "name": "search_anti_fraud_knowledge",
+          "status": "success",
+          "started_at": "2026-12-06 13:19:21.576391+00:00",
+          "ended_at": "2026-12-06 13:19:21.797162+00:00",
+          "duration_ms": 220,
+          "metadata": {
+            "invocation_id": "cbb452bf-7131-4629-8a89-b5592dd200ae",
+            "arguments_hash": "f4220b4d6566400a42eccc95a48ffe4d474b799adb5640efeaceaa2ba9bfdd98",
+            "resumed_incomplete": false,
+            "status": "completed",
+            "retry_count": 0,
+            "input_schema": {}
+          },
+          "error": ""
+        },
+        {
+          "span_id": "c1451d27-3931-45d0-a45b-2180979ce092",
+          "parent_span_id": "1097476c-d29a-43b7-8fdd-9cb9367092b9",
+          "span_type": "tool",
+          "name": "duplicate_blocked",
+          "status": "success",
+          "started_at": "2026-12-06 13:19:21.819990+00:00",
+          "ended_at": "2026-12-06 13:19:21.833990+00:00",
+          "duration_ms": 14,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "6deda759-e58a-43d3-9d80-bea3df1960d2",
+          "parent_span_id": "1097476c-d29a-43b7-8fdd-9cb9367092b9",
+          "span_type": "tool",
+          "name": "duplicate_blocked",
+          "status": "success",
+          "started_at": "2026-12-06 13:19:21.873231+00:00",
+          "ended_at": "2026-12-06 13:19:21.888889+00:00",
+          "duration_ms": 15,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "215a43db-3806-416f-83f4-754550d115fb",
+          "parent_span_id": "1097476c-d29a-43b7-8fdd-9cb9367092b9",
+          "span_type": "tool",
+          "name": "duplicate_blocked",
+          "status": "success",
+          "started_at": "2026-12-06 13:19:21.916550+00:00",
+          "ended_at": "2026-12-06 13:19:21.933735+00:00",
+          "duration_ms": 17,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "17ce4efe-73d4-4a2c-a07e-f670e78a206f",
+          "parent_span_id": "1097476c-d29a-43b7-8fdd-9cb9367092b9",
+          "span_type": "tool",
+          "name": "retrieve_case_memory",
+          "status": "success",
+          "started_at": "2026-12-06 13:19:21.962067+00:00",
+          "ended_at": "2026-12-06 13:19:21.984075+00:00",
+          "duration_ms": 22,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "8dd44a8c-856a-4707-8cb3-9c12cac76eee",
+          "parent_span_id": "1097476c-d29a-43b7-8fdd-9cb9367092b9",
+          "span_type": "llm",
+          "name": "llm_reasoning",
+          "status": "success",
+          "started_at": "2026-12-06 13:19:22.016535+00:00",
+          "ended_at": "2026-12-06 13:19:27.069407+00:00",
+          "duration_ms": 5052,
+          "metadata": {
+            "selected_tools": [
+              "search_anti_fraud_knowledge",
+              "dns_lookup",
+              "rdap_lookup",
+              "generate_risk_report"
+            ],
+            "needs_input": true,
+            "finish": false
+          },
+          "error": ""
+        }
+      ]
+    },
+    {
+      "trace_id": "4003c2aa-3785-4139-a6b9-6ecf987db673",
+      "status": "success",
+      "spans": [
+        {
+          "span_id": "5caf159a-fa54-4062-b2ff-8f980084fd49",
+          "parent_span_id": null,
+          "span_type": "tool",
+          "name": "parse_request",
+          "status": "success",
+          "started_at": "2026-12-06 13:17:33.836585+00:00",
+          "ended_at": "2026-12-06 13:18:25.063713+00:00",
+          "duration_ms": 51227,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "03ce2536-87ee-4cd3-ad54-39374066232b",
+          "parent_span_id": "5caf159a-fa54-4062-b2ff-8f980084fd49",
+          "span_type": "tool",
+          "name": "artifact_parsing",
+          "status": "success",
+          "started_at": "2026-12-06 13:17:33.853022+00:00",
+          "ended_at": "2026-12-06 13:18:25.046382+00:00",
+          "duration_ms": 51193,
+          "metadata": {},
+          "error": ""
+        }
+      ]
+    }
+  ],
+  "invocations": [
+    {
+      "id": "28f2fcb6-2762-409a-9851-29bda36cd2fc",
+      "case_id": "9c8e2300-3c7b-4d0b-a8c4-aa6d9eb4429c",
+      "job_id": "38bb3169-f192-4bfe-afea-837843d304dc",
+      "signature": "7232020ef628b790ecbdd12689adb9f054ed34292b4c522a7c6a1fcfa3f5f8ee",
+      "name": "extract_entities",
+      "kind": "tool",
+      "status": "completed",
+      "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "result": {
+        "urls": [],
+        "domains": [],
+        "phones": [],
+        "emails": [],
+        "amounts": [],
+        "jobs": [
+          "要求"
+        ],
+        "companies": [
+          "星禾测试科技有限公司"
+        ]
+      },
+      "span_id": "d3f80549-b56c-48af-bac3-6378292f56e5",
+      "retry_count": 0,
+      "duration_ms": 12,
+      "error": "",
+      "started_at": "2026-12-06 13:19:12.583733+00:00",
+      "ended_at": "2026-12-06 13:19:12.625659+00:00"
+    },
+    {
+      "id": "cf81f4e0-6838-489c-96bf-9e8b853575c2",
+      "case_id": "9c8e2300-3c7b-4d0b-a8c4-aa6d9eb4429c",
+      "job_id": "38bb3169-f192-4bfe-afea-837843d304dc",
+      "signature": "6e3957f756996a94e921779f8c1a1234fcaf41300d23b983d1bfe46acca39838",
+      "name": "classify_scenario",
+      "kind": "tool",
+      "status": "completed",
+      "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "result": {
+        "scenario": "recruitment",
+        "method": "keyword_clues",
+        "scores": {
+          "recruitment": 2,
+          "refund": 0,
+          "loan": 0,
+          "impersonation": 0
+        }
+      },
+      "span_id": "fa878318-2b1a-496f-9a4f-75292ce06ff1",
+      "retry_count": 0,
+      "duration_ms": 5,
+      "error": "",
+      "started_at": "2026-12-06 13:19:12.665087+00:00",
+      "ended_at": "2026-12-06 13:19:12.700650+00:00"
+    },
+    {
+      "id": "eda3e9db-8a1e-43ba-b542-4e29ef5fdb03",
+      "case_id": "9c8e2300-3c7b-4d0b-a8c4-aa6d9eb4429c",
+      "job_id": "38bb3169-f192-4bfe-afea-837843d304dc",
+      "signature": "bc46dd72c4130cbd05d207a0c0b1b166b04ceaeb586b425b412d2b380ba1969f",
+      "name": "evaluate_risk_signals",
+      "kind": "tool",
+      "status": "completed",
+      "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "result": {
+        "risk_level": "high",
+        "signals": [
+          {
+            "signal_id": "upfront_payment:68603a65-ea8d-4e6e-bed4-a2f519d7aa8d",
+            "category": "upfront_payment",
+            "severity": "high",
+            "description": "材料出现先付款、押金或培训收费要求，需核验收费主体及条件。",
+            "evidence_ids": [
+              "68603a65-ea8d-4e6e-bed4-a2f519d7aa8d"
+            ],
+            "verification_status": "observed_in_material"
+          },
+          {
+            "signal_id": "upfront_payment:bf01ae2d-3ed2-4b47-a4b5-a0550745ba68",
+            "category": "upfront_payment",
+            "severity": "high",
+            "description": "材料出现先付款、押金或培训收费要求，需核验收费主体及条件。",
+            "evidence_ids": [
+              "bf01ae2d-3ed2-4b47-a4b5-a0550745ba68"
+            ],
+            "verification_status": "observed_in_material"
+          }
+        ],
+        "meaning": "风险提示不是诈骗定性；未命中规则不代表安全。"
+      },
+      "span_id": "e39d48f5-4fbd-4057-99fc-b4c67874c3ab",
+      "retry_count": 0,
+      "duration_ms": 9,
+      "error": "",
+      "started_at": "2026-12-06 13:19:12.734870+00:00",
+      "ended_at": "2026-12-06 13:19:12.773900+00:00"
+    },
+    {
+      "id": "4f535c88-092d-4b2c-8c90-a773d0c2f00e",
+      "case_id": "9c8e2300-3c7b-4d0b-a8c4-aa6d9eb4429c",
+      "job_id": "38bb3169-f192-4bfe-afea-837843d304dc",
+      "signature": "2709854f299ed12f21dd3dba8a10d5b354e7c444304844a021801b5f85a3b7b9",
+      "name": "build_evidence_graph",
+      "kind": "tool",
+      "status": "completed",
+      "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "result": {
+        "nodes": [
+          {
+            "id": "032295c5-c722-4deb-a084-7f80873c426c",
+            "kind": "document",
+            "verified": "extracted_unverified"
+          },
+          {
+            "id": "5da9227a-7981-4595-8b6a-0d32fc249967",
+            "kind": "document",
+            "verified": "extracted_unverified"
+          },
+          {
+            "id": "2a5fba5b-3a5c-4c8c-a201-f57019914621",
+            "kind": "document",
+            "verified": "extracted_unverified"
+          },
+          {
+            "id": "dd1d26e0-5cdf-468e-84dc-184cb1f30968",
+            "kind": "document",
+            "verified": "extracted_unverified"
+          },
+          {
+            "id": "b962dd8e-f82a-4b9d-b17e-2b7d884b647b",
+            "kind": "document",
+            "verified": "extracted_unverified"
+          },
+          {
+            "id": "ee4e70c6-3d85-415f-b752-64a56cc2e1b3",
+            "kind": "document",
+            "verified": "extracted_unverified"
+          },
+          {
+            "id": "1d08b418-4838-43b7-bb3c-87507ba24f52",
+            "kind": "document",
+            "verified": "extracted_unverified"
+          },
+          {
+            "id": "3c23521e-14a1-4606-8436-5503c6298a8e",
+            "kind": "document",
+            "verified": "extracted_unverified"
+          },
+          {
+            "id": "68603a65-ea8d-4e6e-bed4-a2f519d7aa8d",
+            "kind": "document",
+            "verified": "extracted_unverified"
+          },
+          {
+            "id": "18fc367f-9fce-4d7b-86b0-e4a2aed4911b",
+            "kind": "document",
+            "verified": "extracted_unverified"
+          },
+          {
+            "id": "fab09eac-62c1-4e67-85e2-fe8fc3309cb7",
+            "kind": "document",
+            "verified": "extracted_unverified"
+          },
+          {
+            "id": "bf01ae2d-3ed2-4b47-a4b5-a0550745ba68",
+            "kind": "document",
+            "verified": "extracted_unverified"
+          },
+          {
+            "id": "4d422af3-9604-47c3-923c-16f3f84977fa",
+            "kind": "user_statement",
+            "verified": "user_provided"
+          }
+        ],
+        "edges": [
+          {
+            "from": "68603a65-ea8d-4e6e-bed4-a2f519d7aa8d",
+            "to": "upfront_payment:68603a65-ea8d-4e6e-bed4-a2f519d7aa8d",
+            "relation": "supports_risk_signal"
+          },
+          {
+            "from": "bf01ae2d-3ed2-4b47-a4b5-a0550745ba68",
+            "to": "upfront_payment:bf01ae2d-3ed2-4b47-a4b5-a0550745ba68",
+            "relation": "supports_risk_signal"
+          }
+        ]
+      },
+      "span_id": "8440053a-068f-431d-a72a-341e714f09b1",
+      "retry_count": 0,
+      "duration_ms": 12,
+      "error": "",
+      "started_at": "2026-12-06 13:19:12.817388+00:00",
+      "ended_at": "2026-12-06 13:19:12.865533+00:00"
+    },
+    {
+      "id": "a7de3a78-ef36-4192-b479-ecd9f436dac7",
+      "case_id": "9c8e2300-3c7b-4d0b-a8c4-aa6d9eb4429c",
+      "job_id": "38bb3169-f192-4bfe-afea-837843d304dc",
+      "signature": "22cf4cabd0053a990ea50955ccbe1cfa14ba5a29ae700726ebccf782c0538afe",
+      "name": "record_evidence",
+      "kind": "tool",
+      "status": "completed",
+      "arguments_hash": "ac391d3a5885a61c21609ca59da5c2c4be8a831b28dff701e908991d5f34788b",
+      "result": {
+        "evidence": [
+          {
+            "evidence_id": "68603a65-ea8d-4e6e-bed4-a2f519d7aa8d",
+            "content": "要求先交培训费",
+            "verification_status": "extracted_unverified",
+            "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+            "source_location": {
+              "segment_id": "873c37a6-66c0-4e5d-8f03-aeb99db23398",
+              "page_number": null,
+              "paragraph_index": 8,
+              "bounding_box": null,
+              "location": {
+                "sheet": "招聘费用",
+                "cell": "C2",
+                "formula": null,
+                "cached_value": "要求先交培训费",
+                "formula_executed": false
+              }
+            },
+            "original_filename": "costs.xlsx",
+            "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "extraction_method": "Docling local CPU + native XLSX locations (formulas not executed)",
+            "confidence": null,
+            "invocation_id": null
+          },
+          {
+            "evidence_id": "bf01ae2d-3ed2-4b47-a4b5-a0550745ba68",
+            "content": "A2: 星禾测试科技有限公司 | B2: 数据分析实习生 | C2: 要求先交培训费 | D2: 3000 | E2: =D2*2",
+            "verification_status": "extracted_unverified",
+            "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+            "source_location": {
+              "segment_id": "ea842b82-0375-4f7c-b913-aaf2395fa36a",
+              "page_number": null,
+              "paragraph_index": 11,
+              "bounding_box": null,
+              "location": {
+                "sheet": "招聘费用",
+                "cell_range": "A2:E2",
+                "row": 2
+              }
+            },
+            "original_filename": "costs.xlsx",
+            "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "extraction_method": "Docling local CPU + native XLSX locations (formulas not executed)",
+            "confidence": null,
+            "invocation_id": null
+          }
+        ]
+      },
+      "span_id": "70098edc-9e94-47c0-84e1-3392312db2f3",
+      "retry_count": 0,
+      "duration_ms": 7,
+      "error": "",
+      "started_at": "2026-12-06 13:19:16.668790+00:00",
+      "ended_at": "2026-12-06 13:19:16.703283+00:00"
+    },
+    {
+      "id": "df5de320-3ab4-4816-9ba4-e31385100e29",
+      "case_id": "9c8e2300-3c7b-4d0b-a8c4-aa6d9eb4429c",
+      "job_id": "38bb3169-f192-4bfe-afea-837843d304dc",
+      "signature": "d3d2edfda0847f26f1b63a066d596a015f4e0543f89631f9dbe1e6545099a06a",
+      "name": "search_anti_fraud_knowledge",
+      "kind": "tool",
+      "status": "completed",
+      "arguments_hash": "3ea3dcd5383a04261a66d0530eabd5a41cb0f743fab22b01dc8d9173949b4c0e",
+      "result": {
+        "mode": "bm25_lancedb_rrf",
+        "documents": [
+          {
+            "document_id": "moe-job-fees-2023",
+            "title": "毕业生求职中的收费与培训贷提示",
+            "source": "教育部公开求职提示的自主摘要",
+            "published_at": "2023-04-20",
+            "updated_at": null,
+            "category": "recruitment",
+            "content": "核验招聘信息时，重点检查以入职为条件的培训收费、押金或贷款要求。核对发布主体、收费对象与书面约定，保留聊天及支付材料。企业名称或证照存在，不能单独证明具体招聘人员与岗位真实。此知识用于提示风险，不直接判定特定机构违法。",
+            "source_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202304/t20230420_1056465.html",
+            "license": "本项目作者摘要；链接原文版权归原权利人，未转载全文",
+            "rrf_score": 0.03278688524590164
+          },
+          {
+            "document_id": "job-warnings-2023",
+            "title": "招聘陷阱中的证据与主体区分",
+            "source": "人社公开防范提示的自主摘要",
+            "published_at": "2023-06-12",
+            "updated_at": null,
+            "category": "recruitment",
+            "content": "招聘人员、中介、培训机构和声称的用人单位可能是不同主体。收费、承诺与资金接收方需要逐项核对。保存聊天、招聘页面和协议中的具体条款，有助于还原要求。出现相互矛盾的材料时不能只保留其中一份。",
+            "source_url": "https://chinajob.mohrss.gov.cn/h5/c/2023-06-12/380039.shtml",
+            "license": "本项目作者摘要；原文版权归原权利人",
+            "rrf_score": 0.03225806451612903
+          },
+          {
+            "document_id": "moe-job-2024",
+            "title": "招聘来源与承诺核实",
+            "source": "教育部公开提示的自主摘要",
+            "published_at": "2024-05-21",
+            "updated_at": null,
+            "category": "recruitment",
+            "content": "求职中应核实中介身份、实际用工单位与服务内容。对培训包就业、口头保薪、先付费再安排岗位等承诺，应寻找可独立验证的依据。核验不足时保留未知，不因为招聘海报或合同外观正规就确认岗位可靠。",
+            "source_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202405/t20240521_1131747.html",
+            "license": "本项目作者摘要；原文版权归原权利人",
+            "rrf_score": 0.031746031746031744
+          }
+        ],
+        "reranker": {
+          "available": false,
+          "reason": "No verified existing reranker configuration; RRF ordering retained.",
+          "local_option": "BAAI/bge-reranker-v2-m3 (optional separate CPU environment, not provisioned)"
+        },
+        "fallback_error": null
+      },
+      "span_id": "d61b7968-1309-4d3c-ab4d-80f716801a80",
+      "retry_count": 0,
+      "duration_ms": 740,
+      "error": "",
+      "started_at": "2026-12-06 13:19:16.739907+00:00",
+      "ended_at": "2026-12-06 13:19:17.507937+00:00"
+    },
+    {
+      "id": "4a6e1591-97fc-4ff4-b887-f8302202b044",
+      "case_id": "9c8e2300-3c7b-4d0b-a8c4-aa6d9eb4429c",
+      "job_id": "38bb3169-f192-4bfe-afea-837843d304dc",
+      "signature": "f7edf04fd1ee0f3fe136c766762438908e3b6e473cbb58ff3a078db39c126927",
+      "name": "summarize_investigation",
+      "kind": "tool",
+      "status": "completed",
+      "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "result": {
+        "risk_level": "high",
+        "signals": 2,
+        "summary": "调查已收集13条有效线索，当前发现2类风险提示；仍需独立核验主体与具体要求。",
+        "unverified": [
+          "材料内容的真实性",
+          "对方与声称机构的关系",
+          "收费或凭证索取的实际上下文"
+        ]
+      },
+      "span_id": "bb4a31e8-b053-4cfb-acce-326d8f52650d",
+      "retry_count": 0,
+      "duration_ms": 5,
+      "error": "",
+      "started_at": "2026-12-06 13:19:17.546957+00:00",
+      "ended_at": "2026-12-06 13:19:17.580223+00:00"
+    },
+    {
+      "id": "9c119cb7-291d-4e4c-a901-5eda7a254eab",
+      "case_id": "9c8e2300-3c7b-4d0b-a8c4-aa6d9eb4429c",
+      "job_id": "38bb3169-f192-4bfe-afea-837843d304dc",
+      "signature": "04d7d67dce67e1acde7138a6c272807704fa897c7f8333ad6cd4e0aa21eec355",
+      "name": "generate_risk_report",
+      "kind": "tool",
+      "status": "completed",
+      "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "result": {
+        "risk_level": "high",
+        "signals": [
+          {
+            "signal_id": "upfront_payment:68603a65-ea8d-4e6e-bed4-a2f519d7aa8d",
+            "category": "upfront_payment",
+            "severity": "high",
+            "description": "材料出现先付款、押金或培训收费要求，需核验收费主体及条件。",
+            "evidence_ids": [
+              "68603a65-ea8d-4e6e-bed4-a2f519d7aa8d"
+            ],
+            "verification_status": "observed_in_material"
+          },
+          {
+            "signal_id": "upfront_payment:bf01ae2d-3ed2-4b47-a4b5-a0550745ba68",
+            "category": "upfront_payment",
+            "severity": "high",
+            "description": "材料出现先付款、押金或培训收费要求，需核验收费主体及条件。",
+            "evidence_ids": [
+              "bf01ae2d-3ed2-4b47-a4b5-a0550745ba68"
+            ],
+            "verification_status": "observed_in_material"
+          }
+        ],
+        "meaning": "风险提示不是诈骗定性；未命中规则不代表安全。",
+        "summary": "调查已收集13条有效线索，当前发现2类风险提示；仍需独立核验主体与具体要求。",
+        "confirmed_facts": [
+          {
+            "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+            "evidence_id": "032295c5-c722-4deb-a084-7f80873c426c"
+          },
+          {
+            "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+            "evidence_id": "5da9227a-7981-4595-8b6a-0d32fc249967"
+          },
+          {
+            "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+            "evidence_id": "2a5fba5b-3a5c-4c8c-a201-f57019914621"
+          },
+          {
+            "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+            "evidence_id": "dd1d26e0-5cdf-468e-84dc-184cb1f30968"
+          },
+          {
+            "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+            "evidence_id": "b962dd8e-f82a-4b9d-b17e-2b7d884b647b"
+          },
+          {
+            "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+            "evidence_id": "ee4e70c6-3d85-415f-b752-64a56cc2e1b3"
+          },
+          {
+            "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+            "evidence_id": "1d08b418-4838-43b7-bb3c-87507ba24f52"
+          },
+          {
+            "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+            "evidence_id": "3c23521e-14a1-4606-8436-5503c6298a8e"
+          }
+        ],
+        "evidence": [
+          {
+            "evidence_id": "032295c5-c722-4deb-a084-7f80873c426c",
+            "content": "公司",
+            "verification_status": "extracted_unverified",
+            "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+            "source_location": {
+              "segment_id": "c215702d-ac3f-482b-a1fc-801146012817",
+              "page_number": null,
+              "paragraph_index": 0,
+              "bounding_box": null,
+              "location": {
+                "sheet": "招聘费用",
+                "cell": "A1",
+                "formula": null,
+                "cached_value": "公司",
+                "formula_executed": false
+              }
+            },
+            "original_filename": "costs.xlsx",
+            "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "extraction_method": "Docling local CPU + native XLSX locations (formulas not executed)",
+            "confidence": null,
+            "invocation_id": null
+          },
+          {
+            "evidence_id": "5da9227a-7981-4595-8b6a-0d32fc249967",
+            "content": "岗位",
+            "verification_status": "extracted_unverified",
+            "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+            "source_location": {
+              "segment_id": "20fcd5ac-1d45-4a4a-81fc-941e76529e06",
+              "page_number": null,
+              "paragraph_index": 1,
+              "bounding_box": null,
+              "location": {
+                "sheet": "招聘费用",
+                "cell": "B1",
+                "formula": null,
+                "cached_value": "岗位",
+                "formula_executed": false
+              }
+            },
+            "original_filename": "costs.xlsx",
+            "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "extraction_method": "Docling local CPU + native XLSX locations (formulas not executed)",
+            "confidence": null,
+            "invocation_id": null
+          },
+          {
+            "evidence_id": "2a5fba5b-3a5c-4c8c-a201-f57019914621",
+            "content": "要求",
+            "verification_status": "extracted_unverified",
+            "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+            "source_location": {
+              "segment_id": "58ec5bac-ad01-41aa-a085-7d4160cf73e0",
+              "page_number": null,
+              "paragraph_index": 2,
+              "bounding_box": null,
+              "location": {
+                "sheet": "招聘费用",
+                "cell": "C1",
+                "formula": null,
+                "cached_value": "要求",
+                "formula_executed": false
+              }
+            },
+            "original_filename": "costs.xlsx",
+            "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "extraction_method": "Docling local CPU + native XLSX locations (formulas not executed)",
+            "confidence": null,
+            "invocation_id": null
+          },
+          {
+            "evidence_id": "dd1d26e0-5cdf-468e-84dc-184cb1f30968",
+            "content": "金额",
+            "verification_status": "extracted_unverified",
+            "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+            "source_location": {
+              "segment_id": "8e1412fd-4358-4133-85d7-494949052c3d",
+              "page_number": null,
+              "paragraph_index": 3,
+              "bounding_box": null,
+              "location": {
+                "sheet": "招聘费用",
+                "cell": "D1",
+                "formula": null,
+                "cached_value": "金额",
+                "formula_executed": false
+              }
+            },
+            "original_filename": "costs.xlsx",
+            "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "extraction_method": "Docling local CPU + native XLSX locations (formulas not executed)",
+            "confidence": null,
+            "invocation_id": null
+          },
+          {
+            "evidence_id": "b962dd8e-f82a-4b9d-b17e-2b7d884b647b",
+            "content": "公式原文",
+            "verification_status": "extracted_unverified",
+            "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+            "source_location": {
+              "segment_id": "faed2a6f-d60a-460a-bbef-cacdc5fbfdf8",
+              "page_number": null,
+              "paragraph_index": 4,
+              "bounding_box": null,
+              "location": {
+                "sheet": "招聘费用",
+                "cell": "E1",
+                "formula": null,
+                "cached_value": "公式原文",
+                "formula_executed": false
+              }
+            },
+            "original_filename": "costs.xlsx",
+            "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "extraction_method": "Docling local CPU + native XLSX locations (formulas not executed)",
+            "confidence": null,
+            "invocation_id": null
+          },
+          {
+            "evidence_id": "ee4e70c6-3d85-415f-b752-64a56cc2e1b3",
+            "content": "A1: 公司 | B1: 岗位 | C1: 要求 | D1: 金额 | E1: 公式原文",
+            "verification_status": "extracted_unverified",
+            "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+            "source_location": {
+              "segment_id": "53c4dca2-7674-417c-9e97-1cd674cd5efe",
+              "page_number": null,
+              "paragraph_index": 5,
+              "bounding_box": null,
+              "location": {
+                "sheet": "招聘费用",
+                "cell_range": "A1:E1",
+                "row": 1
+              }
+            },
+            "original_filename": "costs.xlsx",
+            "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "extraction_method": "Docling local CPU + native XLSX locations (formulas not executed)",
+            "confidence": null,
+            "invocation_id": null
+          },
+          {
+            "evidence_id": "1d08b418-4838-43b7-bb3c-87507ba24f52",
+            "content": "星禾测试科技有限公司",
+            "verification_status": "extracted_unverified",
+            "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+            "source_location": {
+              "segment_id": "a3d26686-2f70-4b5a-9175-1d80abd5bb38",
+              "page_number": null,
+              "paragraph_index": 6,
+              "bounding_box": null,
+              "location": {
+                "sheet": "招聘费用",
+                "cell": "A2",
+                "formula": null,
+                "cached_value": "星禾测试科技有限公司",
+                "formula_executed": false
+              }
+            },
+            "original_filename": "costs.xlsx",
+            "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "extraction_method": "Docling local CPU + native XLSX locations (formulas not executed)",
+            "confidence": null,
+            "invocation_id": null
+          },
+          {
+            "evidence_id": "3c23521e-14a1-4606-8436-5503c6298a8e",
+            "content": "数据分析实习生",
+            "verification_status": "extracted_unverified",
+            "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+            "source_location": {
+              "segment_id": "52e984e9-6241-4dc5-8678-35fcfd16c1c9",
+              "page_number": null,
+              "paragraph_index": 7,
+              "bounding_box": null,
+              "location": {
+                "sheet": "招聘费用",
+                "cell": "B2",
+                "formula": null,
+                "cached_value": "数据分析实习生",
+                "formula_executed": false
+              }
+            },
+            "original_filename": "costs.xlsx",
+            "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "extraction_method": "Docling local CPU + native XLSX locations (formulas not executed)",
+            "confidence": null,
+            "invocation_id": null
+          },
+          {
+            "evidence_id": "68603a65-ea8d-4e6e-bed4-a2f519d7aa8d",
+            "content": "要求先交培训费",
+            "verification_status": "extracted_unverified",
+            "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+            "source_location": {
+              "segment_id": "873c37a6-66c0-4e5d-8f03-aeb99db23398",
+              "page_number": null,
+              "paragraph_index": 8,
+              "bounding_box": null,
+              "location": {
+                "sheet": "招聘费用",
+                "cell": "C2",
+                "formula": null,
+                "cached_value": "要求先交培训费",
+                "formula_executed": false
+              }
+            },
+            "original_filename": "costs.xlsx",
+            "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "extraction_method": "Docling local CPU + native XLSX locations (formulas not executed)",
+            "confidence": null,
+            "invocation_id": null
+          },
+          {
+            "evidence_id": "18fc367f-9fce-4d7b-86b0-e4a2aed4911b",
+            "content": "3000",
+            "verification_status": "extracted_unverified",
+            "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+            "source_location": {
+              "segment_id": "d40b0ccc-096f-4de5-b9ca-be75c5ffcda4",
+              "page_number": null,
+              "paragraph_index": 9,
+              "bounding_box": null,
+              "location": {
+                "sheet": "招聘费用",
+                "cell": "D2",
+                "formula": null,
+                "cached_value": 3000,
+                "formula_executed": false
+              }
+            },
+            "original_filename": "costs.xlsx",
+            "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "extraction_method": "Docling local CPU + native XLSX locations (formulas not executed)",
+            "confidence": null,
+            "invocation_id": null
+          },
+          {
+            "evidence_id": "fab09eac-62c1-4e67-85e2-fe8fc3309cb7",
+            "content": "=D2*2",
+            "verification_status": "extracted_unverified",
+            "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+            "source_location": {
+              "segment_id": "61302ad7-d314-40c6-9971-f523430744cd",
+              "page_number": null,
+              "paragraph_index": 10,
+              "bounding_box": null,
+              "location": {
+                "sheet": "招聘费用",
+                "cell": "E2",
+                "formula": "=D2*2",
+                "cached_value": null,
+                "formula_executed": false
+              }
+            },
+            "original_filename": "costs.xlsx",
+            "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "extraction_method": "Docling local CPU + native XLSX locations (formulas not executed)",
+            "confidence": null,
+            "invocation_id": null
+          },
+          {
+            "evidence_id": "bf01ae2d-3ed2-4b47-a4b5-a0550745ba68",
+            "content": "A2: 星禾测试科技有限公司 | B2: 数据分析实习生 | C2: 要求先交培训费 | D2: 3000 | E2: =D2*2",
+            "verification_status": "extracted_unverified",
+            "artifact_id": "b8373543-c04a-4043-bd85-85263e113998",
+            "source_location": {
+              "segment_id": "ea842b82-0375-4f7c-b913-aaf2395fa36a",
+              "page_number": null,
+              "paragraph_index": 11,
+              "bounding_box": null,
+              "location": {
+                "sheet": "招聘费用",
+                "cell_range": "A2:E2",
+                "row": 2
+              }
+            },
+            "original_filename": "costs.xlsx",
+            "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "extraction_method": "Docling local CPU + native XLSX locations (formulas not executed)",
+            "confidence": null,
+            "invocation_id": null
+          },
+          {
+            "evidence_id": "4d422af3-9604-47c3-923c-16f3f84977fa",
+            "content": "请核验上传材料，提取线索并给出带出处的风险报告。",
+            "verification_status": "user_provided",
+            "artifact_id": null,
+            "source_location": {
+              "message_revision": 2
+            },
+            "original_filename": null,
+            "mime_type": null,
+            "extraction_method": "direct_text",
+            "confidence": null,
+            "invocation_id": null
+          }
+        ],
+        "contradictions": [],
+        "unverified": [
+          "招聘或服务主体的真实身份",
+          "域名归属与声称机构的关系",
+          "材料是否完整、是否有更新版本"
+        ],
+        "recommended_actions": [
+          "核实对方身份及原始发布渠道",
+          "在独立核实前暂停付款和提供敏感凭证",
+          "保留原始聊天、文件与相关记录"
+        ],
+        "clarification_questions": [
+          "信息从哪里获得？",
+          "对方是否要求先付款或提供验证码？",
+          "能否补充原始链接、完整聊天或协议？"
+        ]
+      },
+      "span_id": "803079a6-49bb-44e4-8ed5-47d113dc2234",
+      "retry_count": 0,
+      "duration_ms": 36,
+      "error": "",
+      "started_at": "2026-12-06 13:19:17.615871+00:00",
+      "ended_at": "2026-12-06 13:19:17.680445+00:00"
+    },
+    {
+      "id": "cbb452bf-7131-4629-8a89-b5592dd200ae",
+      "case_id": "9c8e2300-3c7b-4d0b-a8c4-aa6d9eb4429c",
+      "job_id": "38bb3169-f192-4bfe-afea-837843d304dc",
+      "signature": "cd1aaa7373f9c78c78af4a64f798b84c02d7224536060e0489d6955ecca9be1a",
+      "name": "search_anti_fraud_knowledge",
+      "kind": "tool",
+      "status": "completed",
+      "arguments_hash": "f4220b4d6566400a42eccc95a48ffe4d474b799adb5640efeaceaa2ba9bfdd98",
+      "result": {
+        "mode": "bm25_lancedb_rrf",
+        "documents": [
+          {
+            "document_id": "moe-job-fees-2023",
+            "title": "毕业生求职中的收费与培训贷提示",
+            "source": "教育部公开求职提示的自主摘要",
+            "published_at": "2023-04-20",
+            "updated_at": null,
+            "category": "recruitment",
+            "content": "核验招聘信息时，重点检查以入职为条件的培训收费、押金或贷款要求。核对发布主体、收费对象与书面约定，保留聊天及支付材料。企业名称或证照存在，不能单独证明具体招聘人员与岗位真实。此知识用于提示风险，不直接判定特定机构违法。",
+            "source_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202304/t20230420_1056465.html",
+            "license": "本项目作者摘要；链接原文版权归原权利人，未转载全文",
+            "rrf_score": 0.03278688524590164
+          },
+          {
+            "document_id": "moe-job-2024",
+            "title": "招聘来源与承诺核实",
+            "source": "教育部公开提示的自主摘要",
+            "published_at": "2024-05-21",
+            "updated_at": null,
+            "category": "recruitment",
+            "content": "求职中应核实中介身份、实际用工单位与服务内容。对培训包就业、口头保薪、先付费再安排岗位等承诺，应寻找可独立验证的依据。核验不足时保留未知，不因为招聘海报或合同外观正规就确认岗位可靠。",
+            "source_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202405/t20240521_1131747.html",
+            "license": "本项目作者摘要；原文版权归原权利人",
+            "rrf_score": 0.03200204813108039
+          },
+          {
+            "document_id": "job-warnings-2023",
+            "title": "招聘陷阱中的证据与主体区分",
+            "source": "人社公开防范提示的自主摘要",
+            "published_at": "2023-06-12",
+            "updated_at": null,
+            "category": "recruitment",
+            "content": "招聘人员、中介、培训机构和声称的用人单位可能是不同主体。收费、承诺与资金接收方需要逐项核对。保存聊天、招聘页面和协议中的具体条款，有助于还原要求。出现相互矛盾的材料时不能只保留其中一份。",
+            "source_url": "https://chinajob.mohrss.gov.cn/h5/c/2023-06-12/380039.shtml",
+            "license": "本项目作者摘要；原文版权归原权利人",
+            "rrf_score": 0.03200204813108039
+          }
+        ],
+        "reranker": {
+          "available": false,
+          "reason": "No verified existing reranker configuration; RRF ordering retained.",
+          "local_option": "BAAI/bge-reranker-v2-m3 (optional separate CPU environment, not provisioned)"
+        },
+        "fallback_error": null
+      },
+      "span_id": "01456898-4029-4ec1-8b16-26b706fd5d06",
+      "retry_count": 0,
+      "duration_ms": 199,
+      "error": "",
+      "started_at": "2026-12-06 13:19:21.565976+00:00",
+      "ended_at": "2026-12-06 13:19:21.793130+00:00"
+    }
+  ]
+}

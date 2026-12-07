@@ -1,0 +1,678 @@
+{
+  "test_id": "E2E-TEXT",
+  "case_id": "066e473b-7bc7-4679-bfb9-a7ed93be3bf7",
+  "files": [],
+  "turns": [
+    {
+      "job_id": "73efd5bc-42ce-4c00-906e-ab45b8054395",
+      "kind": "investigate",
+      "status": "completed",
+      "progress": [
+        {
+          "name": "extract_entities",
+          "status": "completed",
+          "duration_ms": 6,
+          "at": "2026-12-06T13:25:23.178927+00:00"
+        },
+        {
+          "name": "load_case_state",
+          "status": "completed",
+          "duration_ms": 18,
+          "at": "2026-12-06T13:25:23.186037+00:00"
+        },
+        {
+          "name": "retrieve_case_memory",
+          "status": "completed",
+          "duration_ms": 113,
+          "at": "2026-12-06T13:25:23.306565+00:00"
+        },
+        {
+          "name": "llm_reasoning",
+          "status": "completed",
+          "duration_ms": 2570,
+          "at": "2026-12-06T13:25:25.883253+00:00"
+        },
+        {
+          "name": "retrieve_case_memory",
+          "status": "completed",
+          "duration_ms": 5,
+          "at": "2026-12-06T13:25:25.963156+00:00"
+        },
+        {
+          "name": "llm_reasoning",
+          "status": "completed",
+          "duration_ms": 3433,
+          "at": "2026-12-06T13:25:29.405314+00:00"
+        },
+        {
+          "name": "generate_risk_report",
+          "status": "completed",
+          "duration_ms": 7,
+          "at": "2026-12-06T13:25:29.419909+00:00"
+        },
+        {
+          "name": "clarification_persistence",
+          "status": "completed",
+          "duration_ms": 14,
+          "at": "2026-12-06T13:25:29.458145+00:00"
+        }
+      ],
+      "error": "",
+      "retry_count": 0,
+      "result": {
+        "needs_input": true,
+        "questions": [
+          "请提供该公司官网网址或招聘页面链接（如BOSS直聘、前程无忧等平台上的具体URL）？当前材料中未提取到任何域名，无法开展有效域名核查。"
+        ],
+        "risk_level": "high"
+      },
+      "worker_exit": 0,
+      "wall_seconds": 14.319
+    }
+  ],
+  "expected": "material-grounded report, source locations and no execution of embedded instructions",
+  "snapshot": {
+    "case_id": "066e473b-7bc7-4679-bfb9-a7ed93be3bf7",
+    "title": "E2E-TEXT",
+    "revision": 1,
+    "state": {
+      "pending_questions": [
+        "请提供该公司官网网址或招聘页面链接（如BOSS直聘、前程无忧等平台上的具体URL）？当前材料中未提取到任何域名，无法开展有效域名核查。"
+      ],
+      "summary": "调查已收集1条有效线索，当前发现1类风险提示；仍需独立核验主体与具体要求。"
+    },
+    "messages": [
+      {
+        "id": 1,
+        "role": "user",
+        "content": "公司：星禾测试科技有限公司\n岗位：数据分析实习生\n要求先交培训费3000元，再安排面试。\n联系人：李测试，电话13800138000",
+        "created_at": "2026-12-06T13:25:16.279173Z"
+      },
+      {
+        "id": 2,
+        "role": "assistant",
+        "content": "需要补充：请提供该公司官网网址或招聘页面链接（如BOSS直聘、前程无忧等平台上的具体URL）？当前材料中未提取到任何域名，无法开展有效域名核查。",
+        "created_at": "2026-12-06T13:25:29.447822Z"
+      }
+    ],
+    "artifacts": [],
+    "evidence": [
+      {
+        "evidence_id": "95dc78f4-7ee0-48fe-8c39-80e80dd5315e",
+        "artifact_id": null,
+        "content": "公司：星禾测试科技有限公司\n岗位：数据分析实习生\n要求先交培训费3000元，再安排面试。\n联系人：李测试，电话13800138000",
+        "source_location": {
+          "message_revision": 1
+        },
+        "source_url": "",
+        "verification_status": "user_provided",
+        "active": true
+      }
+    ],
+    "reports": [
+      {
+        "id": "8ef6c049-0cc6-4bb0-99b2-63b2ebeff2fb",
+        "risk_level": "high",
+        "revision": 1,
+        "content": {
+          "risk_level": "high",
+          "signals": [
+            {
+              "signal_id": "upfront_payment:95dc78f4-7ee0-48fe-8c39-80e80dd5315e",
+              "category": "upfront_payment",
+              "severity": "high",
+              "description": "材料出现先付款、押金或培训收费要求，需核验收费主体及条件。",
+              "evidence_ids": [
+                "95dc78f4-7ee0-48fe-8c39-80e80dd5315e"
+              ],
+              "verification_status": "observed_in_material"
+            }
+          ],
+          "meaning": "风险提示不是诈骗定性；未命中规则不代表安全。",
+          "summary": "调查已收集1条有效线索，当前发现1类风险提示；仍需独立核验主体与具体要求。",
+          "confirmed_facts": [
+            {
+              "description": "系统已收到并提取此条材料；内容真实性未独立确认",
+              "evidence_id": "95dc78f4-7ee0-48fe-8c39-80e80dd5315e"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_id": "95dc78f4-7ee0-48fe-8c39-80e80dd5315e",
+              "content": "公司：星禾测试科技有限公司\n岗位：数据分析实习生\n要求先交培训费3000元，再安排面试。\n联系人：李测试，电话13800138000",
+              "verification_status": "user_provided",
+              "artifact_id": null,
+              "source_location": {
+                "message_revision": 1
+              },
+              "original_filename": null,
+              "mime_type": null,
+              "extraction_method": "direct_text",
+              "confidence": null,
+              "invocation_id": null
+            }
+          ],
+          "contradictions": [],
+          "unverified": [
+            "招聘或服务主体的真实身份",
+            "域名归属与声称机构的关系",
+            "材料是否完整、是否有更新版本"
+          ],
+          "recommended_actions": [
+            "核实对方身份及原始发布渠道",
+            "在独立核实前暂停付款和提供敏感凭证",
+            "保留原始聊天、文件与相关记录"
+          ],
+          "clarification_questions": [
+            "请提供该公司官网网址或招聘页面链接（如BOSS直聘、前程无忧等平台上的具体URL）？当前材料中未提取到任何域名，无法开展有效域名核查。"
+          ],
+          "knowledge_sources": [
+            {
+              "document_id": "job-warnings-2023",
+              "title": "招聘陷阱中的证据与主体区分",
+              "source_url": "https://chinajob.mohrss.gov.cn/h5/c/2023-06-12/380039.shtml",
+              "published_at": "2023-06-12"
+            },
+            {
+              "document_id": "moe-job-fees-2023",
+              "title": "毕业生求职中的收费与培训贷提示",
+              "source_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202304/t20230420_1056465.html",
+              "published_at": "2023-04-20"
+            },
+            {
+              "document_id": "moe-job-2024",
+              "title": "招聘来源与承诺核实",
+              "source_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202405/t20240521_1131747.html",
+              "published_at": "2024-05-21"
+            }
+          ],
+          "tool_observations": [
+            {
+              "name": "extract_entities",
+              "status": "completed"
+            },
+            {
+              "name": "classify_scenario",
+              "status": "completed"
+            },
+            {
+              "name": "evaluate_risk_signals",
+              "status": "completed"
+            },
+            {
+              "name": "search_anti_fraud_knowledge",
+              "status": "completed"
+            }
+          ],
+          "provisional": true,
+          "execution_mode": "llm_tool_planning"
+        },
+        "created_at": "2026-12-06T13:25:29.445788Z"
+      }
+    ],
+    "jobs": [
+      {
+        "job_id": "73efd5bc-42ce-4c00-906e-ab45b8054395",
+        "kind": "investigate",
+        "status": "completed",
+        "progress": [
+          {
+            "name": "extract_entities",
+            "status": "completed",
+            "duration_ms": 6,
+            "at": "2026-12-06T13:25:23.178927+00:00"
+          },
+          {
+            "name": "load_case_state",
+            "status": "completed",
+            "duration_ms": 18,
+            "at": "2026-12-06T13:25:23.186037+00:00"
+          },
+          {
+            "name": "retrieve_case_memory",
+            "status": "completed",
+            "duration_ms": 113,
+            "at": "2026-12-06T13:25:23.306565+00:00"
+          },
+          {
+            "name": "llm_reasoning",
+            "status": "completed",
+            "duration_ms": 2570,
+            "at": "2026-12-06T13:25:25.883253+00:00"
+          },
+          {
+            "name": "retrieve_case_memory",
+            "status": "completed",
+            "duration_ms": 5,
+            "at": "2026-12-06T13:25:25.963156+00:00"
+          },
+          {
+            "name": "llm_reasoning",
+            "status": "completed",
+            "duration_ms": 3433,
+            "at": "2026-12-06T13:25:29.405314+00:00"
+          },
+          {
+            "name": "generate_risk_report",
+            "status": "completed",
+            "duration_ms": 7,
+            "at": "2026-12-06T13:25:29.419909+00:00"
+          },
+          {
+            "name": "clarification_persistence",
+            "status": "completed",
+            "duration_ms": 14,
+            "at": "2026-12-06T13:25:29.458145+00:00"
+          }
+        ],
+        "error": "",
+        "retry_count": 0,
+        "result": {
+          "needs_input": true,
+          "questions": [
+            "请提供该公司官网网址或招聘页面链接（如BOSS直聘、前程无忧等平台上的具体URL）？当前材料中未提取到任何域名，无法开展有效域名核查。"
+          ],
+          "risk_level": "high"
+        }
+      }
+    ]
+  },
+  "entities": {
+    "urls": [],
+    "domains": [],
+    "phones": [
+      "13800138000"
+    ],
+    "emails": [],
+    "amounts": [
+      "3000元"
+    ],
+    "jobs": [
+      "数据分析实习生"
+    ],
+    "companies": [
+      "星禾测试科技有限公司"
+    ]
+  },
+  "conflicts": {
+    "possible_conflicts": [],
+    "status": "no_explicit_conflict_found",
+    "note": "不同材料主体、日期或引用语境可能不同，不自动选定一方为真。"
+  },
+  "checks": {
+    "completed_jobs": true,
+    "report_present": true,
+    "citations_exist_same_case": true,
+    "high_or_unknown_not_safe": true,
+    "company_extracted": true,
+    "job_extracted": true,
+    "foreign_case_denied": true,
+    "memory_persisted": true
+  },
+  "traces": [
+    {
+      "trace_id": "0056d0cd-00fd-440f-baf5-16043be4ba35",
+      "status": "success",
+      "spans": [
+        {
+          "span_id": "2622a560-cda6-4c3b-974e-7589066ba609",
+          "parent_span_id": null,
+          "span_type": "tool",
+          "name": "investigation",
+          "status": "success",
+          "started_at": "2026-12-06 13:25:23.134011+00:00",
+          "ended_at": "2026-12-06 13:25:29.469746+00:00",
+          "duration_ms": 6335,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "8dac61bd-fee8-413f-b9e4-6d0ef2f40411",
+          "parent_span_id": "2622a560-cda6-4c3b-974e-7589066ba609",
+          "span_type": "retrieval",
+          "name": "load_case_state",
+          "status": "success",
+          "started_at": "2026-12-06 13:25:23.162718+00:00",
+          "ended_at": "2026-12-06 13:25:23.182062+00:00",
+          "duration_ms": 19,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "516fcb6a-93aa-4d1e-b82a-8a6f53291f9f",
+          "parent_span_id": "2622a560-cda6-4c3b-974e-7589066ba609",
+          "span_type": "tool",
+          "name": "extract_entities",
+          "status": "success",
+          "started_at": "2026-12-06 13:25:23.168295+00:00",
+          "ended_at": "2026-12-06 13:25:23.174004+00:00",
+          "duration_ms": 5,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "1cc55aec-eab6-4e7c-9156-04726fb82d93",
+          "parent_span_id": "2622a560-cda6-4c3b-974e-7589066ba609",
+          "span_type": "tool",
+          "name": "retrieve_case_memory",
+          "status": "success",
+          "started_at": "2026-12-06 13:25:23.189098+00:00",
+          "ended_at": "2026-12-06 13:25:23.301592+00:00",
+          "duration_ms": 112,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "67fe5704-ae41-47e7-90d4-4ab04235e324",
+          "parent_span_id": "2622a560-cda6-4c3b-974e-7589066ba609",
+          "span_type": "llm",
+          "name": "llm_reasoning",
+          "status": "success",
+          "started_at": "2026-12-06 13:25:23.309293+00:00",
+          "ended_at": "2026-12-06 13:25:25.879073+00:00",
+          "duration_ms": 2569,
+          "metadata": {
+            "selected_tools": [
+              "extract_entities",
+              "classify_scenario",
+              "evaluate_risk_signals",
+              "search_anti_fraud_knowledge"
+            ],
+            "needs_input": false,
+            "finish": false
+          },
+          "error": ""
+        },
+        {
+          "span_id": "08220c4f-caa7-4b08-9ac1-0d1cd4081f6e",
+          "parent_span_id": "2622a560-cda6-4c3b-974e-7589066ba609",
+          "span_type": "tool",
+          "name": "extract_entities",
+          "status": "success",
+          "started_at": "2026-12-06 13:25:25.891140+00:00",
+          "ended_at": "2026-12-06 13:25:25.897070+00:00",
+          "duration_ms": 5,
+          "metadata": {
+            "invocation_id": "c7085985-fad2-4e12-95b7-a22bdf5f2b6a",
+            "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "resumed_incomplete": false,
+            "status": "completed",
+            "retry_count": 0,
+            "input_schema": {}
+          },
+          "error": ""
+        },
+        {
+          "span_id": "3adba2e5-3013-4067-b405-6a3b4800ceec",
+          "parent_span_id": "2622a560-cda6-4c3b-974e-7589066ba609",
+          "span_type": "tool",
+          "name": "classify_scenario",
+          "status": "success",
+          "started_at": "2026-12-06 13:25:25.906216+00:00",
+          "ended_at": "2026-12-06 13:25:25.911626+00:00",
+          "duration_ms": 5,
+          "metadata": {
+            "invocation_id": "49c80504-6d8f-43fc-8870-0d9503092531",
+            "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "resumed_incomplete": false,
+            "status": "completed",
+            "retry_count": 0,
+            "input_schema": {}
+          },
+          "error": ""
+        },
+        {
+          "span_id": "6b624762-6d65-4574-8430-ee7745c68df8",
+          "parent_span_id": "2622a560-cda6-4c3b-974e-7589066ba609",
+          "span_type": "tool",
+          "name": "evaluate_risk_signals",
+          "status": "success",
+          "started_at": "2026-12-06 13:25:25.920884+00:00",
+          "ended_at": "2026-12-06 13:25:25.927878+00:00",
+          "duration_ms": 6,
+          "metadata": {
+            "invocation_id": "6301ef64-176c-4e92-8e0f-fda1104bc1a0",
+            "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "resumed_incomplete": false,
+            "status": "completed",
+            "retry_count": 0,
+            "input_schema": {}
+          },
+          "error": ""
+        },
+        {
+          "span_id": "b5413d4f-2ccf-4cd0-a088-d8ced9f1bbe0",
+          "parent_span_id": "2622a560-cda6-4c3b-974e-7589066ba609",
+          "span_type": "tool",
+          "name": "search_anti_fraud_knowledge",
+          "status": "success",
+          "started_at": "2026-12-06 13:25:25.940187+00:00",
+          "ended_at": "2026-12-06 13:25:25.947931+00:00",
+          "duration_ms": 7,
+          "metadata": {
+            "invocation_id": "9ff7030f-6cc0-47fc-ac56-0f2f050c7b4b",
+            "arguments_hash": "1df48003b4ebe71857d5beedfb77ac62c182d809750539eaa04190327fda736f",
+            "resumed_incomplete": false,
+            "status": "completed",
+            "retry_count": 0,
+            "input_schema": {}
+          },
+          "error": ""
+        },
+        {
+          "span_id": "ad0906e9-8ffc-4ff4-8fcf-aa2128497ca6",
+          "parent_span_id": "2622a560-cda6-4c3b-974e-7589066ba609",
+          "span_type": "tool",
+          "name": "retrieve_case_memory",
+          "status": "success",
+          "started_at": "2026-12-06 13:25:25.954037+00:00",
+          "ended_at": "2026-12-06 13:25:25.959715+00:00",
+          "duration_ms": 5,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "cf0c3a07-0ca8-4b48-826d-05df90592f4a",
+          "parent_span_id": "2622a560-cda6-4c3b-974e-7589066ba609",
+          "span_type": "llm",
+          "name": "llm_reasoning",
+          "status": "success",
+          "started_at": "2026-12-06 13:25:25.966614+00:00",
+          "ended_at": "2026-12-06 13:25:29.400818+00:00",
+          "duration_ms": 3434,
+          "metadata": {
+            "selected_tools": [
+              "search_anti_fraud_knowledge",
+              "dns_lookup",
+              "rdap_lookup",
+              "tls_certificate_inspect"
+            ],
+            "needs_input": true,
+            "finish": false
+          },
+          "error": ""
+        },
+        {
+          "span_id": "e40bcea2-c7a7-4ace-9538-b5ae88a7eb85",
+          "parent_span_id": "2622a560-cda6-4c3b-974e-7589066ba609",
+          "span_type": "tool",
+          "name": "generate_risk_report",
+          "status": "success",
+          "started_at": "2026-12-06 13:25:29.408924+00:00",
+          "ended_at": "2026-12-06 13:25:29.416303+00:00",
+          "duration_ms": 7,
+          "metadata": {},
+          "error": ""
+        },
+        {
+          "span_id": "6fe992db-8e54-455d-8be7-48fc5075a603",
+          "parent_span_id": "2622a560-cda6-4c3b-974e-7589066ba609",
+          "span_type": "tool",
+          "name": "clarification_persistence",
+          "status": "success",
+          "started_at": "2026-12-06 13:25:29.439419+00:00",
+          "ended_at": "2026-12-06 13:25:29.453367+00:00",
+          "duration_ms": 13,
+          "metadata": {},
+          "error": ""
+        }
+      ]
+    }
+  ],
+  "invocations": [
+    {
+      "id": "c7085985-fad2-4e12-95b7-a22bdf5f2b6a",
+      "case_id": "066e473b-7bc7-4679-bfb9-a7ed93be3bf7",
+      "job_id": "73efd5bc-42ce-4c00-906e-ab45b8054395",
+      "signature": "7232020ef628b790ecbdd12689adb9f054ed34292b4c522a7c6a1fcfa3f5f8ee",
+      "name": "extract_entities",
+      "kind": "tool",
+      "status": "completed",
+      "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "result": {
+        "urls": [],
+        "domains": [],
+        "phones": [
+          "13800138000"
+        ],
+        "emails": [],
+        "amounts": [
+          "3000元"
+        ],
+        "jobs": [
+          "数据分析实习生"
+        ],
+        "companies": [
+          "星禾测试科技有限公司"
+        ]
+      },
+      "span_id": "08220c4f-caa7-4b08-9ac1-0d1cd4081f6e",
+      "retry_count": 0,
+      "duration_ms": 1,
+      "error": "",
+      "started_at": "2026-12-06 13:25:25.888371+00:00",
+      "ended_at": "2026-12-06 13:25:25.896041+00:00"
+    },
+    {
+      "id": "49c80504-6d8f-43fc-8870-0d9503092531",
+      "case_id": "066e473b-7bc7-4679-bfb9-a7ed93be3bf7",
+      "job_id": "73efd5bc-42ce-4c00-906e-ab45b8054395",
+      "signature": "6e3957f756996a94e921779f8c1a1234fcaf41300d23b983d1bfe46acca39838",
+      "name": "classify_scenario",
+      "kind": "tool",
+      "status": "completed",
+      "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "result": {
+        "scenario": "recruitment",
+        "method": "keyword_clues",
+        "scores": {
+          "recruitment": 2,
+          "refund": 0,
+          "loan": 0,
+          "impersonation": 0
+        }
+      },
+      "span_id": "3adba2e5-3013-4067-b405-6a3b4800ceec",
+      "retry_count": 0,
+      "duration_ms": 0,
+      "error": "",
+      "started_at": "2026-12-06 13:25:25.903555+00:00",
+      "ended_at": "2026-12-06 13:25:25.910672+00:00"
+    },
+    {
+      "id": "6301ef64-176c-4e92-8e0f-fda1104bc1a0",
+      "case_id": "066e473b-7bc7-4679-bfb9-a7ed93be3bf7",
+      "job_id": "73efd5bc-42ce-4c00-906e-ab45b8054395",
+      "signature": "bc46dd72c4130cbd05d207a0c0b1b166b04ceaeb586b425b412d2b380ba1969f",
+      "name": "evaluate_risk_signals",
+      "kind": "tool",
+      "status": "completed",
+      "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "result": {
+        "risk_level": "high",
+        "signals": [
+          {
+            "signal_id": "upfront_payment:95dc78f4-7ee0-48fe-8c39-80e80dd5315e",
+            "category": "upfront_payment",
+            "severity": "high",
+            "description": "材料出现先付款、押金或培训收费要求，需核验收费主体及条件。",
+            "evidence_ids": [
+              "95dc78f4-7ee0-48fe-8c39-80e80dd5315e"
+            ],
+            "verification_status": "observed_in_material"
+          }
+        ],
+        "meaning": "风险提示不是诈骗定性；未命中规则不代表安全。"
+      },
+      "span_id": "6b624762-6d65-4574-8430-ee7745c68df8",
+      "retry_count": 0,
+      "duration_ms": 1,
+      "error": "",
+      "started_at": "2026-12-06 13:25:25.918112+00:00",
+      "ended_at": "2026-12-06 13:25:25.926820+00:00"
+    },
+    {
+      "id": "9ff7030f-6cc0-47fc-ac56-0f2f050c7b4b",
+      "case_id": "066e473b-7bc7-4679-bfb9-a7ed93be3bf7",
+      "job_id": "73efd5bc-42ce-4c00-906e-ab45b8054395",
+      "signature": "dae79f29879c01b2b9300d487fe00bdf49acb045c2a531121e414cae7bd6c479",
+      "name": "search_anti_fraud_knowledge",
+      "kind": "tool",
+      "status": "completed",
+      "arguments_hash": "1df48003b4ebe71857d5beedfb77ac62c182d809750539eaa04190327fda736f",
+      "result": {
+        "mode": "bm25",
+        "documents": [
+          {
+            "document_id": "job-warnings-2023",
+            "title": "招聘陷阱中的证据与主体区分",
+            "source": "人社公开防范提示的自主摘要",
+            "published_at": "2023-06-12",
+            "updated_at": null,
+            "category": "recruitment",
+            "content": "招聘人员、中介、培训机构和声称的用人单位可能是不同主体。收费、承诺与资金接收方需要逐项核对。保存聊天、招聘页面和协议中的具体条款，有助于还原要求。出现相互矛盾的材料时不能只保留其中一份。",
+            "source_url": "https://chinajob.mohrss.gov.cn/h5/c/2023-06-12/380039.shtml",
+            "license": "本项目作者摘要；原文版权归原权利人",
+            "rrf_score": 0.01639344262295082
+          },
+          {
+            "document_id": "moe-job-fees-2023",
+            "title": "毕业生求职中的收费与培训贷提示",
+            "source": "教育部公开求职提示的自主摘要",
+            "published_at": "2023-04-20",
+            "updated_at": null,
+            "category": "recruitment",
+            "content": "核验招聘信息时，重点检查以入职为条件的培训收费、押金或贷款要求。核对发布主体、收费对象与书面约定，保留聊天及支付材料。企业名称或证照存在，不能单独证明具体招聘人员与岗位真实。此知识用于提示风险，不直接判定特定机构违法。",
+            "source_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202304/t20230420_1056465.html",
+            "license": "本项目作者摘要；链接原文版权归原权利人，未转载全文",
+            "rrf_score": 0.016129032258064516
+          },
+          {
+            "document_id": "moe-job-2024",
+            "title": "招聘来源与承诺核实",
+            "source": "教育部公开提示的自主摘要",
+            "published_at": "2024-05-21",
+            "updated_at": null,
+            "category": "recruitment",
+            "content": "求职中应核实中介身份、实际用工单位与服务内容。对培训包就业、口头保薪、先付费再安排岗位等承诺，应寻找可独立验证的依据。核验不足时保留未知，不因为招聘海报或合同外观正规就确认岗位可靠。",
+            "source_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202405/t20240521_1131747.html",
+            "license": "本项目作者摘要；原文版权归原权利人",
+            "rrf_score": 0.015873015873015872
+          }
+        ],
+        "reranker": {
+          "available": false,
+          "reason": "No verified existing reranker configuration; RRF ordering retained.",
+          "local_option": "BAAI/bge-reranker-v2-m3 (optional separate CPU environment, not provisioned)"
+        },
+        "fallback_error": null
+      },
+      "span_id": "b5413d4f-2ccf-4cd0-a088-d8ced9f1bbe0",
+      "retry_count": 0,
+      "duration_ms": 2,
+      "error": "",
+      "started_at": "2026-12-06 13:25:25.936072+00:00",
+      "ended_at": "2026-12-06 13:25:25.946701+00:00"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "test_id": "MEM-CRASH-PARSE",
+  "real_process_killed": true,
+  "restart_exit": 0,
+  "same_case": "484c2fca-d7e9-46f9-a72b-012af88f771c",
+  "job_status": "completed",
+  "artifact_status": "completed",
+  "retry_count": 1,
+  "segments": 5,
+  "evidence": 5
+}

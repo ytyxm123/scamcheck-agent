@@ -1,0 +1,126 @@
+{
+  "dataset": "Phish360",
+  "total_rows": 10748,
+  "official_label_counts": {
+    "phishing": 4332,
+    "legitimate": 6416
+  },
+  "official_split_counts": {
+    "trainval": 7977,
+    "test": 2771
+  },
+  "label_mapping": {
+    "phish": "phishing",
+    "legit": "legitimate",
+    "legitimate": "legitimate"
+  },
+  "pilot_seed": 20261207,
+  "pilot_count": 10,
+  "pilot_labels": {
+    "phishing": 5,
+    "legitimate": 5
+  },
+  "pilot_source_split": "test",
+  "parquet_sources": [
+    {
+      "name": "Phish360_phish.parquet",
+      "bytes": 137932113,
+      "sha256": "a51994803125dd560ec27b0541f969c22ee2477dfa3f8f12262e3d68cdbca788",
+      "rows": 4332,
+      "columns": [
+        "dataset_name",
+        "folder_name",
+        "Class",
+        "brand",
+        "URL",
+        "TLD",
+        "Domain",
+        "FLD",
+        "Subdomain",
+        "SSL",
+        "image_path",
+        "translated_tf_text",
+        "trafilatura_text",
+        "trafilatura_text_language",
+        "translated_bs_text",
+        "BeautifulSoup_text",
+        "BeautifulSoup_text_language",
+        "html2text_text",
+        "lxml_text",
+        "html_extract_text",
+        "full_html",
+        "html_text_language",
+        "__index_level_0__"
+      ]
+    },
+    {
+      "name": "Phish360_legit.parquet",
+      "bytes": 500062998,
+      "sha256": "03be48554be83838c0117a2cc1a168a55726a4194bf13eafae9315b302fcf442",
+      "rows": 6416,
+      "columns": [
+        "dataset_name",
+        "folder_name",
+        "Class",
+        "brand",
+        "URL",
+        "TLD",
+        "Domain",
+        "FLD",
+        "Subdomain",
+        "SSL",
+        "image_path",
+        "translated_tf_text",
+        "trafilatura_text",
+        "trafilatura_text_language",
+        "translated_bs_text",
+        "BeautifulSoup_text",
+        "BeautifulSoup_text_language",
+        "html2text_text",
+        "lxml_text",
+        "html_extract_text",
+        "full_html",
+        "html_text_language"
+      ]
+    }
+  ],
+  "archive": {
+    "url": "https://web.cs.hacettepe.edu.tr/~selman/phish360-dataset/data/phish360.zip",
+    "bytes": 5315934869,
+    "etag": "\"13cdaba95-649297beed380\"",
+    "last_modified": "Sat, 24 Jan 2026 22:06:22 GMT",
+    "download_mode": "HTTP Range, selected original members",
+    "full_archive_sha256": "NOT_AVAILABLE (not downloaded in full)"
+  },
+  "selected_sample_ids": [
+    "s-9b8dc695127d07d0c0d3",
+    "s-5442d5c04777e3e2c8f2",
+    "s-6d2141939597490c8b78",
+    "s-1bbedfe64327e96b8323",
+    "s-80d742a72c7c6dc749a1",
+    "s-1bcc19c4189a463ab1c8",
+    "s-379883f3c9f05ddc8b79",
+    "s-a1b6351cfd9893da14cb",
+    "s-1b3ed058af276c7dd86b",
+    "s-32754679f0fa0c695117"
+  ],
+  "selection_sha256": "cae8c5b0fb9d43cf45e2d02a6c483d1d404870f1456190f87de45c3cc130d17f",
+  "manifest_sha256": "cca86288730e27e0a93d50296a7912ec8e9adf4e593acc43be6c427cc5824bd7",
+  "empty_raw_label_files": 2,
+  "label_policy": "Use unchanged official parquet Class, including two empty archive label.txt; no manual gold labels",
+  "integrity": {
+    "all_selected_archive_urls_match_parquet": true,
+    "missing_text_counts": {
+      "full_html": 0,
+      "BeautifulSoup_text": 23
+    },
+    "duplicate_stripped_urls": 114
+  },
+  "license": {
+    "code": "MIT (repository LICENSE)",
+    "data": "Free for academic purposes; cite CrossPhire; no blanket MIT data license claimed",
+    "raw_redistribution": "not performed",
+    "source_form": "https://docs.google.com/forms/d/e/1FAIpQLSciuCcXbXalfOB5X4DAEm6GUAMKVriImayq0Xjg5tLBbzZB4w/viewform",
+    "archive_link_origin": "Official download form public confirmation schema; no form submission or personal data transmitted"
+  }
+}

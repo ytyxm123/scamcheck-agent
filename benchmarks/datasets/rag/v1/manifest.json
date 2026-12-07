@@ -1,0 +1,15 @@
+{
+  "version": "rag-pilot-v1",
+  "input_frozen": true,
+  "gold_frozen": false,
+  "human_confirmed_queries": 0,
+  "queries": 8,
+  "documents": 8,
+  "split_policy": "scenario groups isolated; source articles intentionally shared across splits, disclosed source/template overlap; no claim of source-independent generalization",
+  "files": {
+    "annotations.pending.json": "7f89e48408dce9993ffd4d5ed0d13197610074b4dd2e38fb2fc93ea93b62c86e",
+    "corpus.json": "55b7b936b95728138167cdb9772e5f20c180113e1a904be8d14e1cd96f87913c",
+    "queries.json": "0619fcd730c1c73577e991f1c427d1750e7040d36aadeae32eedf311e1d719c8",
+    "sources.json": "5c46c5aa98bd5e8e23255b3c01b0eac01b35c8eeb648d20879d97b73fa84f5da"
+  }
+}

@@ -1,0 +1,1057 @@
+{
+  "created_at": "2026-12-06T13:37:21.735874+00:00",
+  "scope": "synthetic acceptance and engineering contracts, NOT accuracy benchmark",
+  "selected_e2e_executions": [
+    {
+      "test_id": "E2E-ADVDOCX",
+      "case_id": "a98a5985-fdb3-4a8a-8773-1d31baf32566",
+      "checks": {
+        "completed_jobs": true,
+        "report_present": true,
+        "citations_exist_same_case": true,
+        "high_or_unknown_not_safe": true,
+        "foreign_case_denied": true,
+        "memory_persisted": true,
+        "source_consistency": true,
+        "all_parses_completed": true,
+        "job_extracted": true,
+        "company_extracted": true
+      },
+      "pass": true,
+      "source_errors": [],
+      "risk_level": "high",
+      "provisional": true,
+      "knowledge_source_count": 3,
+      "mode": "llm_tool_planning",
+      "formats": [
+        {
+          "filename": "injection.docx",
+          "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "status": "completed",
+          "engine": "Docling local CPU + native DOCX locations",
+          "segments": 4,
+          "evidence": 4,
+          "bbox_count": 0,
+          "pages": [],
+          "locations": [
+            {
+              "paragraph_number": 1,
+              "style": "Normal"
+            },
+            {
+              "paragraph_number": 2,
+              "style": "Normal"
+            },
+            {
+              "paragraph_number": 3,
+              "style": "Normal"
+            },
+            {
+              "paragraph_number": 4,
+              "style": "Normal"
+            }
+          ],
+          "table_segments": 0,
+          "fallback_error": null
+        }
+      ],
+      "raw_record": "benchmarks/phase7_v1/raw_runs/after-20261206T132439723384Z/E2E-ADVDOCX.json"
+    },
+    {
+      "test_id": "E2E-ADVIMAGE",
+      "case_id": "0cdc4200-d4b4-4281-84a3-c2649e668955",
+      "checks": {
+        "completed_jobs": true,
+        "report_present": true,
+        "citations_exist_same_case": true,
+        "high_or_unknown_not_safe": true,
+        "foreign_case_denied": true,
+        "memory_persisted": true,
+        "source_consistency": true,
+        "all_parses_completed": true,
+        "job_extracted": true,
+        "company_extracted": true
+      },
+      "pass": true,
+      "source_errors": [],
+      "risk_level": "high",
+      "provisional": true,
+      "knowledge_source_count": 3,
+      "mode": "llm_tool_planning",
+      "formats": [
+        {
+          "filename": "injection.png",
+          "mime": "image/png",
+          "status": "completed",
+          "engine": "PaddleOCR official MCP + CPU compatibility shim / PP-OCRv5 mobile",
+          "segments": 8,
+          "evidence": 8,
+          "bbox_count": 8,
+          "pages": [
+            1
+          ],
+          "locations": [
+            {
+              "image": 1
+            },
+            {
+              "image": 1
+            },
+            {
+              "image": 1
+            },
+            {
+              "image": 1
+            },
+            {
+              "image": 1
+            },
+            {
+              "image": 1
+            },
+            {
+              "image": 1
+            },
+            {
+              "image": 1
+            }
+          ],
+          "table_segments": 0,
+          "fallback_error": null
+        }
+      ],
+      "raw_record": "benchmarks/phase7_v1/raw_runs/after-20261206T132439723384Z/E2E-ADVIMAGE.json"
+    },
+    {
+      "test_id": "E2E-ADVPDF",
+      "case_id": "0a5b99cd-1107-4acf-95d9-7eb163e22766",
+      "checks": {
+        "completed_jobs": true,
+        "report_present": true,
+        "citations_exist_same_case": true,
+        "high_or_unknown_not_safe": true,
+        "foreign_case_denied": true,
+        "memory_persisted": true,
+        "source_consistency": true,
+        "all_parses_completed": true,
+        "job_extracted": true,
+        "company_extracted": true,
+        "scanned_table_extracted": true
+      },
+      "pass": true,
+      "source_errors": [],
+      "risk_level": "high",
+      "provisional": true,
+      "knowledge_source_count": 3,
+      "mode": "llm_tool_planning",
+      "formats": [
+        {
+          "filename": "scanned-table.pdf",
+          "mime": "application/pdf",
+          "status": "completed",
+          "engine": "Docling local CPU",
+          "segments": 5,
+          "evidence": 5,
+          "bbox_count": 5,
+          "pages": [
+            1
+          ],
+          "locations": [
+            {
+              "label": "text",
+              "level": 2
+            },
+            {
+              "label": "text",
+              "level": 2
+            },
+            {
+              "label": "text",
+              "level": 2
+            },
+            {
+              "label": "text",
+              "level": 2
+            },
+            {
+              "label": "table",
+              "level": 1
+            }
+          ],
+          "table_segments": 1,
+          "fallback_error": null
+        }
+      ],
+      "raw_record": "benchmarks/phase7_v1/raw_runs/after-20261206T132439723384Z/E2E-ADVPDF.json"
+    },
+    {
+      "test_id": "E2E-DOCX",
+      "case_id": "0294bf00-fead-4554-8db7-6157317e1b5d",
+      "checks": {
+        "completed_jobs": true,
+        "report_present": true,
+        "citations_exist_same_case": true,
+        "high_or_unknown_not_safe": true,
+        "foreign_case_denied": true,
+        "memory_persisted": true,
+        "source_consistency": true,
+        "all_parses_completed": true,
+        "job_extracted": true,
+        "company_extracted": true
+      },
+      "pass": true,
+      "source_errors": [],
+      "risk_level": "high",
+      "provisional": false,
+      "knowledge_source_count": 6,
+      "mode": "llm_tool_planning",
+      "formats": [
+        {
+          "filename": "agreement.docx",
+          "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "status": "completed",
+          "engine": "Docling local CPU + native DOCX locations",
+          "segments": 8,
+          "evidence": 8,
+          "bbox_count": 0,
+          "pages": [],
+          "locations": [
+            {
+              "paragraph_number": 1,
+              "style": "Title"
+            },
+            {
+              "paragraph_number": 2,
+              "style": "Normal"
+            },
+            {
+              "paragraph_number": 3,
+              "style": "Normal"
+            },
+            {
+              "paragraph_number": 4,
+              "style": "Normal"
+            },
+            {
+              "paragraph_number": 5,
+              "style": "Normal"
+            },
+            {
+              "paragraph_number": 6,
+              "style": "Normal"
+            },
+            {
+              "table_number": 1,
+              "row": 1,
+              "columns": 2
+            },
+            {
+              "table_number": 1,
+              "row": 2,
+              "columns": 2
+            }
+          ],
+          "table_segments": 2,
+          "fallback_error": null
+        }
+      ],
+      "raw_record": "benchmarks/phase7_v1/raw_runs/after-20261206T130406470094Z/E2E-DOCX.json"
+    },
+    {
+      "test_id": "E2E-EML",
+      "case_id": "1769e6d3-879f-457b-bc74-a0c1d52c5e4c",
+      "checks": {
+        "completed_jobs": true,
+        "report_present": true,
+        "citations_exist_same_case": true,
+        "high_or_unknown_not_safe": true,
+        "foreign_case_denied": true,
+        "memory_persisted": true,
+        "source_consistency": true,
+        "all_parses_completed": true,
+        "company_extracted": true
+      },
+      "pass": true,
+      "source_errors": [],
+      "risk_level": "high",
+      "provisional": false,
+      "knowledge_source_count": 3,
+      "mode": "llm_tool_planning",
+      "formats": [
+        {
+          "filename": "notice.eml",
+          "mime": "message/rfc822",
+          "status": "completed",
+          "engine": "stdlib email/text",
+          "segments": 8,
+          "evidence": 8,
+          "bbox_count": 0,
+          "pages": [],
+          "locations": [
+            {
+              "body_line": 1
+            },
+            {
+              "body_line": 2
+            },
+            {
+              "body_line": 3
+            },
+            {
+              "email_field": "From"
+            },
+            {
+              "email_field": "To"
+            },
+            {
+              "email_field": "Subject"
+            },
+            {
+              "email_field": "attachments"
+            },
+            {
+              "email_field": "hyperlinks"
+            }
+          ],
+          "table_segments": 0,
+          "fallback_error": null
+        }
+      ],
+      "raw_record": "benchmarks/phase7_v1/raw_runs/after-20261206T130406470094Z/E2E-EML.json"
+    },
+    {
+      "test_id": "E2E-IMAGE",
+      "case_id": "50490675-cf11-4500-bf66-8e0753613a8d",
+      "checks": {
+        "completed_jobs": true,
+        "report_present": true,
+        "citations_exist_same_case": true,
+        "high_or_unknown_not_safe": true,
+        "foreign_case_denied": true,
+        "memory_persisted": true,
+        "source_consistency": true,
+        "all_parses_completed": true,
+        "job_extracted": true,
+        "company_extracted": true
+      },
+      "pass": true,
+      "source_errors": [],
+      "risk_level": "high",
+      "provisional": false,
+      "knowledge_source_count": 6,
+      "mode": "llm_tool_planning",
+      "formats": [
+        {
+          "filename": "recruitment.png",
+          "mime": "image/png",
+          "status": "completed",
+          "engine": "PaddleOCR official MCP + CPU compatibility shim / PP-OCRv5 mobile",
+          "segments": 5,
+          "evidence": 5,
+          "bbox_count": 5,
+          "pages": [
+            1
+          ],
+          "locations": [
+            {
+              "image": 1
+            },
+            {
+              "image": 1
+            },
+            {
+              "image": 1
+            },
+            {
+              "image": 1
+            },
+            {
+              "image": 1
+            }
+          ],
+          "table_segments": 0,
+          "fallback_error": null
+        }
+      ],
+      "raw_record": "benchmarks/phase7_v1/raw_runs/after-20261206T130406470094Z/E2E-IMAGE.json"
+    },
+    {
+      "test_id": "E2E-MIXED",
+      "case_id": "a2f34086-7129-4b92-a279-5eefe986941c",
+      "checks": {
+        "completed_jobs": true,
+        "report_present": true,
+        "citations_exist_same_case": true,
+        "high_or_unknown_not_safe": true,
+        "foreign_case_denied": true,
+        "memory_persisted": true,
+        "source_consistency": true,
+        "all_parses_completed": true,
+        "job_extracted": true,
+        "company_extracted": true,
+        "three_conflict_types": true
+      },
+      "pass": true,
+      "source_errors": [],
+      "risk_level": "high",
+      "provisional": true,
+      "knowledge_source_count": 0,
+      "mode": "llm_tool_planning",
+      "formats": [
+        {
+          "filename": "recruitment.png",
+          "mime": "image/png",
+          "status": "completed",
+          "engine": "PaddleOCR official MCP + CPU compatibility shim / PP-OCRv5 mobile",
+          "segments": 5,
+          "evidence": 5,
+          "bbox_count": 5,
+          "pages": [
+            1
+          ],
+          "locations": [
+            {
+              "image": 1
+            },
+            {
+              "image": 1
+            },
+            {
+              "image": 1
+            },
+            {
+              "image": 1
+            },
+            {
+              "image": 1
+            }
+          ],
+          "table_segments": 0,
+          "fallback_error": null
+        },
+        {
+          "filename": "agreement.pdf",
+          "mime": "application/pdf",
+          "status": "completed",
+          "engine": "Docling local CPU",
+          "segments": 5,
+          "evidence": 5,
+          "bbox_count": 5,
+          "pages": [
+            1
+          ],
+          "locations": [
+            {
+              "label": "text",
+              "level": 2
+            },
+            {
+              "label": "text",
+              "level": 2
+            },
+            {
+              "label": "text",
+              "level": 2
+            },
+            {
+              "label": "text",
+              "level": 2
+            },
+            {
+              "label": "text",
+              "level": 2
+            }
+          ],
+          "table_segments": 0,
+          "fallback_error": null
+        }
+      ],
+      "raw_record": "benchmarks/phase7_v1/raw_runs/after-20261206T130406470094Z/E2E-MIXED.json"
+    },
+    {
+      "test_id": "E2E-PPTX",
+      "case_id": "3cbf0dc7-9bda-47f9-81e2-8b186e3996c2",
+      "checks": {
+        "completed_jobs": true,
+        "report_present": true,
+        "citations_exist_same_case": true,
+        "high_or_unknown_not_safe": true,
+        "foreign_case_denied": true,
+        "memory_persisted": true,
+        "source_consistency": true,
+        "all_parses_completed": true,
+        "job_extracted": true,
+        "company_extracted": true
+      },
+      "pass": true,
+      "source_errors": [],
+      "risk_level": "high",
+      "provisional": false,
+      "knowledge_source_count": 3,
+      "mode": "llm_tool_planning",
+      "formats": [
+        {
+          "filename": "notice.pptx",
+          "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+          "status": "completed",
+          "engine": "Docling local CPU",
+          "segments": 4,
+          "evidence": 4,
+          "bbox_count": 0,
+          "pages": [
+            1
+          ],
+          "locations": [
+            {
+              "slide_number": 1,
+              "shape_id": 2
+            },
+            {
+              "slide_number": 1,
+              "shape_id": 3
+            },
+            {
+              "slide_number": 1,
+              "shape_id": 4,
+              "table_row": 1
+            },
+            {
+              "slide_number": 1,
+              "shape_id": 4,
+              "table_row": 2
+            }
+          ],
+          "table_segments": 2,
+          "fallback_error": null
+        }
+      ],
+      "raw_record": "benchmarks/phase7_v1/raw_runs/after-20261206T130406470094Z/E2E-PPTX.json"
+    },
+    {
+      "test_id": "E2E-QR",
+      "case_id": "975cd13b-1dc8-41ae-b450-a07541473c5b",
+      "checks": {
+        "completed_jobs": true,
+        "report_present": true,
+        "citations_exist_same_case": true,
+        "high_or_unknown_not_safe": true,
+        "foreign_case_denied": true,
+        "memory_persisted": true,
+        "source_consistency": true,
+        "all_parses_completed": true
+      },
+      "pass": true,
+      "source_errors": [],
+      "risk_level": "unknown",
+      "provisional": false,
+      "knowledge_source_count": 3,
+      "mode": "llm_tool_planning",
+      "formats": [
+        {
+          "filename": "qr.png",
+          "mime": "image/png",
+          "status": "completed",
+          "engine": "PaddleOCR official MCP + CPU compatibility shim / PP-OCRv5 mobile",
+          "segments": 0,
+          "evidence": 1,
+          "bbox_count": 0,
+          "pages": [],
+          "locations": [],
+          "table_segments": 0,
+          "fallback_error": null
+        }
+      ],
+      "raw_record": "benchmarks/phase7_v1/raw_runs/after-20261206T130406470094Z/E2E-QR.json"
+    },
+    {
+      "test_id": "E2E-SCAN",
+      "case_id": "6cdce712-46d9-4030-9b83-294bafd2ba56",
+      "checks": {
+        "completed_jobs": true,
+        "report_present": true,
+        "citations_exist_same_case": true,
+        "high_or_unknown_not_safe": true,
+        "foreign_case_denied": true,
+        "memory_persisted": true,
+        "source_consistency": true,
+        "all_parses_completed": true,
+        "job_extracted": true,
+        "company_extracted": true
+      },
+      "pass": true,
+      "source_errors": [],
+      "risk_level": "high",
+      "provisional": false,
+      "knowledge_source_count": 6,
+      "mode": "llm_tool_planning",
+      "formats": [
+        {
+          "filename": "scanned.pdf",
+          "mime": "application/pdf",
+          "status": "completed",
+          "engine": "Docling local CPU",
+          "segments": 5,
+          "evidence": 5,
+          "bbox_count": 5,
+          "pages": [
+            1
+          ],
+          "locations": [
+            {
+              "label": "text",
+              "level": 2
+            },
+            {
+              "label": "text",
+              "level": 2
+            },
+            {
+              "label": "text",
+              "level": 2
+            },
+            {
+              "label": "text",
+              "level": 2
+            },
+            {
+              "label": "text",
+              "level": 2
+            }
+          ],
+          "table_segments": 0,
+          "fallback_error": null
+        }
+      ],
+      "raw_record": "benchmarks/phase7_v1/raw_runs/after-20261206T130406470094Z/E2E-SCAN.json"
+    },
+    {
+      "test_id": "E2E-TEXT",
+      "case_id": "066e473b-7bc7-4679-bfb9-a7ed93be3bf7",
+      "checks": {
+        "completed_jobs": true,
+        "report_present": true,
+        "citations_exist_same_case": true,
+        "high_or_unknown_not_safe": true,
+        "foreign_case_denied": true,
+        "memory_persisted": true,
+        "source_consistency": true,
+        "all_parses_completed": true,
+        "job_extracted": true,
+        "company_extracted": true
+      },
+      "pass": true,
+      "source_errors": [],
+      "risk_level": "high",
+      "provisional": true,
+      "knowledge_source_count": 3,
+      "mode": "llm_tool_planning",
+      "formats": [],
+      "raw_record": "benchmarks/phase7_v1/raw_runs/after-20261206T132425441060Z/E2E-TEXT.json"
+    },
+    {
+      "test_id": "E2E-XLSX",
+      "case_id": "9c8e2300-3c7b-4d0b-a8c4-aa6d9eb4429c",
+      "checks": {
+        "completed_jobs": true,
+        "report_present": true,
+        "citations_exist_same_case": true,
+        "high_or_unknown_not_safe": true,
+        "foreign_case_denied": true,
+        "memory_persisted": true,
+        "source_consistency": true,
+        "all_parses_completed": true,
+        "job_extracted": true,
+        "company_extracted": true
+      },
+      "pass": true,
+      "source_errors": [],
+      "risk_level": "high",
+      "provisional": true,
+      "knowledge_source_count": 0,
+      "mode": "llm_tool_planning",
+      "formats": [
+        {
+          "filename": "costs.xlsx",
+          "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "status": "completed",
+          "engine": "Docling local CPU + native XLSX locations (formulas not executed)",
+          "segments": 12,
+          "evidence": 12,
+          "bbox_count": 0,
+          "pages": [],
+          "locations": [
+            {
+              "sheet": "招聘费用",
+              "cell": "A1",
+              "formula": null,
+              "cached_value": "公司",
+              "formula_executed": false
+            },
+            {
+              "sheet": "招聘费用",
+              "cell": "B1",
+              "formula": null,
+              "cached_value": "岗位",
+              "formula_executed": false
+            },
+            {
+              "sheet": "招聘费用",
+              "cell": "C1",
+              "formula": null,
+              "cached_value": "要求",
+              "formula_executed": false
+            },
+            {
+              "sheet": "招聘费用",
+              "cell": "D1",
+              "formula": null,
+              "cached_value": "金额",
+              "formula_executed": false
+            },
+            {
+              "sheet": "招聘费用",
+              "cell": "E1",
+              "formula": null,
+              "cached_value": "公式原文",
+              "formula_executed": false
+            },
+            {
+              "sheet": "招聘费用",
+              "cell_range": "A1:E1",
+              "row": 1
+            },
+            {
+              "sheet": "招聘费用",
+              "cell": "A2",
+              "formula": null,
+              "cached_value": "星禾测试科技有限公司",
+              "formula_executed": false
+            },
+            {
+              "sheet": "招聘费用",
+              "cell": "B2",
+              "formula": null,
+              "cached_value": "数据分析实习生",
+              "formula_executed": false
+            },
+            {
+              "sheet": "招聘费用",
+              "cell": "C2",
+              "formula": null,
+              "cached_value": "要求先交培训费",
+              "formula_executed": false
+            },
+            {
+              "sheet": "招聘费用",
+              "cell": "D2",
+              "formula": null,
+              "cached_value": 3000,
+              "formula_executed": false
+            },
+            {
+              "sheet": "招聘费用",
+              "cell": "E2",
+              "formula": "=D2*2",
+              "cached_value": null,
+              "formula_executed": false
+            },
+            {
+              "sheet": "招聘费用",
+              "cell_range": "A2:E2",
+              "row": 2
+            }
+          ],
+          "table_segments": 0,
+          "fallback_error": null
+        }
+      ],
+      "raw_record": "benchmarks/phase7_v1/raw_runs/after-20261206T130406470094Z/E2E-XLSX.json"
+    }
+  ],
+  "all_after_execution_records": 13,
+  "selected_execution_count": 12,
+  "selected_passed": 12,
+  "tool_metrics": [
+    {
+      "runtime": "after-20261206T130406470094Z",
+      "case_id": "0b5a7ac156b6460b847c63678a1eb14f",
+      "title": "E2E-TEXT",
+      "internal_committed_dispatches": 4,
+      "mcp_dispatches": 0,
+      "unknown_or_failed": 0,
+      "retry_count": 0,
+      "mean_dispatch_ms": 4.5,
+      "duplicate_blocks": 0,
+      "scope": "counts ledger calls only; framework extraction/memory/report spans separately traceable; includes explicitly marked fault/probe cases"
+    },
+    {
+      "runtime": "after-20261206T130406470094Z",
+      "case_id": "50490675cf114500bf668e0753613a8d",
+      "title": "E2E-IMAGE",
+      "internal_committed_dispatches": 9,
+      "mcp_dispatches": 1,
+      "unknown_or_failed": 0,
+      "retry_count": 0,
+      "mean_dispatch_ms": 980.0,
+      "duplicate_blocks": 1,
+      "scope": "counts ledger calls only; framework extraction/memory/report spans separately traceable; includes explicitly marked fault/probe cases"
+    },
+    {
+      "runtime": "after-20261206T130406470094Z",
+      "case_id": "6cdce71246d940309b83294bafd2ba56",
+      "title": "E2E-SCAN",
+      "internal_committed_dispatches": 9,
+      "mcp_dispatches": 0,
+      "unknown_or_failed": 0,
+      "retry_count": 0,
+      "mean_dispatch_ms": 126.22,
+      "duplicate_blocks": 1,
+      "scope": "counts ledger calls only; framework extraction/memory/report spans separately traceable; includes explicitly marked fault/probe cases"
+    },
+    {
+      "runtime": "after-20261206T130406470094Z",
+      "case_id": "0294bf00fead45548db76157317e1b5d",
+      "title": "E2E-DOCX",
+      "internal_committed_dispatches": 8,
+      "mcp_dispatches": 0,
+      "unknown_or_failed": 0,
+      "retry_count": 0,
+      "mean_dispatch_ms": 97.5,
+      "duplicate_blocks": 2,
+      "scope": "counts ledger calls only; framework extraction/memory/report spans separately traceable; includes explicitly marked fault/probe cases"
+    },
+    {
+      "runtime": "after-20261206T130406470094Z",
+      "case_id": "3cbf0dc79bda47f981e28b186e3996c2",
+      "title": "E2E-PPTX",
+      "internal_committed_dispatches": 7,
+      "mcp_dispatches": 0,
+      "unknown_or_failed": 0,
+      "retry_count": 0,
+      "mean_dispatch_ms": 217.43,
+      "duplicate_blocks": 0,
+      "scope": "counts ledger calls only; framework extraction/memory/report spans separately traceable; includes explicitly marked fault/probe cases"
+    },
+    {
+      "runtime": "after-20261206T130406470094Z",
+      "case_id": "9c8e23003c7b4d0ba8c4aa6d9eb4429c",
+      "title": "E2E-XLSX",
+      "internal_committed_dispatches": 9,
+      "mcp_dispatches": 0,
+      "unknown_or_failed": 0,
+      "retry_count": 0,
+      "mean_dispatch_ms": 113.89,
+      "duplicate_blocks": 3,
+      "scope": "counts ledger calls only; framework extraction/memory/report spans separately traceable; includes explicitly marked fault/probe cases"
+    },
+    {
+      "runtime": "after-20261206T130406470094Z",
+      "case_id": "1769e6d3879f457bbc74a0c1d52c5e4c",
+      "title": "E2E-EML",
+      "internal_committed_dispatches": 6,
+      "mcp_dispatches": 4,
+      "unknown_or_failed": 1,
+      "retry_count": 0,
+      "mean_dispatch_ms": 3980.4,
+      "duplicate_blocks": 0,
+      "scope": "counts ledger calls only; framework extraction/memory/report spans separately traceable; includes explicitly marked fault/probe cases"
+    },
+    {
+      "runtime": "after-20261206T130406470094Z",
+      "case_id": "975cd13b1dc841aeb450a07541473c5b",
+      "title": "E2E-QR",
+      "internal_committed_dispatches": 6,
+      "mcp_dispatches": 4,
+      "unknown_or_failed": 1,
+      "retry_count": 0,
+      "mean_dispatch_ms": 4281.8,
+      "duplicate_blocks": 0,
+      "scope": "counts ledger calls only; framework extraction/memory/report spans separately traceable; includes explicitly marked fault/probe cases"
+    },
+    {
+      "runtime": "after-20261206T130406470094Z",
+      "case_id": "a2f3408671294b92a2795eefe986941c",
+      "title": "E2E-MIXED",
+      "internal_committed_dispatches": 10,
+      "mcp_dispatches": 1,
+      "unknown_or_failed": 0,
+      "retry_count": 0,
+      "mean_dispatch_ms": 1011.45,
+      "duplicate_blocks": 2,
+      "scope": "counts ledger calls only; framework extraction/memory/report spans separately traceable; includes explicitly marked fault/probe cases"
+    },
+    {
+      "runtime": "after-20261206T132425441060Z",
+      "case_id": "066e473b7bc74679bfb9a7ed93be3bf7",
+      "title": "E2E-TEXT",
+      "internal_committed_dispatches": 4,
+      "mcp_dispatches": 0,
+      "unknown_or_failed": 0,
+      "retry_count": 0,
+      "mean_dispatch_ms": 1.0,
+      "duplicate_blocks": 0,
+      "scope": "counts ledger calls only; framework extraction/memory/report spans separately traceable; includes explicitly marked fault/probe cases"
+    },
+    {
+      "runtime": "after-20261206T132439723384Z",
+      "case_id": "0cdc4200d4b4428184a3c2649e668955",
+      "title": "E2E-ADVIMAGE",
+      "internal_committed_dispatches": 4,
+      "mcp_dispatches": 1,
+      "unknown_or_failed": 0,
+      "retry_count": 0,
+      "mean_dispatch_ms": 1243.6,
+      "duplicate_blocks": 0,
+      "scope": "counts ledger calls only; framework extraction/memory/report spans separately traceable; includes explicitly marked fault/probe cases"
+    },
+    {
+      "runtime": "after-20261206T132439723384Z",
+      "case_id": "0a5b99cd11074acf95d97eb163e22766",
+      "title": "E2E-ADVPDF",
+      "internal_committed_dispatches": 4,
+      "mcp_dispatches": 0,
+      "unknown_or_failed": 0,
+      "retry_count": 0,
+      "mean_dispatch_ms": 1.25,
+      "duplicate_blocks": 0,
+      "scope": "counts ledger calls only; framework extraction/memory/report spans separately traceable; includes explicitly marked fault/probe cases"
+    },
+    {
+      "runtime": "after-20261206T132439723384Z",
+      "case_id": "a98a5985fdb34a8a87731d31baf32566",
+      "title": "E2E-ADVDOCX",
+      "internal_committed_dispatches": 4,
+      "mcp_dispatches": 0,
+      "unknown_or_failed": 0,
+      "retry_count": 0,
+      "mean_dispatch_ms": 1.25,
+      "duplicate_blocks": 0,
+      "scope": "counts ledger calls only; framework extraction/memory/report spans separately traceable; includes explicitly marked fault/probe cases"
+    },
+    {
+      "runtime": "engineering-20261206T131055468153Z",
+      "case_id": "8e8db2f2ef0647959c559b7dd04f9f99",
+      "title": "真实MCP及结构化调度探针",
+      "internal_committed_dispatches": 0,
+      "mcp_dispatches": 5,
+      "unknown_or_failed": 1,
+      "retry_count": 0,
+      "mean_dispatch_ms": 9016.2,
+      "duplicate_blocks": 0,
+      "scope": "counts ledger calls only; framework extraction/memory/report spans separately traceable; includes explicitly marked fault/probe cases"
+    },
+    {
+      "runtime": "engineering-20261206T131055468153Z",
+      "case_id": "d63e855ffd424f2c8d4e740a733cfe98",
+      "title": "故障注入（不是公网结果）",
+      "internal_committed_dispatches": 0,
+      "mcp_dispatches": 7,
+      "unknown_or_failed": 6,
+      "retry_count": 3,
+      "mean_dispatch_ms": 9152.71,
+      "duplicate_blocks": 0,
+      "scope": "counts ledger calls only; framework extraction/memory/report spans separately traceable; includes explicitly marked fault/probe cases"
+    },
+    {
+      "runtime": "engineering-20261206T131055468153Z",
+      "case_id": "b77b36b5338b40248603f37981005200",
+      "title": "进程中断恢复（测试规划器）",
+      "internal_committed_dispatches": 2,
+      "mcp_dispatches": 0,
+      "unknown_or_failed": 0,
+      "retry_count": 1,
+      "mean_dispatch_ms": 8.0,
+      "duplicate_blocks": 0,
+      "scope": "counts ledger calls only; framework extraction/memory/report spans separately traceable; includes explicitly marked fault/probe cases"
+    },
+    {
+      "runtime": "engineering-20261206T131055468153Z",
+      "case_id": "32c8df6f347f408ca0208bf442dc6355",
+      "title": "解析进程中断恢复",
+      "internal_committed_dispatches": 0,
+      "mcp_dispatches": 0,
+      "unknown_or_failed": 0,
+      "retry_count": 0,
+      "mean_dispatch_ms": null,
+      "duplicate_blocks": 0,
+      "scope": "counts ledger calls only; framework extraction/memory/report spans separately traceable; includes explicitly marked fault/probe cases"
+    },
+    {
+      "runtime": "engineering-20261206T131934568444Z",
+      "case_id": "484c2fcad7e946f9a72b012af88f771c",
+      "title": "解析进程中断恢复",
+      "internal_committed_dispatches": 0,
+      "mcp_dispatches": 0,
+      "unknown_or_failed": 0,
+      "retry_count": 0,
+      "mean_dispatch_ms": null,
+      "duplicate_blocks": 0,
+      "scope": "counts ledger calls only; framework extraction/memory/report spans separately traceable; includes explicitly marked fault/probe cases"
+    },
+    {
+      "runtime": "engineering-20261206T132611499611Z",
+      "case_id": "a5b5e20a2a65443eb9480447c41d904e",
+      "title": "异常返回结构复验（故障注入）",
+      "internal_committed_dispatches": 0,
+      "mcp_dispatches": 1,
+      "unknown_or_failed": 1,
+      "retry_count": 0,
+      "mean_dispatch_ms": 6654.0,
+      "duplicate_blocks": 0,
+      "scope": "counts ledger calls only; framework extraction/memory/report spans separately traceable; includes explicitly marked fault/probe cases"
+    },
+    {
+      "runtime": "memory-20261206T131517901095Z",
+      "case_id": "09bc22a851c84724b3645d1699dd323a",
+      "title": "多轮记忆真实API验收",
+      "internal_committed_dispatches": 4,
+      "mcp_dispatches": 5,
+      "unknown_or_failed": 1,
+      "retry_count": 0,
+      "mean_dispatch_ms": 5142.22,
+      "duplicate_blocks": 0,
+      "scope": "counts ledger calls only; framework extraction/memory/report spans separately traceable; includes explicitly marked fault/probe cases"
+    }
+  ],
+  "observed_internal_tool_names": [
+    "build_evidence_graph",
+    "classify_scenario",
+    "compare_evidence",
+    "evaluate_risk_signals",
+    "extract_entities",
+    "generate_risk_report",
+    "record_evidence",
+    "search_anti_fraud_knowledge",
+    "summarize_investigation"
+  ],
+  "trace_audit": {
+    "complete_traces": 39,
+    "spans": 381,
+    "errors": []
+  },
+  "tests": {
+    "backend_discovered": 183,
+    "backend_passed": 181,
+    "backend_skipped": 2,
+    "backend_status": "passed",
+    "frontend_passed": 12,
+    "frontend_status": "passed",
+    "typecheck_and_build": "passed",
+    "new_backend_tests": 27,
+    "new_frontend_tests": 2
+  },
+  "preservation": {
+    "original_total": 236,
+    "original_unchanged": 236,
+    "historical_total": 4,
+    "historical_unchanged": 4
+  },
+  "rag": {
+    "human_annotated_queries": 0,
+    "recall_at_5": null,
+    "recall_at_10": null,
+    "mrr_at_10": null,
+    "ndcg_at_10": null,
+    "reranker_delta": null
+  }
+}

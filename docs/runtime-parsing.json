@@ -1,0 +1,13 @@
+{
+  "docling": "2.156.0",
+  "docling-slim": "2.156.0",
+  "docling-core": "2.109.0",
+  "docling-ibm-models": "4.0.5",
+  "paddleocr": "3.8.0",
+  "paddleocr-mcp": "0.8.5",
+  "paddlepaddle": "3.3.1",
+  "torch": "2.15.0",
+  "rapidocr": "3.10.0",
+  "mcp": "2.3.0",
+  "fastmcp": "4.2.7"
+}

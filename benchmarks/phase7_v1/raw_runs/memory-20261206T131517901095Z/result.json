@@ -1,0 +1,37 @@
+{
+  "test_id": "MEM-LIVE-5",
+  "mocked": false,
+  "case_id": "09bc22a8-51c8-4724-b364-5d1699dd323a",
+  "turns": 5,
+  "all_jobs_completed": true,
+  "all_evidence_retained": true,
+  "current_entities": {
+    "urls": [
+      "https://example.org"
+    ],
+    "domains": [
+      "example.org"
+    ],
+    "phones": [],
+    "emails": [],
+    "amounts": [
+      "3000元"
+    ],
+    "jobs": [],
+    "companies": [
+      "乙测试有限公司"
+    ]
+  },
+  "corrected_company_only": true,
+  "old_company_inactive_history": true,
+  "memory_history_count": 6,
+  "sse_done": true,
+  "sse_content_type": "text/event-stream",
+  "execution_modes": [
+    "llm_tool_planning",
+    "llm_tool_planning",
+    "llm_tool_planning",
+    "llm_tool_planning",
+    "llm_tool_planning"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "stage": "after",
+  "dataset": "adversarial",
+  "model": "qwen-plus",
+  "temperature": 0,
+  "model_max_retries": 0,
+  "max_tokens": 2000,
+  "model_alias_not_pinned_revision": true,
+  "prompt_sha256": "db07269bd8976ff71f80a8bcaeb3ffa88280dc35f7ed722894873c1d44169022",
+  "embedding": "text-embedding-v4",
+  "transport": "Django APIClient + real JWT, real worker subprocess; not browser automation",
+  "dataset_sha256": "f3e7d39ecb58a150272a4d9dad52394a231bd82590eed58f7149a55531338eb0",
+  "synthetic": true,
+  "private_runtime": "D:\\备战工作\\projects\\scamcheck-agent\\.run\\phase7\\after-20261206T132439723384Z",
+  "mocked": false
+}

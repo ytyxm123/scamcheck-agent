@@ -1,0 +1,16 @@
+FROM node:24-bookworm-slim AS frontend
+WORKDIR /build/frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+COPY scripts/prepare-vad.mjs /build/scripts/prepare-vad.mjs
+ARG VITE_API_BASE_URL=""
+ARG VITE_VAD_BASE_URL="/vad/"
+ENV VITE_API_BASE_URL=${VITE_API_BASE_URL} \
+    VITE_VAD_BASE_URL=${VITE_VAD_BASE_URL}
+RUN node /build/scripts/prepare-vad.mjs && npm run build
+
+FROM nginx:stable-alpine
+COPY deploy/docker/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=frontend /build/backend/static/frontend/ /usr/share/nginx/html/
+EXPOSE 80

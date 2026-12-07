@@ -1,0 +1,26 @@
+[
+  {
+    "source_id": "recruit",
+    "url": "https://chinajob.mohrss.gov.cn/h5/c/2023-06-12/380039.shtml",
+    "title": "三部门发布求职招聘十个典型陷阱防范提示",
+    "published_at": "2023-06-12",
+    "http_status": 200,
+    "sha256": "091cef419a5fb51427f264666aaf4bca4dcc9fa1d09266db0d9002e107cf3a14"
+  },
+  {
+    "source_id": "types",
+    "url": "https://ynca.miit.gov.cn/xwdt/bsyw/art/2023/art_bdda70df49444be4a8dc492c96f59d2d.html",
+    "title": "公安部公布十大高发电信网络诈骗类型",
+    "published_at": "2023-06-16",
+    "http_status": 403,
+    "sha256": "6a5d75f1ca5f83f8e4e95e522e3ce321d120a81cac9e141340517238789c3da8"
+  },
+  {
+    "source_id": "keywords",
+    "url": "https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202506/t20250620_521303.html",
+    "title": "公安机关发布20个防诈关键词",
+    "published_at": "2025-06-20",
+    "http_status": 403,
+    "sha256": "d767e4f88bb9ff214f3f89e7392c997ceca09b14ba84143a2331b2daa1858f86"
+  }
+]

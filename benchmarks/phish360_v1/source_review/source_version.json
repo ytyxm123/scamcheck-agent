@@ -1,0 +1,12 @@
+{
+  "repo": "https://github.com/almakhamreh/Multimodal-Phishing-Benchmarks",
+  "ref": "main",
+  "commit": "NOT_AVAILABLE: GitHub API HTTP 429",
+  "files": {
+    "comprehensive_analysis.py": "eaba69c86f7cb1baeb4c26efc54e6a88b225795995566867db06dc5328549714",
+    "LICENSE": "82f1f5847a89c6c70a620b8d2c27fe13c00d31171320d01fe774e8dbd40cccc0",
+    "notebook_code.txt": "831062a2503e83dd0a89817c14813cf0bf156d432791dae61be59ed83aa73ccc",
+    "Phish360 EDA PQ.ipynb": "5a6ec6d1d11ff89b838ac338747ccd02acdf61ea87f2c98e6a729c914d0d28be",
+    "README.md": "d4f4397c2a3a5df95d833ed6f0400bd5d4ddbbc8bdf508ee7d323b6c65704e44"
+  }
+}

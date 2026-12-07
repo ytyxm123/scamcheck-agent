@@ -1,0 +1,24 @@
+[Unit]
+Description=ScamCheck Django API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=acs
+Group=acs
+WorkingDirectory=/home/acs/scamcheck-agent/backend
+EnvironmentFile=/home/acs/scamcheck-agent/backend/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/acs/scamcheck-agent/.venv/bin/python -m gunicorn backend.wsgi:application --config /home/acs/scamcheck-agent/deploy/scamcheck-gunicorn.conf.py
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=60
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+MemoryHigh=400M
+MemoryMax=600M
+
+[Install]
+WantedBy=multi-user.target

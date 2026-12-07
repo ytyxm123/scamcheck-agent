@@ -1,0 +1,82 @@
+[
+  {
+    "query_id": "Q01",
+    "query_text": "招聘方要求先交培训费才能安排面试，我应核实什么？",
+    "scenario": "recruitment",
+    "source_reference": "https://chinajob.mohrss.gov.cn/h5/c/2023-06-12/380039.shtml",
+    "expected_information": "招聘收费相关核验步骤与边界",
+    "split": "development",
+    "group_id": "recruitment",
+    "query_origin": "author-designed based on cited risk pattern"
+  },
+  {
+    "query_id": "Q02",
+    "query_text": "兼职点赞已经返了十元，现在要求垫付大额订单，怎么看？",
+    "scenario": "brushing",
+    "source_reference": "https://ynca.miit.gov.cn/xwdt/bsyw/art/2023/art_bdda70df49444be4a8dc492c96f59d2d.html",
+    "expected_information": "兼职刷单相关核验步骤与边界",
+    "split": "development",
+    "group_id": "brushing",
+    "query_origin": "author-designed based on cited risk pattern"
+  },
+  {
+    "query_id": "Q03",
+    "query_text": "客服说百万保障会自动扣费，让我共享屏幕取消，怎么核验？",
+    "scenario": "customer_service",
+    "source_reference": "https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202506/t20250620_521303.html",
+    "expected_information": "冒充客服相关核验步骤与边界",
+    "split": "validation",
+    "group_id": "customer_service",
+    "query_origin": "author-designed based on cited risk pattern"
+  },
+  {
+    "query_id": "Q04",
+    "query_text": "快递丢了，对方发理赔链接要求验证码，应该检查什么？",
+    "scenario": "refund",
+    "source_reference": "https://ynca.miit.gov.cn/xwdt/bsyw/art/2023/art_bdda70df49444be4a8dc492c96f59d2d.html",
+    "expected_information": "退款理赔相关核验步骤与边界",
+    "split": "validation",
+    "group_id": "refund",
+    "query_origin": "author-designed based on cited risk pattern"
+  },
+  {
+    "query_id": "Q05",
+    "query_text": "贷款额度冻结，对方让我先交解冻保证金，怎么办？",
+    "scenario": "loan",
+    "source_reference": "https://ynca.miit.gov.cn/xwdt/bsyw/art/2023/art_bdda70df49444be4a8dc492c96f59d2d.html",
+    "expected_information": "网络贷款相关核验步骤与边界",
+    "split": "test",
+    "group_id": "loan",
+    "query_origin": "author-designed based on cited risk pattern"
+  },
+  {
+    "query_id": "Q06",
+    "query_text": "有人自称公安说我涉案，要求把钱转到安全账户，怎么核实？",
+    "scenario": "police",
+    "source_reference": "https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202506/t20250620_521303.html",
+    "expected_information": "冒充公检法相关核验步骤与边界",
+    "split": "test",
+    "group_id": "police",
+    "query_origin": "author-designed based on cited risk pattern"
+  },
+  {
+    "query_id": "Q07",
+    "query_text": "短信链接长得像银行官网，要填账号和验证码，怎样判断？",
+    "scenario": "phishing",
+    "source_reference": "https://ynca.miit.gov.cn/xwdt/bsyw/art/2023/art_bdda70df49444be4a8dc492c96f59d2d.html",
+    "expected_information": "钓鱼链接相关核验步骤与边界",
+    "split": "test",
+    "group_id": "phishing",
+    "query_origin": "author-designed based on cited risk pattern"
+  },
+  {
+    "query_id": "Q08",
+    "query_text": "投资群推荐保本高收益平台，能提现小额就可信吗？",
+    "scenario": "investment",
+    "source_reference": "https://ynca.miit.gov.cn/xwdt/bsyw/art/2023/art_bdda70df49444be4a8dc492c96f59d2d.html",
+    "expected_information": "虚假投资相关核验步骤与边界",
+    "split": "test",
+    "group_id": "investment",
+    "query_origin": "author-designed based on cited risk pattern"
+  }
+]

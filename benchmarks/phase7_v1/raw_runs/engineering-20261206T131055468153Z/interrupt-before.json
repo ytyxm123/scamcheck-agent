@@ -1,0 +1,265 @@
+{
+  "job_id": "2009da36-760e-4f0a-aff8-01894907c707",
+  "status": "processing",
+  "checkpoint": {
+    "last_tool": "extract_entities",
+    "calls": 1,
+    "loop": 1,
+    "signatures": [
+      "7232020ef628b790ecbdd12689adb9f054ed34292b4c522a7c6a1fcfa3f5f8ee"
+    ],
+    "observations": [
+      {
+        "tool": "extract_entities",
+        "result": {
+          "urls": [],
+          "domains": [],
+          "phones": [],
+          "emails": [],
+          "amounts": [
+            "3000元"
+          ],
+          "jobs": [],
+          "companies": []
+        },
+        "replayed_committed": false
+      }
+    ]
+  },
+  "trace_id": "2a5d19fb-4e82-4302-8049-5d84bfbf3a52",
+  "invocations": [
+    {
+      "id": "d5010d7d-eae2-437b-a759-220e0e8ede76",
+      "case_id": "b77b36b5-338b-4024-8603-f37981005200",
+      "job_id": "2009da36-760e-4f0a-aff8-01894907c707",
+      "signature": "7232020ef628b790ecbdd12689adb9f054ed34292b4c522a7c6a1fcfa3f5f8ee",
+      "name": "extract_entities",
+      "kind": "tool",
+      "status": "completed",
+      "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "result": {
+        "urls": [],
+        "domains": [],
+        "phones": [],
+        "emails": [],
+        "amounts": [
+          "3000元"
+        ],
+        "jobs": [],
+        "companies": []
+      },
+      "span_id": "6c45169d-1570-4c83-826d-cf2d1d0a14c1",
+      "retry_count": 0,
+      "duration_ms": 9,
+      "error": "",
+      "started_at": "2026-12-06 13:14:02.626113+00:00",
+      "ended_at": "2026-12-06 13:14:02.660876+00:00"
+    },
+    {
+      "id": "9d19f37e-f551-4167-a65a-79a05f1346fb",
+      "case_id": "b77b36b5-338b-4024-8603-f37981005200",
+      "job_id": "2009da36-760e-4f0a-aff8-01894907c707",
+      "signature": "6e3957f756996a94e921779f8c1a1234fcaf41300d23b983d1bfe46acca39838",
+      "name": "classify_scenario",
+      "kind": "tool",
+      "status": "running",
+      "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "result": {},
+      "span_id": null,
+      "retry_count": 0,
+      "duration_ms": 0,
+      "error": "",
+      "started_at": "2026-12-06 13:14:02.698070+00:00",
+      "ended_at": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "f2416127-0705-4ba5-8a3d-232ff17459f8",
+      "case_id": "b77b36b5-338b-4024-8603-f37981005200",
+      "artifact_id": null,
+      "invocation_id": null,
+      "evidence_type": "text",
+      "content": "招聘测试，要求先交培训费3000元",
+      "source_location": {},
+      "source_url": "",
+      "extraction_method": "synthetic",
+      "confidence": null,
+      "verification_status": "user_provided",
+      "active": true,
+      "created_at": "2026-12-06 13:13:43.187818+00:00"
+    }
+  ],
+  "spans": [
+    {
+      "id": 18,
+      "span_id": "708507c4-45b0-4028-b71b-e5bf20dd54ca",
+      "parent_span_id": null,
+      "metadata": {},
+      "trace_id": 3,
+      "span_type": "tool",
+      "name": "investigation",
+      "status": "running",
+      "started_at": "2026-12-06 13:14:01.780142+00:00",
+      "ended_at": null,
+      "duration_ms": 0,
+      "input": {
+        "count": 0
+      },
+      "output": "",
+      "model": "",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "error": "",
+      "order": 0
+    },
+    {
+      "id": 19,
+      "span_id": "5a0931ea-a7c2-456b-b9fe-d01b267e6d59",
+      "parent_span_id": "708507c4-45b0-4028-b71b-e5bf20dd54ca",
+      "metadata": {},
+      "trace_id": 3,
+      "span_type": "retrieval",
+      "name": "load_case_state",
+      "status": "success",
+      "started_at": "2026-12-06 13:14:01.892356+00:00",
+      "ended_at": "2026-12-06 13:14:01.951831+00:00",
+      "duration_ms": 59,
+      "input": {},
+      "output": "Completed; source contents omitted from trace.",
+      "model": "",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "error": "",
+      "order": 1
+    },
+    {
+      "id": 20,
+      "span_id": "41b2e420-f100-4c2e-bd9f-5cfa11a5eccc",
+      "parent_span_id": "708507c4-45b0-4028-b71b-e5bf20dd54ca",
+      "metadata": {},
+      "trace_id": 3,
+      "span_type": "tool",
+      "name": "extract_entities",
+      "status": "success",
+      "started_at": "2026-12-06 13:14:01.907815+00:00",
+      "ended_at": "2026-12-06 13:14:01.926382+00:00",
+      "duration_ms": 18,
+      "input": {
+        "dispatch": "framework"
+      },
+      "output": "Completed; source contents omitted from trace.",
+      "model": "",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "error": "",
+      "order": 2
+    },
+    {
+      "id": 21,
+      "span_id": "2cbdc807-07ce-4011-8ea0-b897656c6e85",
+      "parent_span_id": "708507c4-45b0-4028-b71b-e5bf20dd54ca",
+      "metadata": {},
+      "trace_id": 3,
+      "span_type": "tool",
+      "name": "retrieve_case_memory",
+      "status": "success",
+      "started_at": "2026-12-06 13:14:01.976354+00:00",
+      "ended_at": "2026-12-06 13:14:01.995794+00:00",
+      "duration_ms": 19,
+      "input": {
+        "dispatch": "framework"
+      },
+      "output": "Completed; source contents omitted from trace.",
+      "model": "",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "error": "",
+      "order": 3
+    },
+    {
+      "id": 22,
+      "span_id": "762f091a-581b-4730-a8ff-ea321cd81d98",
+      "parent_span_id": "708507c4-45b0-4028-b71b-e5bf20dd54ca",
+      "metadata": {
+        "selected_tools": [
+          "extract_entities",
+          "classify_scenario"
+        ],
+        "needs_input": false,
+        "finish": false
+      },
+      "trace_id": 3,
+      "span_type": "llm",
+      "name": "llm_reasoning",
+      "status": "success",
+      "started_at": "2026-12-06 13:14:02.015342+00:00",
+      "ended_at": "2026-12-06 13:14:02.588791+00:00",
+      "duration_ms": 573,
+      "input": {
+        "model": "qwen-plus"
+      },
+      "output": "Completed; source contents omitted from trace.",
+      "model": "qwen-plus",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "error": "",
+      "order": 4
+    },
+    {
+      "id": 23,
+      "span_id": "6c45169d-1570-4c83-826d-cf2d1d0a14c1",
+      "parent_span_id": "708507c4-45b0-4028-b71b-e5bf20dd54ca",
+      "metadata": {
+        "invocation_id": "d5010d7d-eae2-437b-a759-220e0e8ede76",
+        "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resumed_incomplete": false,
+        "status": "completed",
+        "retry_count": 0,
+        "input_schema": {}
+      },
+      "trace_id": 3,
+      "span_type": "tool",
+      "name": "extract_entities",
+      "status": "success",
+      "started_at": "2026-12-06 13:14:02.636664+00:00",
+      "ended_at": "2026-12-06 13:14:02.667335+00:00",
+      "duration_ms": 30,
+      "input": {
+        "tool": "extract_entities"
+      },
+      "output": "Result committed; source content omitted.",
+      "model": "",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "error": "",
+      "order": 5
+    },
+    {
+      "id": 24,
+      "span_id": "de4ef3be-2718-415e-9b1c-02457f48fb08",
+      "parent_span_id": "708507c4-45b0-4028-b71b-e5bf20dd54ca",
+      "metadata": {
+        "invocation_id": "9d19f37e-f551-4167-a65a-79a05f1346fb",
+        "arguments_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "resumed_incomplete": false
+      },
+      "trace_id": 3,
+      "span_type": "tool",
+      "name": "classify_scenario",
+      "status": "running",
+      "started_at": "2026-12-06 13:14:02.707508+00:00",
+      "ended_at": null,
+      "duration_ms": 0,
+      "input": {
+        "tool": "classify_scenario"
+      },
+      "output": "",
+      "model": "",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "error": "",
+      "order": 6
+    }
+  ]
+}

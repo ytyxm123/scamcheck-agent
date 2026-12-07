@@ -1,0 +1,22 @@
+[Unit]
+Description=AIFriends Django API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=acs
+Group=acs
+WorkingDirectory=/home/acs/AIFriends/backend
+EnvironmentFile=/home/acs/AIFriends/backend/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/acs/AIFriends/.venv/bin/gunicorn backend.wsgi:application --config /home/acs/AIFriends/deploy/gunicorn.conf.py
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=45
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,709 @@
+{
+  "status": "PILOT_COMPLETED_STOPPED",
+  "model": "qwen-plus",
+  "samples": 10,
+  "class_counts": {
+    "phishing": 5,
+    "legitimate": 5
+  },
+  "risk": {
+    "n": 10,
+    "TP": 2,
+    "FP": 0,
+    "TN": 3,
+    "FN": 0,
+    "unknown_phishing": 3,
+    "unknown_legitimate": 2,
+    "confusion_matrix": {
+      "phishing": {
+        "phishing": 2,
+        "legitimate": 0,
+        "unknown": 3
+      },
+      "legitimate": {
+        "phishing": 0,
+        "legitimate": 3,
+        "unknown": 2
+      }
+    },
+    "confusion_matrix_axes": {
+      "rows": "official gold",
+      "columns": [
+        "phishing",
+        "legitimate",
+        "unknown"
+      ]
+    },
+    "accuracy": {
+      "numerator": 5,
+      "denominator": 10,
+      "value": 0.5
+    },
+    "precision": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0
+    },
+    "recall": {
+      "numerator": 2,
+      "denominator": 5,
+      "value": 0.4
+    },
+    "f1": {
+      "numerator": 4,
+      "denominator": 7,
+      "value": 0.5714285714285714
+    },
+    "legitimate_f1": {
+      "numerator": 6,
+      "denominator": 8,
+      "value": 0.75
+    },
+    "macro_f1": 0.6607142857142857,
+    "false_positive_rate": {
+      "numerator": 0,
+      "denominator": 5,
+      "value": 0.0
+    },
+    "false_negative_rate_explicit": {
+      "numerator": 0,
+      "denominator": 5,
+      "value": 0.0
+    },
+    "phishing_miss_or_abstain_rate": {
+      "numerator": 3,
+      "denominator": 5,
+      "value": 0.6
+    },
+    "coverage": {
+      "numerator": 5,
+      "denominator": 10,
+      "value": 0.5
+    },
+    "selective_accuracy": {
+      "numerator": 5,
+      "denominator": 5,
+      "value": 1.0
+    },
+    "unknown_note": "Unknown counts as incorrect in overall accuracy and as an abstained positive in class recall/F1; explicit FNR excludes unknown, miss-or-abstain reports it separately. Zero denominators are NOT_AVAILABLE/null."
+  },
+  "engineering": {
+    "tool_calls": 62,
+    "agent_tool_calls": 52,
+    "parser_tool_calls": 10,
+    "state_observation_matched_invocations": 52,
+    "framework_tool_spans": 56,
+    "tool_completed": 62,
+    "tool_unknown": 0,
+    "tool_failed": 0,
+    "parameter_errors": 0,
+    "offline_policy_blocks": 0,
+    "evidence_located": 1157,
+    "artifact_evidence": 1157,
+    "invocations_with_span": 62,
+    "trace_complete": 30,
+    "trace_total": 30,
+    "memory_revision_count": 10,
+    "model_http_calls": 45,
+    "model_cache_hits": 1,
+    "model_usage_records": 45,
+    "input_tokens": 246652,
+    "output_tokens": 5606
+  },
+  "agent_completed": 10,
+  "structured_predictions": 6,
+  "mean_agent_seconds": 17.9645,
+  "mean_model_calls": 4.5,
+  "mean_total_processing_seconds": 66.71209999999999,
+  "mean_parse_seconds": 48.7476,
+  "audit_corrections": {
+    "framework_tool_spans": {
+      "initial_name_only_count": 66,
+      "verified_dispatch_count": 56,
+      "reason": "Model-chosen extract_entities shares the framework span name; input.dispatch distinguishes ten such calls. No risk metrics, predictions, labels or raw records changed."
+    }
+  },
+  "token_usage_complete": true,
+  "cost": {
+    "actual_api_charge": "NOT_AVAILABLE (provider did not return a billed amount)",
+    "estimated_list_price_cny": 0.208534,
+    "estimate_assumptions": "0.8/2 CNY per million input/output; non-thinking tier; ignores cache discount and account free quota",
+    "full_10748_estimated_cny": 224.132,
+    "full_10748_executed": false,
+    "hundred_executed": false
+  },
+  "trace_tokens": {
+    "logical_trace_input": 253051,
+    "logical_trace_output": 5733,
+    "logical_provider_plus_cache_input": 253051,
+    "logical_provider_plus_cache_output": 5733,
+    "actual_api_input": 246652,
+    "actual_api_output": 5606,
+    "cache_replayed_input": 6399,
+    "cache_replayed_output": 127,
+    "matches_provider": true
+  },
+  "answer_path_audit": [
+    {
+      "sample_id": "s-1b3ed058af276c7dd86b",
+      "answer_context_valid_json": false,
+      "clean_html_evidence_filename_visible": false,
+      "raw_citation_count": 2,
+      "exact_valid_citation_count": 2,
+      "whitespace_normalized_valid_citations": 2,
+      "citation_has_spaces": false,
+      "grounding_fallback": false,
+      "raw_answer_private_path": ".run\\phish360\\agent-pilot-v1\\raw-answer-audit\\s-1b3ed058af276c7dd86b.json"
+    },
+    {
+      "sample_id": "s-1bbedfe64327e96b8323",
+      "answer_context_valid_json": false,
+      "clean_html_evidence_filename_visible": false,
+      "raw_citation_count": 4,
+      "exact_valid_citation_count": 0,
+      "whitespace_normalized_valid_citations": 3,
+      "citation_has_spaces": true,
+      "grounding_fallback": true,
+      "raw_answer_private_path": ".run\\phish360\\agent-pilot-v1\\raw-answer-audit\\s-1bbedfe64327e96b8323.json"
+    },
+    {
+      "sample_id": "s-1bcc19c4189a463ab1c8",
+      "answer_context_valid_json": false,
+      "clean_html_evidence_filename_visible": true,
+      "raw_citation_count": 4,
+      "exact_valid_citation_count": 4,
+      "whitespace_normalized_valid_citations": 4,
+      "citation_has_spaces": false,
+      "grounding_fallback": false,
+      "raw_answer_private_path": ".run\\phish360\\agent-pilot-v1\\raw-answer-audit\\s-1bcc19c4189a463ab1c8.json"
+    },
+    {
+      "sample_id": "s-32754679f0fa0c695117",
+      "answer_context_valid_json": false,
+      "clean_html_evidence_filename_visible": false,
+      "raw_citation_count": 0,
+      "exact_valid_citation_count": 0,
+      "whitespace_normalized_valid_citations": 0,
+      "citation_has_spaces": false,
+      "grounding_fallback": true,
+      "raw_answer_private_path": ".run\\phish360\\agent-pilot-v1\\raw-answer-audit\\s-32754679f0fa0c695117.json"
+    },
+    {
+      "sample_id": "s-379883f3c9f05ddc8b79",
+      "answer_context_valid_json": false,
+      "clean_html_evidence_filename_visible": true,
+      "raw_citation_count": 7,
+      "exact_valid_citation_count": 6,
+      "whitespace_normalized_valid_citations": 6,
+      "citation_has_spaces": false,
+      "grounding_fallback": false,
+      "raw_answer_private_path": ".run\\phish360\\agent-pilot-v1\\raw-answer-audit\\s-379883f3c9f05ddc8b79.json"
+    },
+    {
+      "sample_id": "s-5442d5c04777e3e2c8f2",
+      "answer_context_valid_json": false,
+      "clean_html_evidence_filename_visible": false,
+      "raw_citation_count": 7,
+      "exact_valid_citation_count": 7,
+      "whitespace_normalized_valid_citations": 7,
+      "citation_has_spaces": false,
+      "grounding_fallback": false,
+      "raw_answer_private_path": ".run\\phish360\\agent-pilot-v1\\raw-answer-audit\\s-5442d5c04777e3e2c8f2.json"
+    },
+    {
+      "sample_id": "s-6d2141939597490c8b78",
+      "answer_context_valid_json": false,
+      "clean_html_evidence_filename_visible": false,
+      "raw_citation_count": 2,
+      "exact_valid_citation_count": 2,
+      "whitespace_normalized_valid_citations": 2,
+      "citation_has_spaces": false,
+      "grounding_fallback": false,
+      "raw_answer_private_path": ".run\\phish360\\agent-pilot-v1\\raw-answer-audit\\s-6d2141939597490c8b78.json"
+    },
+    {
+      "sample_id": "s-80d742a72c7c6dc749a1",
+      "answer_context_valid_json": false,
+      "clean_html_evidence_filename_visible": true,
+      "raw_citation_count": 3,
+      "exact_valid_citation_count": 0,
+      "whitespace_normalized_valid_citations": 3,
+      "citation_has_spaces": true,
+      "grounding_fallback": true,
+      "raw_answer_private_path": ".run\\phish360\\agent-pilot-v1\\raw-answer-audit\\s-80d742a72c7c6dc749a1.json"
+    },
+    {
+      "sample_id": "s-9b8dc695127d07d0c0d3",
+      "answer_context_valid_json": false,
+      "clean_html_evidence_filename_visible": false,
+      "raw_citation_count": 3,
+      "exact_valid_citation_count": 3,
+      "whitespace_normalized_valid_citations": 3,
+      "citation_has_spaces": false,
+      "grounding_fallback": false,
+      "raw_answer_private_path": ".run\\phish360\\agent-pilot-v1\\raw-answer-audit\\s-9b8dc695127d07d0c0d3.json"
+    },
+    {
+      "sample_id": "s-a1b6351cfd9893da14cb",
+      "answer_context_valid_json": false,
+      "clean_html_evidence_filename_visible": false,
+      "raw_citation_count": 3,
+      "exact_valid_citation_count": 0,
+      "whitespace_normalized_valid_citations": 3,
+      "citation_has_spaces": true,
+      "grounding_fallback": true,
+      "raw_answer_private_path": ".run\\phish360\\agent-pilot-v1\\raw-answer-audit\\s-a1b6351cfd9893da14cb.json"
+    }
+  ],
+  "prompt_label_leak_checks": {
+    "checked_requests": 46,
+    "flagged": [],
+    "limitation": "Checks direct label/path strings, not pretraining contamination or hidden benchmark exposure"
+  },
+  "confidence_intervals": {
+    "accuracy": [
+      0.236593090512564,
+      0.7634069094874361
+    ],
+    "false_positive_rate": [
+      0,
+      0.43448246478317476
+    ],
+    "false_negative_rate_explicit": [
+      0,
+      0.43448246478317476
+    ],
+    "coverage": [
+      0.236593090512564,
+      0.7634069094874361
+    ]
+  },
+  "records": [
+    {
+      "sample_id": "s-1b3ed058af276c7dd86b",
+      "gold": "legitimate",
+      "prediction": "legitimate",
+      "job_status": "completed",
+      "duration_seconds": 10.221,
+      "engineering": {
+        "tool_calls": 5,
+        "tool_completed": 5,
+        "agent_tool_calls": 4,
+        "parser_tool_calls": 1,
+        "agent_tool_names": [
+          "extract_entities",
+          "classify_scenario",
+          "evaluate_risk_signals",
+          "build_evidence_graph"
+        ],
+        "state_observation_matched_invocations": 4,
+        "framework_tool_spans": 5,
+        "tool_unknown": 0,
+        "tool_failed": 0,
+        "parameter_errors": 0,
+        "offline_policy_blocks": 0,
+        "evidence_located": 158,
+        "artifact_evidence": 158,
+        "invocations_with_span": 5,
+        "trace_complete": 3,
+        "trace_total": 3,
+        "memory_revision_count": 1,
+        "checkpoint_observation_count": 4,
+        "model_http_calls": 3,
+        "model_cache_hits": 0,
+        "model_usage_records": 3,
+        "input_tokens": 20103,
+        "output_tokens": 322,
+        "usage_complete": true,
+        "actual_cost": "NOT_AVAILABLE",
+        "tool_choice_accuracy": "NOT_AVAILABLE: no official acceptable-tool labels"
+      }
+    },
+    {
+      "sample_id": "s-1bbedfe64327e96b8323",
+      "gold": "phishing",
+      "prediction": "unknown",
+      "job_status": "completed",
+      "duration_seconds": 23.765,
+      "engineering": {
+        "tool_calls": 5,
+        "tool_completed": 5,
+        "agent_tool_calls": 4,
+        "parser_tool_calls": 1,
+        "agent_tool_names": [
+          "extract_entities",
+          "classify_scenario",
+          "evaluate_risk_signals",
+          "domain_similarity_check"
+        ],
+        "state_observation_matched_invocations": 4,
+        "framework_tool_spans": 7,
+        "tool_unknown": 0,
+        "tool_failed": 0,
+        "parameter_errors": 0,
+        "offline_policy_blocks": 0,
+        "evidence_located": 137,
+        "artifact_evidence": 137,
+        "invocations_with_span": 5,
+        "trace_complete": 3,
+        "trace_total": 3,
+        "memory_revision_count": 1,
+        "checkpoint_observation_count": 5,
+        "model_http_calls": 5,
+        "model_cache_hits": 0,
+        "model_usage_records": 5,
+        "input_tokens": 29264,
+        "output_tokens": 741,
+        "usage_complete": true,
+        "actual_cost": "NOT_AVAILABLE",
+        "tool_choice_accuracy": "NOT_AVAILABLE: no official acceptable-tool labels"
+      }
+    },
+    {
+      "sample_id": "s-1bcc19c4189a463ab1c8",
+      "gold": "legitimate",
+      "prediction": "unknown",
+      "job_status": "completed",
+      "duration_seconds": 19.464,
+      "engineering": {
+        "tool_calls": 6,
+        "tool_completed": 6,
+        "agent_tool_calls": 5,
+        "parser_tool_calls": 1,
+        "agent_tool_names": [
+          "extract_entities",
+          "classify_scenario",
+          "evaluate_risk_signals",
+          "build_evidence_graph",
+          "record_evidence"
+        ],
+        "state_observation_matched_invocations": 5,
+        "framework_tool_spans": 7,
+        "tool_unknown": 0,
+        "tool_failed": 0,
+        "parameter_errors": 0,
+        "offline_policy_blocks": 0,
+        "evidence_located": 40,
+        "artifact_evidence": 40,
+        "invocations_with_span": 6,
+        "trace_complete": 3,
+        "trace_total": 3,
+        "memory_revision_count": 1,
+        "checkpoint_observation_count": 5,
+        "model_http_calls": 4,
+        "model_cache_hits": 1,
+        "model_usage_records": 4,
+        "input_tokens": 25178,
+        "output_tokens": 651,
+        "usage_complete": true,
+        "actual_cost": "NOT_AVAILABLE",
+        "tool_choice_accuracy": "NOT_AVAILABLE: no official acceptable-tool labels"
+      }
+    },
+    {
+      "sample_id": "s-32754679f0fa0c695117",
+      "gold": "legitimate",
+      "prediction": "unknown",
+      "job_status": "completed",
+      "duration_seconds": 14.737,
+      "engineering": {
+        "tool_calls": 7,
+        "tool_completed": 7,
+        "agent_tool_calls": 6,
+        "parser_tool_calls": 1,
+        "agent_tool_names": [
+          "extract_entities",
+          "classify_scenario",
+          "evaluate_risk_signals",
+          "record_evidence",
+          "compare_evidence",
+          "compare_evidence"
+        ],
+        "state_observation_matched_invocations": 6,
+        "framework_tool_spans": 7,
+        "tool_unknown": 0,
+        "tool_failed": 0,
+        "parameter_errors": 0,
+        "offline_policy_blocks": 0,
+        "evidence_located": 216,
+        "artifact_evidence": 216,
+        "invocations_with_span": 7,
+        "trace_complete": 3,
+        "trace_total": 3,
+        "memory_revision_count": 1,
+        "checkpoint_observation_count": 12,
+        "model_http_calls": 5,
+        "model_cache_hits": 0,
+        "model_usage_records": 5,
+        "input_tokens": 27033,
+        "output_tokens": 469,
+        "usage_complete": true,
+        "actual_cost": "NOT_AVAILABLE",
+        "tool_choice_accuracy": "NOT_AVAILABLE: no official acceptable-tool labels"
+      }
+    },
+    {
+      "sample_id": "s-379883f3c9f05ddc8b79",
+      "gold": "phishing",
+      "prediction": "phishing",
+      "job_status": "completed",
+      "duration_seconds": 24.037,
+      "engineering": {
+        "tool_calls": 8,
+        "tool_completed": 8,
+        "agent_tool_calls": 7,
+        "parser_tool_calls": 1,
+        "agent_tool_names": [
+          "extract_entities",
+          "classify_scenario",
+          "evaluate_risk_signals",
+          "compare_evidence",
+          "compare_evidence",
+          "domain_similarity_check",
+          "record_evidence"
+        ],
+        "state_observation_matched_invocations": 7,
+        "framework_tool_spans": 7,
+        "tool_unknown": 0,
+        "tool_failed": 0,
+        "parameter_errors": 0,
+        "offline_policy_blocks": 0,
+        "evidence_located": 118,
+        "artifact_evidence": 118,
+        "invocations_with_span": 8,
+        "trace_complete": 3,
+        "trace_total": 3,
+        "memory_revision_count": 1,
+        "checkpoint_observation_count": 11,
+        "model_http_calls": 5,
+        "model_cache_hits": 0,
+        "model_usage_records": 5,
+        "input_tokens": 26944,
+        "output_tokens": 782,
+        "usage_complete": true,
+        "actual_cost": "NOT_AVAILABLE",
+        "tool_choice_accuracy": "NOT_AVAILABLE: no official acceptable-tool labels"
+      }
+    },
+    {
+      "sample_id": "s-5442d5c04777e3e2c8f2",
+      "gold": "phishing",
+      "prediction": "phishing",
+      "job_status": "completed",
+      "duration_seconds": 20.462,
+      "engineering": {
+        "tool_calls": 6,
+        "tool_completed": 6,
+        "agent_tool_calls": 5,
+        "parser_tool_calls": 1,
+        "agent_tool_names": [
+          "extract_entities",
+          "classify_scenario",
+          "evaluate_risk_signals",
+          "domain_similarity_check",
+          "record_evidence"
+        ],
+        "state_observation_matched_invocations": 5,
+        "framework_tool_spans": 7,
+        "tool_unknown": 0,
+        "tool_failed": 0,
+        "parameter_errors": 0,
+        "offline_policy_blocks": 0,
+        "evidence_located": 73,
+        "artifact_evidence": 73,
+        "invocations_with_span": 6,
+        "trace_complete": 3,
+        "trace_total": 3,
+        "memory_revision_count": 1,
+        "checkpoint_observation_count": 6,
+        "model_http_calls": 5,
+        "model_cache_hits": 0,
+        "model_usage_records": 5,
+        "input_tokens": 26488,
+        "output_tokens": 619,
+        "usage_complete": true,
+        "actual_cost": "NOT_AVAILABLE",
+        "tool_choice_accuracy": "NOT_AVAILABLE: no official acceptable-tool labels"
+      }
+    },
+    {
+      "sample_id": "s-6d2141939597490c8b78",
+      "gold": "legitimate",
+      "prediction": "legitimate",
+      "job_status": "completed",
+      "duration_seconds": 15.863,
+      "engineering": {
+        "tool_calls": 7,
+        "tool_completed": 7,
+        "agent_tool_calls": 6,
+        "parser_tool_calls": 1,
+        "agent_tool_names": [
+          "extract_entities",
+          "classify_scenario",
+          "evaluate_risk_signals",
+          "record_evidence",
+          "compare_evidence",
+          "compare_evidence"
+        ],
+        "state_observation_matched_invocations": 6,
+        "framework_tool_spans": 7,
+        "tool_unknown": 0,
+        "tool_failed": 0,
+        "parameter_errors": 0,
+        "offline_policy_blocks": 0,
+        "evidence_located": 103,
+        "artifact_evidence": 103,
+        "invocations_with_span": 7,
+        "trace_complete": 3,
+        "trace_total": 3,
+        "memory_revision_count": 1,
+        "checkpoint_observation_count": 12,
+        "model_http_calls": 5,
+        "model_cache_hits": 0,
+        "model_usage_records": 5,
+        "input_tokens": 26699,
+        "output_tokens": 495,
+        "usage_complete": true,
+        "actual_cost": "NOT_AVAILABLE",
+        "tool_choice_accuracy": "NOT_AVAILABLE: no official acceptable-tool labels"
+      }
+    },
+    {
+      "sample_id": "s-80d742a72c7c6dc749a1",
+      "gold": "phishing",
+      "prediction": "unknown",
+      "job_status": "completed",
+      "duration_seconds": 19.3,
+      "engineering": {
+        "tool_calls": 6,
+        "tool_completed": 6,
+        "agent_tool_calls": 5,
+        "parser_tool_calls": 1,
+        "agent_tool_names": [
+          "extract_entities",
+          "classify_scenario",
+          "evaluate_risk_signals",
+          "domain_similarity_check",
+          "record_evidence"
+        ],
+        "state_observation_matched_invocations": 5,
+        "framework_tool_spans": 7,
+        "tool_unknown": 0,
+        "tool_failed": 0,
+        "parameter_errors": 0,
+        "offline_policy_blocks": 0,
+        "evidence_located": 63,
+        "artifact_evidence": 63,
+        "invocations_with_span": 6,
+        "trace_complete": 3,
+        "trace_total": 3,
+        "memory_revision_count": 1,
+        "checkpoint_observation_count": 6,
+        "model_http_calls": 5,
+        "model_cache_hits": 0,
+        "model_usage_records": 5,
+        "input_tokens": 22322,
+        "output_tokens": 584,
+        "usage_complete": true,
+        "actual_cost": "NOT_AVAILABLE",
+        "tool_choice_accuracy": "NOT_AVAILABLE: no official acceptable-tool labels"
+      }
+    },
+    {
+      "sample_id": "s-9b8dc695127d07d0c0d3",
+      "gold": "legitimate",
+      "prediction": "legitimate",
+      "job_status": "completed",
+      "duration_seconds": 12.05,
+      "engineering": {
+        "tool_calls": 5,
+        "tool_completed": 5,
+        "agent_tool_calls": 4,
+        "parser_tool_calls": 1,
+        "agent_tool_names": [
+          "extract_entities",
+          "classify_scenario",
+          "evaluate_risk_signals",
+          "build_evidence_graph"
+        ],
+        "state_observation_matched_invocations": 4,
+        "framework_tool_spans": 5,
+        "tool_unknown": 0,
+        "tool_failed": 0,
+        "parameter_errors": 0,
+        "offline_policy_blocks": 0,
+        "evidence_located": 128,
+        "artifact_evidence": 128,
+        "invocations_with_span": 5,
+        "trace_complete": 3,
+        "trace_total": 3,
+        "memory_revision_count": 1,
+        "checkpoint_observation_count": 4,
+        "model_http_calls": 3,
+        "model_cache_hits": 0,
+        "model_usage_records": 3,
+        "input_tokens": 18660,
+        "output_tokens": 348,
+        "usage_complete": true,
+        "actual_cost": "NOT_AVAILABLE",
+        "tool_choice_accuracy": "NOT_AVAILABLE: no official acceptable-tool labels"
+      }
+    },
+    {
+      "sample_id": "s-a1b6351cfd9893da14cb",
+      "gold": "phishing",
+      "prediction": "unknown",
+      "job_status": "completed",
+      "duration_seconds": 19.746,
+      "engineering": {
+        "tool_calls": 7,
+        "tool_completed": 7,
+        "agent_tool_calls": 6,
+        "parser_tool_calls": 1,
+        "agent_tool_names": [
+          "extract_entities",
+          "classify_scenario",
+          "evaluate_risk_signals",
+          "domain_similarity_check",
+          "record_evidence",
+          "compare_evidence"
+        ],
+        "state_observation_matched_invocations": 6,
+        "framework_tool_spans": 7,
+        "tool_unknown": 0,
+        "tool_failed": 0,
+        "parameter_errors": 0,
+        "offline_policy_blocks": 0,
+        "evidence_located": 121,
+        "artifact_evidence": 121,
+        "invocations_with_span": 7,
+        "trace_complete": 3,
+        "trace_total": 3,
+        "memory_revision_count": 1,
+        "checkpoint_observation_count": 11,
+        "model_http_calls": 5,
+        "model_cache_hits": 0,
+        "model_usage_records": 5,
+        "input_tokens": 23961,
+        "output_tokens": 595,
+        "usage_complete": true,
+        "actual_cost": "NOT_AVAILABLE",
+        "tool_choice_accuracy": "NOT_AVAILABLE: no official acceptable-tool labels"
+      }
+    }
+  ],
+  "raw_execution_sha256": {
+    "s-1b3ed058af276c7dd86b.json": "2638cf592079d1d39fc0fc8b276c4fd639bd49c832ce3e66631bbd2400cfba97",
+    "s-1bbedfe64327e96b8323.json": "f6f670beda6e60fc83a4446bea1145be5d6529772c30e53cf48791d3bee21958",
+    "s-1bcc19c4189a463ab1c8.json": "ed267c2b168bf22650865a8f6afebf993c9e25cb497ef5e8b8d941dfa11e1c4c",
+    "s-32754679f0fa0c695117.json": "c8dcca260b2af2df92abd1d6ed6c1e5d6b476138acca17eb68a7644fc747c506",
+    "s-379883f3c9f05ddc8b79.json": "60bbd8d4fa33d72731bdd244a1e03aab258fa2bae1bbe3acf8caba4da5582ef8",
+    "s-5442d5c04777e3e2c8f2.json": "33265661c8a25277912ca45ed9942a14b73199f01ffb28cf9900855fb08b8d4f",
+    "s-6d2141939597490c8b78.json": "d32ce1785fcd007e007208d81f3424fb4baadaefa319fd20930266e4e801bce8",
+    "s-80d742a72c7c6dc749a1.json": "72ea6a90d2c34582b2bc7c46c553b76a57c972da5ee24a2fc42fde734891cf30",
+    "s-9b8dc695127d07d0c0d3.json": "6eaf78d0f83c8113d71af25ac58b9bd5a2f9778cb7288946721c7dd729f22777",
+    "s-a1b6351cfd9893da14cb.json": "e0e80af6d5f15027933b3bdbb0b36913af60ad2908b4f5b17d568f2887eae681"
+  },
+  "raw_run_directory": ".run\\phish360\\agent-pilot-v1",
+  "next_stage": "NOT_RUN; user confirmation required; no additional model calls performed"
+}

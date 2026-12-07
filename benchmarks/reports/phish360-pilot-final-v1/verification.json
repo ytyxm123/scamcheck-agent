@@ -1,0 +1,43 @@
+{
+  "status": "PILOT_COMPLETED_STOPPED",
+  "source_code_matches_pre_experiment_hashes": true,
+  "model_samples": 10,
+  "actual_model_http_calls": 45,
+  "cached_logical_calls": 1,
+  "additional_model_calls_after_pilot": 0,
+  "pending_jobs": 0,
+  "queue_status": [
+    [
+      "chat",
+      "completed",
+      10
+    ],
+    [
+      "parse",
+      "completed",
+      20
+    ]
+  ],
+  "backend_tests": {
+    "found": 249,
+    "passed": 247,
+    "skipped": 2
+  },
+  "frontend_tests_passed": 28,
+  "typecheck_build": "passed",
+  "publishable_file_check": "passed",
+  "original_aifriends_checked": 236,
+  "original_aifriends_changed": 0,
+  "raw_output_hashes_match": true,
+  "current_report": "docs/PHISH360_AGENT_EVALUATION_REPORT.md",
+  "metrics": "benchmarks/reports/phish360-pilot-final-v1/metrics.json",
+  "limitations": [
+    "10 balanced test rows only; no statistical significance claim",
+    "No live sample URL requests",
+    "Full ZIP sha256 NOT_AVAILABLE (range extraction); full parquet+member hashes retained",
+    "Two empty raw label.txt; unchanged official Parquet Class used",
+    "OCR declared v5 but startup observed v6 medium",
+    "10 truncated answer JSON contexts, 4 citation fallbacks; results unchanged",
+    "Actual billed API amount NOT_AVAILABLE; all amounts are estimates"
+  ]
+}

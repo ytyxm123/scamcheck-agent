@@ -1,0 +1,69 @@
+{
+  "stage": 11,
+  "project": "ScamCheck",
+  "local_date": "2026-12-07",
+  "status": "completed",
+  "user_manual_paste_confirmed": true,
+  "files": [
+    "frontend/src/views/scamcheck/ScamCheckIndex.vue",
+    "frontend/src/js/scamcheck/clipboard.js",
+    "frontend/tests/clipboard.test.js",
+    "backend/web/test_clipboard_upload.py",
+    "scripts/check_clipboard_browser.py",
+    "scripts/check_clipboard_native.py"
+  ],
+  "file_sha256": {
+    "frontend/src/views/scamcheck/ScamCheckIndex.vue": "2a2cd557824cff12bef00dcfe0725f92262b91353904204e76f5785a82dd1b8c",
+    "frontend/src/js/scamcheck/clipboard.js": "e2f668dacbd3524bfbce9cb66f19d6f0872592cf58aa65dc299f82ee6d1a6eed",
+    "frontend/tests/clipboard.test.js": "21768a7c2416e6c79af241beb2e6a0eb91ebca5630db20262c7820f4715e82c7",
+    "backend/web/test_clipboard_upload.py": "4c243c1f110039d8aa5205282f2d7486e2a4b0a5ead79b8b3f187a1e4211d622",
+    "scripts/check_clipboard_browser.py": "ba3846a5c9135e4ef6024792448b3a63fcc9776a2b01f8393e1e206ab2a93c4d",
+    "scripts/check_clipboard_native.py": "4b9beb9de935a44f6b62259c5dd825fae69cdd9b6e2aa517cd7cd120eb9ab55f"
+  },
+  "implementation": {
+    "formats": [
+      "image/png",
+      "image/jpeg",
+      "image/webp"
+    ],
+    "mixed_text_paste": "native default text insertion retained",
+    "deduplication": "SHA-256 binary content; ordered queue",
+    "upload": "existing multipart attachments on the same turn endpoint",
+    "previews": "object URLs, revoked on removal/switch",
+    "upload_failure": "real HTTP 400 keeps text and attachments for retry"
+  },
+  "validation": {
+    "frontend_node_tests_passed": 28,
+    "backend_tests_found": 237,
+    "backend_passed": 235,
+    "backend_skipped": 2,
+    "typescript_and_production_build": "passed",
+    "browser_checks_passed": 27,
+    "browser_result": "D:\\备战工作\\projects\\scamcheck-agent\\.run\\phase11\\20261206T164124849239Z\\result.json",
+    "browser_live_upload": true,
+    "browser_live_paddleocr_mcp": true,
+    "browser_live_agent": true,
+    "original_aifriends_baseline_files_checked": 236,
+    "original_aifriends_changed": []
+  },
+  "browser_test_sources": {
+    "png_mixed_plain_text": "OS clipboard + trusted Ctrl+V",
+    "jpeg_webp_invalid_oversize": "browser ClipboardEvent with binary File payloads"
+  },
+  "native_app_limits": {
+    "windows_native_tool": "computer-use",
+    "paint_app_launched": true,
+    "paint_copy_paste_completed": false,
+    "reason": "Paint file dialog was not exposed as an independently targetable window; do not claim native Paint acceptance.",
+    "snipping_tool_completed": false,
+    "wechat_copy_completed": false,
+    "separate_browser_os_clipboard_test": "See the main browser result: trusted native Ctrl+V with PNG and mixed text/image."
+  },
+  "earlier_run_note": "Preserved the original failed run. The OS re-encoded PNG bytes; final test checks the actual clipboard payload hash and independently compares decoded original pixels.",
+  "synthetic_chat_cleanup": {
+    "5159eb9c-94e0-4493-956c-d91a3f35e6cd": 204,
+    "ddf1de26-5354-4086-93e4-27229ca59dc8": 204,
+    "fce350db-defe-4a33-87d3-89ff758cdcaf": 204,
+    "62492373-4359-45f3-b741-8fa2ab878c6d": 204
+  }
+}

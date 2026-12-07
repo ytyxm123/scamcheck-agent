@@ -1,0 +1,4 @@
+# Optional benchmark-only dependencies. Install under .run/phish360/packages.
+# Do not install into the original AIFriends environment.
+pyzipper==0.3.6
+# pyarrow is already present in this project's inherited application environment.

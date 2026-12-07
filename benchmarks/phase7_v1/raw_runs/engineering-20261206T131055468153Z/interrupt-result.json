@@ -1,0 +1,12 @@
+{
+  "test_id": "MEM-CRASH-TOOL",
+  "planner": "explicit deterministic test stub",
+  "real_process_killed": true,
+  "same_case": "b77b36b5-338b-4024-8603-f37981005200",
+  "restart_exit": 0,
+  "completed_tool_same_invocation": true,
+  "completed_tool_same_span": true,
+  "after_tool_count": 2,
+  "retained_evidence": true,
+  "job_status": "completed"
+}

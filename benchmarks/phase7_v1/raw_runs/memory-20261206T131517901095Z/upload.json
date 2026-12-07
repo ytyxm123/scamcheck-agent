@@ -1,0 +1,39 @@
+{
+  "job_id": "afd1c27f-4f26-47fc-92b6-b8f016cb6b37",
+  "kind": "parse",
+  "status": "completed",
+  "progress": [
+    {
+      "name": "parse_request",
+      "status": "completed",
+      "duration_ms": 161664,
+      "at": "2026-12-06T13:18:38.864468+00:00"
+    },
+    {
+      "name": "artifact_parsing",
+      "status": "completed",
+      "duration_ms": 121733,
+      "at": "2026-12-06T13:18:38.848701+00:00"
+    },
+    {
+      "name": "PaddleOCR.ocr",
+      "status": "completed",
+      "duration_ms": 111976,
+      "at": "2026-12-06T13:18:29.139505+00:00"
+    },
+    {
+      "name": "qr_payload_decode",
+      "status": "completed",
+      "duration_ms": 9506,
+      "at": "2026-12-06T13:18:38.819123+00:00"
+    }
+  ],
+  "error": "",
+  "retry_count": 0,
+  "result": {
+    "segments": 1,
+    "engine": "PaddleOCR official MCP + CPU compatibility shim / PP-OCRv5 mobile",
+    "duration_ms": 111960
+  },
+  "worker_exit": 0
+}

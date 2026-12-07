@@ -1,0 +1,7 @@
+{
+  "frontend_http": 200,
+  "login": "passed",
+  "authenticated_case_list_http": 200,
+  "original_sources_unchanged": 236,
+  "private_tokens_logged": false
+}

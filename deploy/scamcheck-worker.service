@@ -1,0 +1,30 @@
+[Unit]
+Description=ScamCheck single parsing and Agent worker
+After=network-online.target scamcheck-web.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=acs
+Group=acs
+WorkingDirectory=/home/acs/scamcheck-agent/backend
+EnvironmentFile=/home/acs/scamcheck-agent/backend/.env
+Environment=PYTHONUNBUFFERED=1
+Environment=OMP_NUM_THREADS=2
+Environment=TOKENIZERS_PARALLELISM=false
+Environment=PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK=True
+Environment=HF_HUB_OFFLINE=1
+ExecStart=/home/acs/scamcheck-agent/.venv/bin/python -u manage.py scamcheck_worker
+Restart=on-failure
+RestartSec=8
+TimeoutStopSec=300
+KillMode=control-group
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+MemoryHigh=1250M
+MemoryMax=1300M
+MemorySwapMax=2G
+
+[Install]
+WantedBy=multi-user.target
