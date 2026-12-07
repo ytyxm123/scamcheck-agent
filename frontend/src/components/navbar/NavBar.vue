@@ -2,6 +2,7 @@
 import UserMenu from '@/components/navbar/UserMenu.vue';
 import { useUserStore } from '@/stores/user.js';
 import {useRoute} from 'vue-router';
+import {PRODUCT_NAME} from '@/js/config/branding.js'
 
 const user = useUserStore();
 const route=useRoute();
@@ -12,7 +13,7 @@ const route=useRoute();
     <nav aria-label="主导航">
       <RouterLink :to="{ name: 'practice-index' }" class="site-brand">
         <span class="site-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span>ScamCheck <small>信息核验</small></span>
+        <span>{{ PRODUCT_NAME }}</span>
       </RouterLink>
       <UserMenu v-if="user.isLogin()" />
       <RouterLink v-else :to="{ name: 'login-index' }" class="site-login">登录</RouterLink>

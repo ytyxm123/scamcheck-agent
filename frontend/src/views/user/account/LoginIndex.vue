@@ -3,6 +3,7 @@ import {useUserStore} from "@/stores/user";
 import {ref} from "vue";
 import {useRoute,useRouter} from "vue-router";
 import api from "@/js/http/api.js";
+import {PRODUCT_NAME} from '@/js/config/branding.js'
 import "@/views/practice/practice.css";
 
 const user = useUserStore()
@@ -50,7 +51,7 @@ async function login() {
 <template>
   <main class="rp-login">
     <form class="rp-card rp-login-form" @submit.prevent="login">
-      <h1>登录 ScamCheck</h1>
+      <h1>登录{{ PRODUCT_NAME }}</h1>
       <p class="rp-note">保存调查材料，继续核验并查看证据报告。</p>
       <p v-if="route.query.password_changed==='1'" role="status" class="rp-note">密码已修改，请使用新密码登录。</p>
       <label for="login-username">用户名</label>

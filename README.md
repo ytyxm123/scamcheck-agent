@@ -1,10 +1,10 @@
-# ScamCheck · 多模态可疑信息核验 Agent
+# 可疑信息核验助手
 
 上传可疑短信、招聘截图或协议，和 Agent 连续对话，核对风险线索，并追溯每个判断的材料来源。
 
 **[在线演示](https://app8156.acapp.acwing.com.cn/investigations/)** · [架构设计](docs/ARCHITECTURE.md) · [部署说明](docs/CLOUD_DEPLOYMENT.md) · [公开数据集评测](docs/PHISH360_AGENT_EVALUATION_REPORT.md)
 
-![ScamCheck 聊天与证据定位演示](docs/assets/scamcheck-demo.png)
+![可疑信息核验助手：聊天与证据定位演示](docs/assets/scamcheck-demo.png)
 
 *截图使用合成招聘材料和演示账号，展示图片识别、连续追问与证据定位。在线演示需登录，体验账号可联系仓库作者获取。*
 
