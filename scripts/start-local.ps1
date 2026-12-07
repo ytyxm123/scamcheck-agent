@@ -6,6 +6,10 @@ $scamFrontend = Join-Path $scamRoot 'frontend'
 $scamRun = Join-Path $scamRoot '.run'
 New-Item -ItemType Directory -Path $scamRun -Force | Out-Null
 if (-not (Test-Path -LiteralPath $scamPython)) { throw 'Install application environment first.' }
+if (Test-Path -LiteralPath (Join-Path $scamRun 'pgvector/local-cluster.json')) {
+    & $scamPython (Join-Path $scamRoot 'deploy/local-pgvector.py') start
+    if ($LASTEXITCODE -ne 0) { throw 'Local vector database failed to start.' }
+}
 foreach ($scamPort in @(8006, 5176)) {
     $scamListener = Get-NetTCPConnection -LocalPort $scamPort -State Listen -ErrorAction SilentlyContinue
     if ($scamListener) { throw "Port $scamPort is already in use. Existing services were not stopped." }

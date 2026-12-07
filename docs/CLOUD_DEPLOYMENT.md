@@ -12,6 +12,7 @@
 - Hugging Face 权重事先下载到独立缓存，worker 设置 `HF_HUB_OFFLINE=1`，避免每次解析等待外网检查。此设置只针对本地解析模型，不禁止聊天模型 API 或安全工具网络访问。
 - 聊天、记忆模型使用现有 `qwen4-max`；生产配置与历史 Phish360 `qwen-plus` 实验分开。
 - SQLite 保存业务数据和队列；私有原件只通过鉴权后的附件接口提供，不放入 Nginx 静态根目录。
+- 当前知识向量使用独立 PostgreSQL 18 + pgvector，仅监听 127.0.0.1；使用受限应用角色连接，不开放公网数据库端口。原 SQLite 业务库和旧 LanceDB 索引保留。安装、配置、回滚见 [pgvector 迁移](PGVECTOR_MIGRATION.md)。
 
 这是适配约 1.7 GiB 可用内存、4 GiB swap 的单 worker 演示部署。文档解析会排队；本次没有进行高并发容量验证。
 

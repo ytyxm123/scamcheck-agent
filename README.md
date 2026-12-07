@@ -40,12 +40,12 @@ flowchart LR
 | 前端 | Vue 3、Pinia、Vite、SSE |
 | 后端与 Agent | Django REST Framework、LangGraph、OpenAI 兼容模型 API |
 | 材料解析 | PaddleOCR MCP、Docling，独立 Python 3.12 环境 |
-| 检索与持久化 | LanceDB、BM25 + RRF、SQLite、LangGraph SQLite Checkpoint |
+| 检索与持久化 | PostgreSQL + pgvector、BM25 + RRF、SQLite、LangGraph SQLite Checkpoint |
 | 部署 | Nginx、Gunicorn、systemd、HTTPS |
 
 ## 本地启动
 
-以下命令适用于 Windows PowerShell，需要 uv、Python 3.14 / 3.12 和符合[前端要求](frontend/package.json)的 Node.js。
+以下命令适用于 Windows PowerShell，需要 uv、Python 3.14 / 3.12、已安装 pgvector 扩展的 PostgreSQL 和符合[前端要求](frontend/package.json)的 Node.js。
 
 ```powershell
 uv venv --python 3.14 .venv
@@ -62,6 +62,7 @@ Copy-Item backend/.env.example backend/.env
 .\.venv\Scripts\python.exe backend/manage.py migrate
 .\.venv\Scripts\python.exe backend/manage.py bootstrap_admin --username admin --credentials-file .run/admin-credentials.txt
 .\.venv\Scripts\python.exe backend/manage.py initialize_scamcheck_mcp
+.\.venv\Scripts\python.exe deploy/local-pgvector.py init
 .\.venv\Scripts\python.exe backend/manage.py scamcheck_index_knowledge
 pwsh -File scripts/start-local.ps1
 ```
@@ -70,18 +71,22 @@ pwsh -File scripts/start-local.ps1
 
 ## 验证与当前范围
 
-- 后端 **282 项测试：280 通过、2 项外部模型测试跳过**；前端 **28 项通过**，类型检查和生产构建通过。
+- 后端 **299 项测试：297 通过、2 项外部模型测试跳过**，其中新增 17 项检索测试（8 项实际连接 PostgreSQL）；前端 **28 项通过**，类型检查和生产构建通过。
 - 已验证云端登录、图片粘贴上传、真实 OCR、PDF/Word 解析、连续追问、证据引用、MCP 管理与权限控制。
 - 已完成 **Phish360 的 10 条公开样本 Pilot**：5 条正确分类、5 条 unknown。完整设置、指标与失败分析见[实验报告](docs/PHISH360_AGENT_EVALUATION_REPORT.md)，不是完整数据集成绩。
 
 系统提供有证据的风险提示。域名或证书正常不能证明业务可信；材料不足时保留未知。当前知识库是少量有官方来源的摘要，尚未验证大规模知识覆盖与高并发容量。演示案例属于合成测试材料。
 
 ```powershell
-.\.venv\Scripts\python.exe backend/manage.py test --noinput
+Push-Location backend
+..\.venv\Scripts\python.exe manage.py test --noinput
+Pop-Location
 node --test frontend/tests/*.test.js
 npm.cmd run build --prefix frontend
 ```
 
 更多资料：[MCP 管理](docs/MCP_REGISTRY_FIX.md) · [记忆设计](docs/MEMORY_DESIGN.md) · [Trace/Span](docs/TRACE_SPAN_DESIGN.md) · [依赖与数据许可](docs/REFERENCE_ANALYSIS.md)。
+
+当前防范知识向量存入独立 PostgreSQL 数据库，使用精确余弦检索，与 BM25 通过 RRF 融合；业务账号、会话、记忆和工作流检查点仍使用 SQLite。知识库目前仅 3 条，未启用 HNSW，未宣称检索性能或模型效果提升。迁移与回滚见 [pgvector 说明](docs/PGVECTOR_MIGRATION.md)。保留的历史兼容模块仍可能使用 LanceDB；历史评测结果保持原样。
 
 模型密钥、账号凭据、用户数据库、私有材料和模型权重不随仓库发布；公开数据集的原始文件请按官方许可获取。

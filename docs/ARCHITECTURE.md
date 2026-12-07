@@ -14,4 +14,6 @@ LangGraph：load → plan → execute → plan；finish → report → persist�
 
 报告采用确定性风险信号与Case内有效证据ID校验，区分“材料中出现某要求”与“真实行为已证实”。DNS、证书、RDAP不构成安全认证。无风险信号时为unknown，不自动low。保留来源、图片框、段落/PDF页码；官方知识摘要作为背景来源，不当作对特定人的定性。
 
-Trace沿用原表/Recorder，新加Span ID、parent和metadata。调查与文件解析有实际Trace，普通用户看自己任务进度，完整后台仅管理员可见。生产云部署、横向扩容和公网访问未在本轮执行。
+Trace沿用原表/Recorder，新加Span ID、parent和metadata。调查与文件解析有实际Trace，普通用户看自己任务进度，完整后台仅管理员可见。当前已部署 Nginx + Gunicorn + systemd + HTTPS；没有进行横向扩容或高并发容量验证。
+
+当前防范知识检索使用独立 PostgreSQL + pgvector：text-embedding-v4 生成 1024 维向量，SQL `<=>` 精确余弦排序，与 BM25 通过 RRF 融合。集合元数据记录模型、维度、语料 SHA256 和文档数量，写入与替换在同一事务完成；查询验证版本，不匹配或数据库不可用时明确降级 BM25。当前 3 条官方来源摘要，无 HNSW 或已部署的学习式 reranker。账号、聊天、会话记忆和 checkpoint 保留 SQLite；兼容模块和历史实验中的 LanceDB 引用不代表当前聊天 RAG 后端。
