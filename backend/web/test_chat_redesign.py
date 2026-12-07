@@ -61,7 +61,7 @@ class ChatRedesignTests(TestCase):
     def test_valid_reference_preserved_unknown_reference_removed(self):
         e=Evidence.objects.create(case=self.case,content='要求先交培训费',evidence_type='text',extraction_method='test');unknown=uuid.uuid4()
         self.models(f'存在收费要求[证据:{e.id}]。无效引用[证据:{unknown}]')
-        r=self.submit();j=InvestigationJob.objects.get(pk=r.data['job']['job_id']);ChatInvestigation(j).run();j.response_message.refresh_from_db()
+        r=self.submit('分析收费要求');j=InvestigationJob.objects.get(pk=r.data['job']['job_id']);ChatInvestigation(j).run();j.response_message.refresh_from_db()
         self.assertEqual(j.response_message.metadata['evidence_ids'],[str(e.id)]);self.assertNotIn(str(unknown),j.response_message.content)
     def test_pending_cancel_preserves_files_and_partial(self):
         r=self.submit();j=InvestigationJob.objects.get(pk=r.data['job']['job_id']);self.assertEqual(self.client.post(f'/api/scamcheck/jobs/{j.id}/cancel/').status_code,200);j.refresh_from_db();self.assertEqual(j.status,'cancelled');j.response_message.refresh_from_db();self.assertEqual(j.response_message.status,'stopped')
@@ -91,3 +91,57 @@ class ChatRedesignTests(TestCase):
         self.models('该公司已确认诈骗。');r=self.submit('对方要求先交培训费3000元，帮我核验')
         j=InvestigationJob.objects.get(pk=r.data['job']['job_id']);ChatInvestigation(j).run();j.response_message.refresh_from_db()
         self.assertNotIn('已确认诈骗',j.response_message.content);self.assertTrue(j.response_message.metadata['evidence_ids'])
+
+    def prior_file(self):
+        a=Artifact.objects.create(case=self.case,original_filename='old-offer.png',file_hash='prior',artifact_type='image',extraction_status='completed')
+        return Evidence.objects.create(case=self.case,artifact=a,content='历史材料要求先交培训费3000元',evidence_type='text',extraction_method='test')
+
+    def test_coding_question_after_file_is_not_replaced_by_old_excerpts(self):
+        self.prior_file();p,a=self.models('可以帮你编写示例代码。你想用什么语言，实现什么功能？')
+        r=self.submit('帮我写代码，可以吗？');j=InvestigationJob.objects.get(pk=r.data['job']['job_id'])
+        ChatInvestigation(j).run();j.response_message.refresh_from_db()
+        self.assertIn('什么语言',j.response_message.content);self.assertNotIn('3000',j.response_message.content)
+        self.assertFalse(j.response_message.metadata.get('grounding_fallback'));self.assertEqual(j.response_message.metadata['evidence_ids'],[])
+        self.assertFalse(j.tool_invocations.exists());p.return_value.invoke.assert_not_called()
+        context=json.loads(a.return_value.stream.call_args.args[0][1].content)
+        self.assertEqual(context['response_scope'],'conversation');self.assertEqual(context['evidence'],[])
+
+    def test_greeting_after_file_does_not_require_old_material_citation(self):
+        self.prior_file();self.models('不客气，需要时继续问我就好。')
+        r=self.submit('谢谢！');j=InvestigationJob.objects.get(pk=r.data['job']['job_id']);ChatInvestigation(j).run();j.response_message.refresh_from_db()
+        self.assertEqual(j.response_message.content,'不客气，需要时继续问我就好。')
+        self.assertFalse(j.response_message.metadata.get('grounding_fallback'))
+
+    def test_planner_can_recognize_unrelated_new_task(self):
+        self.prior_file();p,a=self.models('可以，先告诉我你明天有几小时空闲。')
+        p.return_value.invoke.return_value={'messages':[AIMessage(content='{"finish":true,"answer_scope":"conversation"}')]}
+        r=self.submit('帮我安排一下明天的学习时间');j=InvestigationJob.objects.get(pk=r.data['job']['job_id']);ChatInvestigation(j).run();j.response_message.refresh_from_db()
+        self.assertIn('几小时',j.response_message.content);self.assertFalse(j.response_message.metadata.get('grounding_fallback'))
+
+    def test_material_followup_cannot_bypass_grounding_with_planner_scope(self):
+        e=self.prior_file();p,a=self.models('该机构已被证实诈骗。')
+        p.return_value.invoke.return_value={'messages':[AIMessage(content='{"finish":true,"answer_scope":"conversation"}')]}
+        r=self.submit('有风险吗？');j=InvestigationJob.objects.get(pk=r.data['job']['job_id']);ChatInvestigation(j).run();j.response_message.refresh_from_db()
+        self.assertNotIn('已被证实诈骗',j.response_message.content);self.assertIn(str(e.id),j.response_message.content)
+        self.assertTrue(j.response_message.metadata['grounding_fallback'])
+
+    def test_new_file_keeps_material_scope_even_for_coding_request(self):
+        e=self.prior_file();self.models('随便的无依据答复')
+        r=self.submit('帮我写代码，可以吗？',artifact_ids=json.dumps([str(e.artifact_id)]))
+        j=InvestigationJob.objects.get(pk=r.data['job']['job_id']);agent=ChatInvestigation(j)
+        self.assertEqual(agent.response_scope({'decision':{'answer_scope':'conversation'}}),'material')
+
+    def test_conversation_model_failure_does_not_dump_old_material(self):
+        self.prior_file();p,a=self.models();a.return_value.stream.side_effect=TimeoutError('offline')
+        r=self.submit('帮我写代码，可以吗？');j=InvestigationJob.objects.get(pk=r.data['job']['job_id']);ChatInvestigation(j).run();j.response_message.refresh_from_db()
+        self.assertTrue(j.response_message.metadata['degraded']);self.assertNotIn('3000',j.response_message.content)
+        self.assertFalse(j.response_message.metadata.get('grounding_fallback'))
+
+    def test_grounded_fallback_excludes_chitchat_and_repeated_filenames(self):
+        e=self.prior_file()
+        for text in ['你好','看看这个']:
+            Evidence.objects.create(case=self.case,content=text,evidence_type='user_statement',extraction_method='direct_text')
+        r=self.submit('有风险吗？');j=InvestigationJob.objects.get(pk=r.data['job']['job_id']);agent=ChatInvestigation(j)
+        text=agent.grounded_fallback(agent.context({}))
+        self.assertIn(str(e.id),text);self.assertNotIn('你好',text);self.assertNotIn('看看这个',text)
+        self.assertNotIn('old-offer.png',text);self.assertNotIn('网址的基础记录',text)

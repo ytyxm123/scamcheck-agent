@@ -100,7 +100,8 @@ class Phish360TraceUsageTests(TestCase):
             user=User.objects.create_user('trace-usage-unit')
             case=InvestigationCase.objects.create(owner=user)
             client=APIClient();client.force_authenticate(user)
-            r=client.post(f'/api/scamcheck/cases/{case.id}/turns/',{'message':'你好','request_id':str(uuid.uuid4())})
+            # A task needing planning; greetings now correctly bypass the planner.
+            r=client.post(f'/api/scamcheck/cases/{case.id}/turns/',{'message':'请核验材料中的收费要求','request_id':str(uuid.uuid4())})
             job=InvestigationJob.objects.get(pk=r.data['job']['job_id'])
             with patch('web.scamcheck.agent.MemoryGraph.create_app') as plan,patch('web.scamcheck.chat.answer_model') as answer:
                 plan.return_value.invoke.return_value={'messages':[AIMessage(content='{"finish":true}',usage_metadata={'input_tokens':31,'output_tokens':7,'total_tokens':38})]}

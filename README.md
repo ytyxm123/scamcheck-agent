@@ -71,7 +71,7 @@ pwsh -File scripts/start-local.ps1
 
 ## 验证与当前范围
 
-- 后端 **299 项测试：297 通过、2 项外部模型测试跳过**，其中新增 17 项检索测试（8 项实际连接 PostgreSQL）；前端 **28 项通过**，类型检查和生产构建通过。
+- 后端 **306 项测试：304 通过、2 项外部模型测试跳过**（含 8 项实际连接 PostgreSQL）；前端 **33 项通过**，类型检查和生产构建通过。
 - 已验证云端登录、图片粘贴上传、真实 OCR、PDF/Word 解析、连续追问、证据引用、MCP 管理与权限控制。
 - 已完成 **Phish360 的 10 条公开样本 Pilot**：5 条正确分类、5 条 unknown。完整设置、指标与失败分析见[实验报告](docs/PHISH360_AGENT_EVALUATION_REPORT.md)，不是完整数据集成绩。
 
@@ -86,6 +86,8 @@ npm.cmd run build --prefix frontend
 ```
 
 更多资料：[MCP 管理](docs/MCP_REGISTRY_FIX.md) · [记忆设计](docs/MEMORY_DESIGN.md) · [Trace/Span](docs/TRACE_SPAN_DESIGN.md) · [依赖与数据许可](docs/REFERENCE_ANALYSIS.md)。
+
+聊天会按本轮需求区分材料核验与普通对话；引用使用可点击的短编号，完整来源可展开查看。详情面板保留文件和分组证据，支持搜索与更正历史，管理员执行记录单独提供入口。修改原因和验证见 [聊天衔接与证据展示](docs/CHAT_CONTINUITY_AND_EVIDENCE.md)。
 
 当前防范知识向量存入独立 PostgreSQL 数据库，使用精确余弦检索，与 BM25 通过 RRF 融合；业务账号、会话、记忆和工作流检查点仍使用 SQLite。知识库目前仅 3 条，未启用 HNSW，未宣称检索性能或模型效果提升。迁移与回滚见 [pgvector 说明](docs/PGVECTOR_MIGRATION.md)。保留的历史兼容模块仍可能使用 LanceDB；历史评测结果保持原样。
 

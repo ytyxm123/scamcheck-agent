@@ -5,7 +5,7 @@ import hashlib
 import json
 import os
 import time
-from typing import TypedDict
+from typing import TypedDict, Literal
 from django.db import transaction
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import interrupt, Command
@@ -39,6 +39,7 @@ class Decision(BaseModel):
     needs_input:bool=False
     questions:list[str]=Field(default_factory=list,max_length=3)
     finish:bool=False
+    answer_scope:Literal['auto','material','conversation']='auto'
 
 
 class State(TypedDict,total=False):
