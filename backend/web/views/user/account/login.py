@@ -11,7 +11,7 @@ class LoginView(APIView):
     def post(self, request, *args, **kwargs):
         try:
             username = request.data['username'].strip()
-            password = request.data['password'].strip()
+            password = request.data['password']
             if not username or not password:
                 return Response(
                     {'result': '用户名或密码不能为空'})

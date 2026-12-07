@@ -190,6 +190,9 @@ SIMPLE_JWT = {
     'BLACKLIST_AFTER_ROTATION': True,
 
     'AUTH_HEADER_TYPES': ('Bearer',),
+    # Access tokens carry a fingerprint of the current password hash. Changing
+    # the password invalidates previously issued tokens on their next request.
+    'CHECK_REVOKE_TOKEN': True,
 }
 
 # 配置跨域

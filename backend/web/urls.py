@@ -30,6 +30,7 @@ from web.views.practice.discussion import PracticeDiscussionView
 from web.views.practice.views import PracticeAttemptView, PracticeQuestionsView, PracticeStatsView
 from web.views.user.account.get_user_info import GetUserInfoView
 from web.views.user.account.login import LoginView
+from web.views.user.account.change_password import ChangePasswordView
 from web.views.user.account.logout import LogoutView
 from web.views.user.account.refresh_token import RefreshToken
 from web.views.user.account.register import RegisterView
@@ -38,6 +39,7 @@ from web.views.user.profile.update import UpdateProfileView
 urlpatterns = [
 
     path('api/user/login/', LoginView.as_view()),
+    path('api/user/password/change/', ChangePasswordView.as_view()),
     path('api/user/logout/', LogoutView.as_view()),
     path('api/user/register/', RegisterView.as_view()),
     path('api/user/refresh/', RefreshToken.as_view()),

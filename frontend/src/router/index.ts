@@ -26,6 +26,13 @@ const router = createRouter({
     { path: '/login/', component: LoginIndex, name: 'login-index' },
     { path: '/register/', component: RegisterIndex, name: 'register-index' },
     {
+      path: '/account/password/',
+      // @ts-ignore -- JavaScript-only account component.
+      component: () => import('@/views/user/account/ChangePassword.vue'),
+      name: 'change-password',
+      meta: {needLogin: true},
+    },
+    {
       path: '/profile/',
       component: ProfileIndex,
       name: 'profile-index',
