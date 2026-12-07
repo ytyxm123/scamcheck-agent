@@ -85,7 +85,7 @@ onMounted(async () => {
     <div class="flex items-center justify-between mb-6">
       <h1 class="text-2xl font-bold">链路追踪</h1>
       <div class="flex items-center gap-2">
-        <RouterLink :to="{name:'practice-index'}" class="btn btn-sm btn-ghost">调查工作台</RouterLink>
+        <RouterLink :to="{name:'practice-index'}" class="btn btn-sm btn-ghost">返回聊天</RouterLink>
         <div class="join">
           <button class="join-item btn btn-sm" :class="days===7?'btn-primary':''" @click="switchDays(7)">近7天</button>
           <button class="join-item btn btn-sm" :class="days===30?'btn-primary':''" @click="switchDays(30)">近30天</button>
@@ -148,7 +148,7 @@ onMounted(async () => {
         <tr v-for="trace in traces" :key="trace.trace_id" class="hover cursor-pointer" @click="openDetail(trace.trace_id)">
           <td class="whitespace-nowrap text-xs">{{ trace.started_at }}</td>
           <td>{{ trace.username }}</td>
-          <td>{{ trace.character }}</td>
+          <td>{{ trace.scene_label || trace.character || '其他任务' }}</td>
           <td class="max-w-48 truncate">{{ trace.input }}</td>
           <td>
             <span class="badge badge-sm"

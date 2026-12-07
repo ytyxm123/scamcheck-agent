@@ -93,7 +93,7 @@ onMounted(async () => {
         </div>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
           <div><span class="text-gray-500">用户：</span>{{ trace.username }}</div>
-          <div><span class="text-gray-500">场景：</span>{{ trace.character }}</div>
+          <div><span class="text-gray-500">场景：</span>{{ trace.scene_label || trace.character || '其他任务' }}</div>
           <div><span class="text-gray-500">模型：</span>{{ trace.model || '-' }}</div>
           <div><span class="text-gray-500">总耗时：</span>{{ formatDuration(trace.duration_ms) }}</div>
           <div><span class="text-gray-500">输入 Token：</span>{{ trace.input_tokens }}</div>

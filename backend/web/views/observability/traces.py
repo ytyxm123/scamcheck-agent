@@ -1,16 +1,39 @@
 from datetime import timedelta
 
-from django.db.models import Avg, Sum
+from django.db.models import Avg, Sum, OuterRef, Subquery
 from django.utils.timezone import localtime, now
 from rest_framework.permissions import IsAdminUser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from web.models.observability import Trace
+from web.models.scamcheck import InvestigationJob
 
 
 def _fmt_time(value):
     return localtime(value).strftime('%Y-%m-%d %H:%M:%S') if value else ''
+
+
+def _traces_with_scene():
+    # Join the authoritative job type in one query; UUID is not a Trace FK.
+    jobs=InvestigationJob.objects.filter(
+        trace_id=OuterRef('trace_id'),case__owner_id=OuterRef('user__user_id'))
+    return Trace.objects.annotate(investigation_kind=Subquery(
+        jobs.order_by('created_at','id').values('kind')[:1]))
+
+
+def _trace_scene(trace):
+    kind=getattr(trace,'investigation_kind',None)
+    if kind=='parse':return 'material_parsing','材料解析'
+    if kind in ['chat','investigate']:return 'information_check','信息核验'
+    if trace.friend_id:return 'character_chat',trace.friend.character.name
+    if trace.practice_attempt_id:return 'practice','错题复盘'
+    # Historical records can outlive their Case/Job. Preserve raw records and
+    # recognize the old system-generated prefixes without rewriting input.
+    if trace.input.startswith('Parse artifact='):return 'material_parsing','材料解析'
+    if trace.input.startswith(('信息核验 case=','ScamCheck case=')):
+        return 'information_check','信息核验'
+    return 'other','其他任务'
 
 
 class TraceStatsView(APIView):
@@ -48,10 +71,12 @@ class TraceStatsView(APIView):
 
 
 def _serialize_trace(trace):
+    scene,label=_trace_scene(trace)
     return {
         'trace_id': str(trace.trace_id),
         'username': trace.user.user.username,
-        'character': trace.friend.character.name if trace.friend_id else ('ScamCheck' if trace.input.startswith(('ScamCheck','Parse artifact=')) else '错题复盘'),
+        'scene':scene,'scene_label':label,
+        'character':label,  # Compatibility with older clients.
         'input': trace.input[:100],
         'status': trace.status,
         'model': trace.model,
@@ -69,7 +94,7 @@ class TraceListView(APIView):
         days = min(max(int(request.GET.get('days', 7)), 1), 90)
         offset = int(request.GET.get('items_count', 0))
         page_size = 20
-        qs = Trace.objects.filter(started_at__gte=now() - timedelta(days=days))
+        qs = _traces_with_scene().filter(started_at__gte=now() - timedelta(days=days))
         if request.GET.get('scope') == 'practice':
             qs = qs.filter(practice_attempt__isnull=False)
         status = request.GET.get('status')
@@ -96,7 +121,7 @@ class TraceDetailView(APIView):
     permission_classes = [IsAdminUser]
 
     def get(self, request, trace_id):
-        trace = Trace.objects.select_related(
+        trace = _traces_with_scene().select_related(
             'user__user', 'friend__character'
         ).filter(trace_id=trace_id).first()
         if trace is None:
@@ -125,12 +150,13 @@ class TraceDetailView(APIView):
             }
             for span in trace.spans.all()
         ]
+        scene,label=_trace_scene(trace)
         return Response({
             'result': 'success',
             'trace': {
                 'trace_id': str(trace.trace_id),
                 'username': trace.user.user.username,
-                'character': trace.friend.character.name if trace.friend_id else ('ScamCheck' if trace.input.startswith(('ScamCheck','Parse artifact=')) else '错题复盘'),
+                'scene':scene,'scene_label':label,'character':label,
                 'input': trace.input,
                 'output': trace.output,
                 'status': trace.status,
