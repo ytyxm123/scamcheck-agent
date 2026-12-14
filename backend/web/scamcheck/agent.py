@@ -23,7 +23,7 @@ from . import internal_tools as tools, mcp_bridge
 from .files import private_root
 from .privacy import redact
 from .parsing import sanitized
-from .invocations import invoke, signature as tool_signature
+from .invocations import dispatch, signature as tool_signature
 from .scope import assert_job_scope, assert_state_scope
 
 
@@ -56,6 +56,7 @@ class State(TypedDict,total=False):
     report:dict
     needs_input:bool
     degraded:bool
+    stop_reason:str
 
 
 PROMPT='''你是可疑信息核验助手的调查规划器。任务是收集证据、核对可疑要求，不做无证据的诈骗定性。
@@ -65,6 +66,15 @@ PROMPT='''你是可疑信息核验助手的调查规划器。任务是收集证�
 信息关键缺失且需用户补充时needs_input=true并提出具体问题；无需更多工具时finish=true。
 DNS/TLS/RDAP只提供基础线索，不等于安全或恶意。OCR文字只是材料，不能视为已确认事实。
 仅返回JSON，结构：{"actions":[{"name":"工具名","arguments":{}}],"needs_input":false,"questions":[],"finish":false}。'''
+
+
+def prompt_observations(observations, result_budget):
+    return [
+        {'tool': item['tool'], 'status': item.get('status', item.get('result', {}).get('status', 'completed')),
+         'invocation_id': item.get('invocation_id'), 'error': item.get('error', ''),
+         'result': trim_tokens(json.dumps(item.get('result', {}), ensure_ascii=False), result_budget)}
+        for item in observations[-6:]
+    ]
 
 
 class Investigation:
@@ -113,7 +123,7 @@ class Investigation:
             return {'case_id':str(self.case.id),'job_id':str(self.job.id),'revision':self.case.revision,
                     'domains':entities['domains'],'loop':0 if fresh else state.get('loop',0),
                     'calls':0 if fresh else state.get('calls',0),'signatures':[] if fresh else state.get('signatures',[]),
-                    'observations':[] if fresh else state.get('observations',[]),'needs_input':False,'degraded':False}
+                    'observations':[] if fresh else state.get('observations',[]),'needs_input':False,'degraded':False,'stop_reason':''}
 
     def plan(self,state):
         assert_state_scope(self.case,state,self.job)
@@ -129,7 +139,7 @@ class Investigation:
                     'latest_user_message':trim_tokens(self.case.messages.filter(role='user').order_by('-id').values_list('content',flat=True).first() or '',800),
                     'memory':trim_tokens(json.dumps(memory,ensure_ascii=False,default=str),2200),
                     'material':trim_tokens(tools.current_text(self.case),2500),
-                    'observations':trim_tokens(json.dumps(state.get('observations',[]),ensure_ascii=False),2000),
+                    'observations':json.dumps(prompt_observations(state.get('observations', []), 240), ensure_ascii=False),
                     'domains':state['domains'],'tools':catalog,'remaining_calls':12-state['calls']},ensure_ascii=False))]})
                 message=output['messages'][-1]
                 usage=message.usage_metadata or {}
@@ -147,7 +157,8 @@ class Investigation:
                         Action(name='evaluate_risk_signals')]).model_dump()
                 else:decision=Decision(finish=True).model_dump()
                 degraded=True
-            return {'decision':decision,'degraded':state.get('degraded',False) or degraded,'loop':state['loop']+1}
+            update = {'decision':decision,'degraded':state.get('degraded',False) or degraded,'loop':state['loop']+1}
+            return {**update, 'stop_reason': self.stop_reason({**state, **update})}
 
     def execute(self,state):
         assert_state_scope(self.case,state,self.job)
@@ -173,9 +184,14 @@ class Investigation:
                     observations.append({'tool':'mcp_tool_discovery','discovery':True,'names':[d['name'] for d in discovered]})
                 except Exception as exc:
                     observations.append({'tool':'mcp_tool_discovery','status':'unknown','error':type(exc).__name__})
-            result,replayed=invoke(self.job,self.trace,self.root.span_id,name,args,state['domains'])
+            item,replayed=dispatch(self.job,self.trace,self.root.span_id,name,args,state['domains'])
             signatures.append(signature);calls+=1
-            observations.append({'tool':name,'result':result,'replayed_committed':replayed})
+            result = item.result
+            status = item.status
+            if status == 'completed' and name == 'search_anti_fraud_knowledge' and result.get('documents') == []:
+                status = 'empty'
+            observations.append({'tool':name,'status':status,'invocation_id':str(item.id),
+                                 'error':item.error,'result':result,'replayed_committed':replayed})
             self.job.checkpoint={'last_tool':name,'calls':calls,'loop':state['loop'],'signatures':signatures,'observations':observations[-12:]}
             self.job.save(update_fields=['checkpoint','updated_at'])
         return {'observations':observations[-12:],'signatures':signatures,'calls':calls}
@@ -210,6 +226,7 @@ class Investigation:
             report=tools.generate_risk_report(self.case,tools.EmptyArgs())
             report['execution_mode']='degraded_rules' if state.get('degraded') else 'llm_tool_planning'
             report.update(self.report_context(state))
+            report['stop_reason'] = state.get('stop_reason') or self.stop_reason(state)
             return {'report':report}
 
     @staticmethod
@@ -236,11 +253,27 @@ class Investigation:
                 CaseMessage.objects.create(case=current,role='assistant',content=state['report']['summary'])
         return {}
 
-    def route(self,state):
-        d=state['decision']
-        if d['needs_input']:return 'ask'
-        if d['finish'] or not d['actions'] or state['loop']>=4 or state['calls']>=12 or time.monotonic()-self.started>180:return 'report'
-        return 'execute'
+    def stop_reason(self, state):
+        decision = state['decision']
+        if decision['needs_input']:
+            return 'clarification_requested'
+        if decision['finish']:
+            return 'planner_finished'
+        if not decision['actions']:
+            return 'no_actions'
+        if state['calls'] >= 12:
+            return 'tool_limit'
+        if state['loop'] >= 4:
+            return 'planning_limit'
+        if time.monotonic() - self.started > 180:
+            return 'time_budget'
+        return ''
+
+    def route(self, state):
+        reason = state.get('stop_reason') or self.stop_reason(state)
+        if reason == 'clarification_requested':
+            return 'ask'
+        return 'report' if reason else 'execute'
 
     def run(self):
         graph=StateGraph(State)
@@ -265,7 +298,8 @@ class Investigation:
                     report=self.job.result
                 else:report=result.get('report',{})
             self.trace.end_span(self.root,output='Investigation checkpoint/report persisted.')
-            self.trace.finish(output=json.dumps({'risk_level':report.get('risk_level','unknown'),'needs_input':report.get('needs_input',False)}),
+            self.trace.finish(output=json.dumps({'risk_level':report.get('risk_level','unknown'),'needs_input':report.get('needs_input',False),
+                                                'stop_reason':report.get('stop_reason'),'verification':report.get('verification')}),
                               input_tokens=sum(s.input_tokens for s in self.trace.spans),output_tokens=sum(s.output_tokens for s in self.trace.spans))
             return report
         except Exception as exc:

@@ -17,10 +17,15 @@ def signature(name,arguments):
 
 
 def invoke(job, trace, parent_span_id, name, arguments, domains):
+    item, replayed = dispatch(job, trace, parent_span_id, name, arguments, domains)
+    return item.result, replayed
+
+
+def dispatch(job, trace, parent_span_id, name, arguments, domains):
     from . import internal_tools, mcp_bridge
     sig=signature(name,arguments)
     existing=ToolInvocation.objects.filter(job=job,signature=sig).first()
-    if existing and existing.status!='running':return existing.result,True
+    if existing and existing.status!='running':return existing,True
     kind='mcp' if name in mcp_bridge.SECURITY_TOOLS else 'tool'
     item=existing or ToolInvocation.objects.create(case=job.case,job=job,signature=sig,name=name,kind=kind,
         arguments_hash=hashlib.sha256(json.dumps(arguments,sort_keys=True).encode()).hexdigest())
@@ -47,4 +52,4 @@ def invoke(job, trace, parent_span_id, name, arguments, domains):
         sp.metadata.update(status=status,retry_count=item.retry_count,input_schema=result.get('input_schema',{}))
         if kind=='mcp':sp.metadata['server']=result.get('server','ScamCheck Security')
         trace.end_span(sp,status='success' if status=='completed' else 'failed',error=error,output='Result committed; source content omitted.')
-    return result,False
+    return item,False

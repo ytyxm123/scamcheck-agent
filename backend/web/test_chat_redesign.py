@@ -145,3 +145,87 @@ class ChatRedesignTests(TestCase):
         text=agent.grounded_fallback(agent.context({}))
         self.assertIn(str(e.id),text);self.assertNotIn('你好',text);self.assertNotIn('看看这个',text)
         self.assertNotIn('old-offer.png',text);self.assertNotIn('网址的基础记录',text)
+
+    def test_unreadable_attachment_requests_material_without_using_old_evidence(self):
+        self.prior_file()
+        failed = Artifact.objects.create(case=self.case, original_filename='unreadable.png',
+                                         file_hash='new', artifact_type='image', extraction_status='failed')
+        planner, answer = self.models('旧材料内容不应进入回答。')
+        turn = self.submit('看看新截图有没有风险', artifact_ids=json.dumps([str(failed.id)]))
+        job = InvestigationJob.objects.get(pk=turn.data['job']['job_id'])
+        run_one()
+        job.refresh_from_db()
+        self.assertEqual(job.status, 'completed')
+        self.assertEqual(job.result['stop_reason'], 'no_attachment_evidence')
+        self.assertEqual(job.result['verification']['status'], 'partial')
+        self.assertIn('missing_evidence', job.result['verification']['gaps'])
+        self.assertTrue(job.result['needs_input'])
+        self.assertIn('更清晰', job.response_message.content)
+        self.assertNotIn('3000元', job.response_message.content)
+        planner.return_value.invoke.assert_not_called()
+        answer.return_value.stream.assert_not_called()
+
+    def test_new_attachment_stays_citable_after_many_old_segments(self):
+        from web.scamcheck.chat import fit_answer_context
+        from web.views.friend.message.memory.retrieval import token_count
+
+        history = self.prior_file().artifact
+        Evidence.objects.bulk_create([
+            Evidence(case=self.case, artifact=history, content=f'历史资料{i}：' + '过期的材料' * 120)
+            for i in range(205)
+        ])
+        new = Artifact.objects.create(case=self.case, original_filename='new.png', file_hash='new',
+                                      artifact_type='image', extraction_status='completed')
+        evidence = Evidence.objects.create(case=self.case, artifact=new, content='新材料所写金额为700元。')
+        turn = self.submit('核验新图片', artifact_ids=json.dumps([str(new.id)]))
+        job = InvestigationJob.objects.get(pk=turn.data['job']['job_id'])
+        context, prompt = fit_answer_context(ChatInvestigation(job).context({}))
+        self.assertEqual(context['evidence'][0]['evidence_id'], str(evidence.id))
+        self.assertEqual(json.loads(prompt), context)
+        self.assertLessEqual(token_count(prompt), 6500)
+
+    def test_old_citation_alone_cannot_ground_a_new_attachment(self):
+        old = self.prior_file()
+        new = Artifact.objects.create(case=self.case, original_filename='new.png', file_hash='new',
+                                      artifact_type='image', extraction_status='completed')
+        evidence = Evidence.objects.create(case=self.case, artifact=new, content='新材料所写金额为700元。')
+        self.models(f'新截图要求交3000元。[证据:{old.id}]')
+        turn = self.submit('核验新图片', artifact_ids=json.dumps([str(new.id)]))
+        job = InvestigationJob.objects.get(pk=turn.data['job']['job_id'])
+        run_one()
+        job.refresh_from_db()
+        self.assertEqual(job.response_message.metadata['evidence_ids'], [str(evidence.id)])
+        self.assertNotIn('3000元', job.response_message.content)
+        self.assertIn('evidence_fallback', job.result['verification']['gaps'])
+
+    def test_committed_empty_and_failed_tool_results_keep_distinct_statuses(self):
+        planner, _ = self.models('目前没有足够依据。')
+        actions = [
+            {'name': 'search_anti_fraud_knowledge', 'arguments': {'query': '退款'}},
+            {'name': 'search_anti_fraud_knowledge', 'arguments': {'query': '培训费'}},
+        ]
+        planner.return_value.invoke.side_effect = [
+            {'messages': [AIMessage(content=json.dumps({'actions': actions}))]},
+            {'messages': [AIMessage(content='{"finish":true}') ]},
+        ]
+        turn = self.submit('帮我查防范知识，分析培训费风险')
+        job = InvestigationJob.objects.get(pk=turn.data['job']['job_id'])
+        with patch('web.scamcheck.internal_tools.rag.search', side_effect=[{'documents': []}, TimeoutError()]):
+            run_one()
+        job.refresh_from_db()
+        payload = json.loads(planner.return_value.invoke.call_args.args[0]['messages'][-1].content)
+        observed = json.loads(payload['observations'])
+        self.assertEqual([o['status'] for o in observed], ['empty', 'failed'])
+        self.assertEqual(observed[1]['error'], 'TimeoutError')
+        self.assertEqual({o['invocation_id'] for o in observed}, {str(i.id) for i in job.tool_invocations.all()})
+        self.assertIn('tool_result_incomplete', job.result['verification']['gaps'])
+
+    def test_unrelated_turn_preserves_investigation_state(self):
+        self.case.state = {'summary': '材料提到培训费', 'pending_questions': ['是否已付款？']}
+        self.case.save(update_fields=['state'])
+        self.models('可以帮你写代码。')
+        self.submit('帮我写代码，可以吗？')
+        run_one()
+        self.case.refresh_from_db()
+        self.assertEqual(self.case.state['summary'], '材料提到培训费')
+        self.assertEqual(self.case.state['pending_questions'], ['是否已付款？'])

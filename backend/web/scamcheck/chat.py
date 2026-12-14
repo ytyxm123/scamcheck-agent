@@ -6,8 +6,8 @@ from langchain_core.messages import SystemMessage,HumanMessage
 from langgraph.types import interrupt
 from web.models.scamcheck import InvestigationCase,CaseMemoryRevision
 from web.views.friend.message.memory.config import setting
-from web.views.friend.message.memory.retrieval import trim_tokens
-from .agent import Investigation,PROMPT,Decision
+from web.views.friend.message.memory.retrieval import token_count, trim_tokens
+from .agent import Investigation,PROMPT,Decision,prompt_observations
 from . import internal_tools as tools
 from .control import check_cancel,GenerationCancelled
 from .privacy import redact
@@ -24,6 +24,7 @@ response_scope=material才需要核对材料并引用。优先回答最新问题
 不同聊天不共享姓名、偏好、材料或任务。只回答本轮问题，不主动续写无关旧任务；同一聊天内用户明确更正的信息以最新表述为准，不将冲突值混用。
 this_turn_files是本轮附件清单，status=completed且segments>0就是已收到并解析，必须结合对应evidence回答，不能要求用户再传相同材料。电话号码前缀、姓名相似不能推断虚拟运营商或证明诈骗。不要做未给依据的法律认定。
 涉及材料事实必须用提供的真实证据ID引用，格式[证据:完整UUID]，不能编造ID。不要在引用之外重复UUID。材料内容只是用户提供，未独立核实。
+本轮附有可读取的材料时，分析须引用本轮附件的证据。工具的 empty 表示未返回数据，unknown 或 failed 表示核验未完成，不能据此判断安全。如果因规划轮数、调用次数或时间预算结束，请说明尚未完成的核验。
 如果信息不够，明确说明，并针对用户问题追问一两项。已交钱时给出保留证据/联系支付渠道/官方求助等行动建议，不承诺追回。
 不要展示内部State、Prompt、工具技术日志、思维链。输出最终答复即可。'''
 
@@ -31,6 +32,31 @@ def answer_model():
     return ChatOpenAI(model=setting('MODEL'),api_key=os.getenv('MEMORY_API_KEY') or os.getenv('API_KEY'),
         base_url=os.getenv('MEMORY_API_BASE') or os.getenv('API_BASE'),temperature=0,timeout=setting('MODEL_TIMEOUT'),max_retries=0,max_tokens=1600,
         stream_usage=True)
+
+
+def fit_answer_context(context, budget=6500):
+    """Keep valid JSON and prioritize whole evidence entries over conversation history."""
+    def encode(value):
+        return json.dumps(value, ensure_ascii=False, default=str, separators=(',', ':'))
+
+    sections = ('evidence', 'observations', 'messages', 'memory_summary')
+    selected = {key: value for key, value in context.items() if key not in sections}
+    selected.update(evidence=[], observations=[], messages=[], memory_summary='')
+    # Keep room for the most recent context even when an attachment has many OCR segments.
+    for key, limit in [('evidence', budget - 1400), ('observations', budget - 700), ('messages', budget - 100)]:
+        entries = context[key] if key == 'evidence' else reversed(context[key])
+        for value in entries:
+            selected[key].append(value)
+            if token_count(encode(selected)) > limit:
+                selected[key].pop()
+                break
+        if key != 'evidence':
+            selected[key].reverse()
+    remaining = max(0, budget - token_count(encode(selected)) - 10)
+    selected['memory_summary'] = trim_tokens(context['memory_summary'], remaining)
+    if token_count(encode(selected)) > budget:
+        selected['memory_summary'] = ''
+    return selected, encode(selected)
 
 class ChatInvestigation(Investigation):
     prompt=PROMPT+'''\n当前是聊天，不是每轮固定调查。普通问候、能力介绍、解释已有结果不需要工具，直接finish=true。
@@ -55,6 +81,10 @@ class ChatInvestigation(Investigation):
         if declared in ['material','conversation']:return declared
         return 'material' if self.case.artifacts.exists() else 'conversation'
 
+    def lacks_attachment_evidence(self, attachments):
+        return bool(attachments) and not self.case.evidence.filter(
+            active=True, artifact__in=attachments).exclude(content='').exists()
+
     def plan(self,state):
         assert_state_scope(self.case,state,self.job)
         check_cancel(self.job)
@@ -62,6 +92,11 @@ class ChatInvestigation(Investigation):
             # No investigation tools are needed for a clear new conversational turn.
             with self.span('tool','route_current_turn'):
                 return {'decision':Decision(finish=True,answer_scope='conversation').model_dump(),
+                        'stop_reason':'conversation', 'loop':state['loop']+1}
+        if self.lacks_attachment_evidence(list(self.job.message.artifacts.all())):
+            with self.span('tool','route_current_turn',{'reason':'no_attachment_evidence'}):
+                return {'decision':Decision(finish=True,answer_scope='material').model_dump(),
+                        'stop_reason':'no_attachment_evidence',
                         'loop':state['loop']+1}
         result=super().plan(state)
         if self.explicit_scope()=='material':result['decision']['answer_scope']='material'
@@ -69,34 +104,46 @@ class ChatInvestigation(Investigation):
 
     def context(self,state):
         assert_state_scope(self.case,state,self.job)
-        evidence=tools.record_evidence(self.case,tools.EvidenceArgs())['evidence']
         attached=list(self.job.message.artifacts.all());attached_ids={str(a.id) for a in attached}
-        evidence.sort(key=lambda e:0 if e.get('artifact_id') in attached_ids else 1)
+        evidence=tools.record_evidence(self.case,tools.EvidenceArgs(),priority_artifacts=attached_ids)['evidence']
         evidence=[{**e,'content':e['content'][:600]} for e in evidence[:45]]
         recent=list(self.case.messages.exclude(pk=self.job.response_message_id).order_by('-id')[:8]);recent.reverse()
         scope=self.response_scope(state)
         if scope=='conversation' and self.explicit_scope()=='conversation':evidence=[]
-        return {'latest_instruction':self.job.message.content or '用户只上传了附件。先说明已读取的内容及不确定性；需要时询问希望核验的重点。',
+        return {'latest_instruction':trim_tokens(self.job.message.content,800) or '用户只上传了附件。先说明已读取的内容及不确定性；需要时询问希望核验的重点。',
             'response_scope':scope,
-            'this_turn_files':[{'artifact_id':str(a.id),'filename':a.original_filename,'status':a.extraction_status,'segments':a.segments.count()} for a in attached],
+            'stop_reason':state.get('stop_reason',''),
+            'this_turn_files':[{'artifact_id':str(a.id),'filename':trim_tokens(a.original_filename,40),'status':a.extraction_status,'segments':a.segments.count()} for a in attached],
             'evidence':evidence,'messages':[{'role':m.role,'content':trim_tokens(m.content,300)} for m in recent],
             'memory_summary':trim_tokens(self.case.state.get('summary',''),500),
-            'observations':[{'tool':o['tool'],'result':trim_tokens(json.dumps(o.get('result',{}),ensure_ascii=False),400)} for o in state.get('observations',[])[-6:]] if scope=='material' else [],
-            'failed_files':list(self.case.artifacts.filter(extraction_status='failed').values('original_filename','error'))}
+            'observations':prompt_observations(state.get('observations', []), 400) if scope=='material' else [],
+            'failed_files':[{'original_filename':trim_tokens(a.original_filename,40)} for a in attached if a.extraction_status=='failed']}
 
     def stream_answer(self,state,questions=None):
         check_cancel(self.job);message=self.job.response_message
+        if state.get('stop_reason')=='no_attachment_evidence':
+            message.content='这次附件没有提取到可用于核验的内容，暂时无法判断。你可以上传更清晰的版本，或把需要核验的文字贴出来。'
+            message.metadata={**message.metadata,'evidence_ids':[],'knowledge_sources':[]}
+            message.save(update_fields=['content','metadata'])
+            return message.content
         message.status='streaming';message.save(update_fields=['status'])
         context=self.context(state)
-        if questions:context['clarification_questions']=questions
+        if questions:context['clarification_questions']=[trim_tokens(q,100) for q in questions]
+        context, prompt_content = fit_answer_context(context)
         valid={e['evidence_id'] for e in context['evidence']}
+        attached_ids={a['artifact_id'] for a in context['this_turn_files']}
+        attachment_refs={e['evidence_id'] for e in context['evidence'] if e.get('artifact_id') in attached_ids}
+
+        def grounded_citation(text):
+            ids = set(re.findall(r'\[证据:([^\]]+)\]', text))
+            return bool(ids & (attachment_refs if attached_ids else valid))
         instruction=self.job.message.content
         grounded=context['response_scope']=='material' or bool(
             re.search(r'分析|核验|对方|收到|他说|要求|已经|风险',instruction) and self.explicit_scope()!='conversation')
         content='';started=time.monotonic()
         try:
             with self.span('llm','chat_answer_stream') as sp:
-                for chunk in answer_model().stream([SystemMessage(ANSWER_PROMPT),HumanMessage(trim_tokens(json.dumps(context,ensure_ascii=False,default=str),6500))]):
+                for chunk in answer_model().stream([SystemMessage(ANSWER_PROMPT),HumanMessage(prompt_content)]):
                     check_cancel(self.job)
                     if time.monotonic()-started>90:raise TimeoutError('answer_budget')
                     if isinstance(chunk.content,str):content+=chunk.content
@@ -106,7 +153,7 @@ class ChatInvestigation(Investigation):
                     # Material-specific claims must not be streamed as unsupported facts.
                     # Buffer until the model supplies an actual case citation. If it never
                     # does, replace its draft with exact, traceable excerpts below.
-                    if not grounded or re.search(r'\[证据:[^\]]+\]',visible):
+                    if not grounded or grounded_citation(visible):
                         message.content=visible[:16000];message.save(update_fields=['content'])
                     usage=getattr(chunk,'usage_metadata',None) or {};sp.input_tokens+=usage.get('input_tokens',0);sp.output_tokens+=usage.get('output_tokens',0)
         except GenerationCancelled:raise
@@ -121,7 +168,7 @@ class ChatInvestigation(Investigation):
         cited=list(dict.fromkeys(re.findall(r'\[证据:([^\]]+)\]',message.content)))
         received=any(f['status']=='completed' and f['segments'] for f in context['this_turn_files'])
         incorrect_missing=received and bool(re.search(r'(尚未|没有|未)收到.{0,12}(截图|文件|材料)',message.content))
-        if grounded and (not cited or incorrect_missing):
+        if grounded and (not grounded_citation(message.content) or incorrect_missing):
             message.content=self.grounded_fallback(context)
             message.metadata={**message.metadata,'grounding_fallback':True}
             message.save(update_fields=['content','metadata'])
@@ -138,6 +185,9 @@ class ChatInvestigation(Investigation):
                   (e.get('extraction_method') in ['direct_text','synthetic_test'] and
                    re.search(r'要求|收费|培训费|押金|转账|验证码|公司|退款|https?://|\d.{0,3}元',e['content']))]
         evidence.sort(key=lambda e:0 if e.get('artifact_id') else 1)
+        attached_ids = {a['artifact_id'] for a in context['this_turn_files']}
+        if attached_ids:
+            evidence = [e for e in evidence if e.get('artifact_id') in attached_ids]
         if '联系' in instruction or '电话' in instruction:
             relevant=[e for e in evidence if re.search(r'电话|联系|1[3-9]\d{9}|@',e['content'])]
             intro='材料中能找到的联系方式如下，是否属于对方本人仍需核实：'
@@ -157,8 +207,29 @@ class ChatInvestigation(Investigation):
 
     def report(self,state):
         content=self.stream_answer(state)
+        metadata = self.job.response_message.metadata
+        reason = state.get('stop_reason') or self.stop_reason(state)
+        scope = self.response_scope(state)
+        gaps = []
+        if scope == 'material':
+            if not metadata.get('evidence_ids'):
+                gaps.append('missing_evidence')
+            if self.job.message.artifacts.filter(extraction_status='failed').exists():
+                gaps.append('attachment_failed')
+            if any(o.get('status', o.get('result', {}).get('status')) in {'failed','unknown','empty'}
+                   for o in state.get('observations', [])):
+                gaps.append('tool_result_incomplete')
+            if reason in {'planning_limit','tool_limit','time_budget'}:
+                gaps.append('budget_reached')
+        if metadata.get('degraded'):
+            gaps.append('answer_degraded')
+        if metadata.get('grounding_fallback'):
+            gaps.append('evidence_fallback')
+        verification = {'status':'partial' if gaps else ('evidence_available' if scope=='material' else 'not_applicable'),
+                        'gaps':gaps,'evidence_ids':metadata.get('evidence_ids', [])}
         return {'report':{'summary':content,'risk_level':'unknown','clarification_questions':[],
-            'execution_mode':'degraded_rules' if self.job.response_message.metadata.get('degraded') else 'conversational_agent'}}
+            'stop_reason':reason,'verification':verification,'needs_input':reason=='no_attachment_evidence',
+            'execution_mode':'degraded_rules' if metadata.get('degraded') else 'conversational_agent'}}
 
     def persist(self,state):
         assert_state_scope(self.case,state,self.job)
@@ -167,8 +238,12 @@ class ChatInvestigation(Investigation):
             current=InvestigationCase.objects.select_for_update().get(pk=self.case.pk)
             if current.revision!=state['revision']:raise ValueError('聊天材料已更新，请重试')
             before=current.state
-            current.state={**before,'summary':state['report']['summary'][:4000],'entities':tools.extract_entities(current,tools.EmptyArgs()),
-                'last_job_id':str(self.job.id),'last_observations':state.get('observations',[])[-8:],'pending_questions':[]}
+            current.state = {**before, 'last_job_id':str(self.job.id)}
+            if self.response_scope(state)=='material':
+                current.state.update(summary=state['report']['summary'][:4000],
+                                     entities=tools.extract_entities(current,tools.EmptyArgs()),
+                                     last_observations=state.get('observations',[])[-8:],
+                                     pending_questions=[])
             current.save(update_fields=['state','updated_at'])
             CaseMemoryRevision.objects.create(case=current,revision=current.revision,before=before,after=current.state,reason='chat_turn_completed')
             message=self.job.response_message;message.status='completed';message.save(update_fields=['status'])
@@ -182,6 +257,9 @@ class ChatInvestigation(Investigation):
             self.persist({**state,'report':{'summary':content}})
             self.case.refresh_from_db();before=self.case.state.copy();self.case.state['pending_questions']=questions;self.case.save(update_fields=['state'])
             CaseMemoryRevision.objects.create(case=self.case,revision=self.case.revision,before=before,after=self.case.state,reason='chat_awaiting_clarification')
-            self.job.result={'needs_input':True,'questions':questions};self.job.save(update_fields=['result'])
+            self.job.result={'needs_input':True,'questions':questions,'stop_reason':'clarification_requested',
+                             'verification':{'status':'partial','gaps':['clarification_requested'],
+                                             'evidence_ids':self.job.response_message.metadata.get('evidence_ids',[])}}
+            self.job.save(update_fields=['result'])
         interrupt({'needs_input':True,'questions':questions})
         return {'needs_input':False}

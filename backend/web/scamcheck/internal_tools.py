@@ -2,6 +2,7 @@
 import re
 from urllib.parse import urlsplit
 from pydantic import BaseModel, ConfigDict, Field
+from django.db.models import Case, IntegerField, When
 from web.models.scamcheck import Evidence, RiskReport
 from .privacy import redact
 from .network import domain_name
@@ -62,10 +63,13 @@ def retrieve_case_memory(case,args):
             'previous_report':case.reports.order_by('-created_at').values('risk_level','content').first()}
 
 
-def record_evidence(case,args):
+def record_evidence(case,args,*,priority_artifacts=()):
     # The model may select existing grounded evidence, but cannot mint a factual assertion.
     query=case.evidence.filter(active=True)
     if args.evidence_ids:query=query.filter(id__in=args.evidence_ids)
+    if priority_artifacts:
+        query = query.order_by(Case(When(artifact_id__in=priority_artifacts, then=0),
+                                    default=1, output_field=IntegerField()), 'created_at', 'id')
     return {'evidence':[{'evidence_id':str(e.id),'content':e.content[:1200],'verification_status':e.verification_status,
                          'artifact_id':str(e.artifact_id) if e.artifact_id else None,'source_location':e.source_location,
                          'original_filename':e.artifact.original_filename if e.artifact_id else None,
