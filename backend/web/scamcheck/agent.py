@@ -125,20 +125,24 @@ class Investigation:
                     'calls':0 if fresh else state.get('calls',0),'signatures':[] if fresh else state.get('signatures',[]),
                     'observations':[] if fresh else state.get('observations',[]),'needs_input':False,'degraded':False,'stop_reason':''}
 
+    def planner_context(self):
+        latest = self.case.messages.filter(role='user').order_by('-id').values_list('content', flat=True).first()
+        return latest or '', tools.retrieve_case_memory(self.case, tools.EmptyArgs()), tools.current_text(self.case)
+
     def plan(self,state):
         assert_state_scope(self.case,state,self.job)
         from .control import check_cancel
         check_cancel(self.job)
         with self.span('tool','retrieve_case_memory',{'dispatch':'framework'}):
-            memory=tools.retrieve_case_memory(self.case,tools.EmptyArgs())
+            latest, memory, material = self.planner_context()
         with self.span('llm','llm_reasoning',{'model':setting('MODEL')}) as sp:
             catalog=tools.schemas()+[{'name':n,'description':n,'input_schema':{'type':'object','properties':{'domain':{'type':'string'},**({'claimed_brand':{'type':'string'}} if n=='domain_similarity_check' else {})},'required':['domain'], 'additionalProperties':False}}
                 for n in sorted(mcp_bridge.security_tool_names()-{'qr_payload_decode'})]
             try:
                 output=MemoryGraph.create_app().invoke({'messages':[SystemMessage(getattr(self,'prompt',PROMPT)),HumanMessage(json.dumps({
-                    'latest_user_message':trim_tokens(self.case.messages.filter(role='user').order_by('-id').values_list('content',flat=True).first() or '',800),
+                    'latest_user_message':trim_tokens(latest,800),
                     'memory':trim_tokens(json.dumps(memory,ensure_ascii=False,default=str),2200),
-                    'material':trim_tokens(tools.current_text(self.case),2500),
+                    'material':trim_tokens(material,2500),
                     'observations':json.dumps(prompt_observations(state.get('observations', []), 240), ensure_ascii=False),
                     'domains':state['domains'],'tools':catalog,'remaining_calls':12-state['calls']},ensure_ascii=False))]})
                 message=output['messages'][-1]
@@ -244,7 +248,8 @@ class Investigation:
                 if current.revision!=state['revision']:
                     raise ValueError('调查期间材料发生变化，请重新分析')
                 before=current.state
-                after={'summary':state['report']['summary'],'entities':tools.extract_entities(current,tools.EmptyArgs()),
+                retained = {key: before[key] for key in ('conversation_summary', 'conversation_preferences') if key in before}
+                after={**retained, 'summary':state['report']['summary'],'entities':tools.extract_entities(current,tools.EmptyArgs()),
                        'risk_level':state['report']['risk_level'],'pending_questions':state['report']['clarification_questions'],
                        'last_job_id':str(self.job.id),'last_observations':state['observations'][-8:]}
                 CaseMemoryRevision.objects.create(case=current,revision=current.revision,before=before,after=after,reason='completed_investigation')
