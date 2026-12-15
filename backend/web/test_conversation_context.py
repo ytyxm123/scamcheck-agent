@@ -7,7 +7,7 @@ from django.test import TestCase, override_settings
 
 from web.models.scamcheck import Artifact, Evidence, InvestigationCase, InvestigationJob
 from web.scamcheck.attachment_context import select_evidence
-from web.scamcheck.chat import fit_answer_context
+from web.scamcheck.chat import ChatInvestigation, fit_answer_context
 from web.scamcheck.conversation_memory import prepare_history, user_preferences
 from web.views.friend.message.memory.retrieval import token_count
 
@@ -123,3 +123,9 @@ class ContextMemoryTests(TestCase):
         self.assertEqual(selected['latest_instruction'], context['latest_instruction'])
         self.assertTrue(selected['evidence'])
         self.assertEqual(selected['messages'], context['messages'])
+
+    def test_recalling_users_previous_instructions_does_not_require_file_evidence(self):
+        question = '我最初定下的核验范围和答复格式是什么？'
+        self.assertEqual(ChatInvestigation(self.job(question)).explicit_scope(), 'conversation')
+        question = '看一下我最初给你说过的那张截图。'
+        self.assertEqual(ChatInvestigation(self.job(question)).explicit_scope(), 'material')

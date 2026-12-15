@@ -37,6 +37,14 @@ def answer_model():
         stream_usage=True)
 
 
+def conversation_summary_model():
+    model = answer_model()
+    if setting('MODEL').lower() in {'glm-5.4', 'zhipu/glm-5.4'}:
+        # GLM-5.4 counts its mandatory reasoning toward the output ceiling.
+        return model.bind(max_tokens=1600, extra_body={'reasoning_effort': 'low'})
+    return model.bind(max_tokens=1000)
+
+
 def fit_answer_context(context, budget=None):
     limits = budgets()
     budget = limits['payload'] if budget is None else budget
@@ -97,6 +105,14 @@ class ChatInvestigation(Investigation):
         """Only route clear intents locally; ambiguous turns still use the planner."""
         text=self.job.message.content.strip()
         if self.job.message.artifacts.exists():return 'material'
+        # A question about the user's own earlier instructions uses conversation memory.
+        historical_request = re.search(
+            r'我.{0,8}(?:最初|最早|之前|刚才|前面).{0,12}(?:说过|说的|提过|提的|定下|约定|要求|让你)',
+            text,
+        )
+        document_reference = re.search(r'截图|图片|附件|文件|合同|协议|PDF|第\s*\d+\s*页', text, re.I)
+        if historical_request and not document_reference:
+            return 'conversation'
         if re.search(r'截图|图片|文件|材料|附件|前面|上面|刚才|之前|这份|这段|这个|风险|诈骗|真假|核验|收费|培训费|押金|退款|招聘|转账|验证码',text):
             return 'material'
         if re.fullmatch(r'(你好|您好|谢谢|再见|你能做什么|你是谁|你叫什么)[？?！!。\s]*',text):return 'conversation'
@@ -134,7 +150,7 @@ class ChatInvestigation(Investigation):
     def conversation_context(self):
         if not hasattr(self, '_chat_history'):
             self._chat_history = prepare_history(
-                self.job, lambda: answer_model().bind(max_tokens=600), self.span,
+                self.job, conversation_summary_model, self.span,
             )
         summary, history = self._chat_history
         preferences = user_preferences(self.case.state.get('conversation_preferences', {}), self.job.message)
