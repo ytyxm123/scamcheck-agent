@@ -58,14 +58,16 @@ export default async function streamApi(url, options = {}) {
             },
 
             onmessage(msg) {
-                if (msg.data === '[DONE]') {
+                const data = msg.data.trim();
+                if (!data) return; // Some SSE clients dispatch comment-only frames.
+                if (data === '[DONE]') {
                     completed = true;
                     if (options.onmessage) options.onmessage('', true);
                     controller.abort();
                     return
                 }
                 try {
-                    const json = JSON.parse(msg.data);
+                    const json = JSON.parse(data);
                     if (options.onmessage) options.onmessage(json, false);
                 } catch (e) {
                     console.error("流解析失败:", e);

@@ -9,7 +9,7 @@ from rest_framework.views import APIView
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from web.models.scamcheck import InvestigationCase,CaseMessage,Artifact,Evidence,InvestigationJob
-from .views import owned,case_json,job_json
+from .views import owned,case_json,job_json,chat_timing_fields
 from .files import validate_file,controlled_path
 from .privacy import redact
 from .scope import assert_job_scope
@@ -112,7 +112,7 @@ class ChatEvents(APIView):
                 encoded=json.dumps({**payload,**scope},ensure_ascii=False)
                 if encoded!=last:yield 'data: '+encoded+'\n\n';last=encoded
                 if job.status in ['completed','failed','cancelled']:
-                    yield 'data: '+json.dumps({'type':'message_done','status':job.status,'message_id':message.id,**scope},ensure_ascii=False)+'\n\n'
+                    yield 'data: '+json.dumps({'type':'message_done','status':job.status,'message_id':message.id,**scope,**chat_timing_fields(job)},ensure_ascii=False)+'\n\n'
                     yield 'data: [DONE]\n\n';return
                 yield ': heartbeat\n\n';time.sleep(.25)
             yield 'data: '+json.dumps({'type':'error','detail':'连接已到时，请重新打开聊天查看真实任务状态。',**scope},ensure_ascii=False)+'\n\n'

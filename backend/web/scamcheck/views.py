@@ -28,9 +28,19 @@ def artifact_json(a):
                          'paragraph_index':s.paragraph_index,'location':s.location} for s in a.segments.all()[:500]]}
 
 
+def chat_timing_fields(job):
+    finished = job.updated_at if job.status in {'completed', 'failed', 'cancelled'} else None
+    return {
+        'response_message_id': job.response_message_id,
+        'created_at': job.created_at.isoformat(),
+        'finished_at': finished.isoformat() if finished else None,
+    }
+
+
 def job_json(job,staff=False):
     value={'job_id':str(job.id),'conversation_id':str(job.case_id),'kind':job.kind,'status':job.status,'progress':job.progress,
            'error':job.error,'retry_count':job.retry_count,'result':job.result}
+    if job.kind == 'chat':value.update(chat_timing_fields(job))
     if staff:value['trace_id']=str(job.trace_id) if job.trace_id else None
     return value
 
