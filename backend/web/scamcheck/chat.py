@@ -208,6 +208,18 @@ class ChatInvestigation(Investigation):
         return bool(attachments) and not self.case.evidence.filter(
             active=True, artifact__in=attachments).exclude(content='').exists()
 
+    @cached_property
+    def image_review_only(self):
+        text = self.job.message.content.strip()
+        if not re.fullmatch(
+            r'(?:帮我)?(?:看(?:看|一下)?|分析(?:一下)?)?(?:这(?:张|个)?(?:截图|图片|图))?'
+            r'(?:是否靠谱|靠谱吗|可靠吗|安全吗|可信吗|有(?:没有)?风险吗|有风险|有什么风险|是不是诈骗|是不是骗局)'
+            r'[？?。！!\s]*',
+            text,
+        ):
+            return False
+        return list(self.job.message.artifacts.values_list('artifact_type', flat=True)) == ['image']
+
     def plan(self,state):
         assert_state_scope(self.case,state,self.job)
         check_cancel(self.job)
@@ -221,6 +233,12 @@ class ChatInvestigation(Investigation):
                 return {'decision':Decision(finish=True,answer_scope='material').model_dump(),
                         'stop_reason':'no_attachment_evidence',
                         'loop':state['loop']+1}
+        if self.image_review_only:
+            with self.span('tool', 'route_current_turn', {'reason': 'image_review'}):
+                return {
+                    'decision': Decision(finish=True, answer_scope='material').model_dump(),
+                    'stop_reason': 'image_review', 'loop': state['loop'] + 1,
+                }
         if state['loop'] == 0:
             actions = self.requested_domain_checks(state)
             if actions:
@@ -254,6 +272,7 @@ class ChatInvestigation(Investigation):
             attachment_ids = {str(pk) for pk in self.job.message.artifacts.values_list('pk', flat=True)}
             self._chat_evidence = select_evidence(
                 self.case, self.job.message.content, attachment_ids, self.job.message_id,
+                current_only=self.image_review_only,
             )
         return self._chat_evidence
 

@@ -19,7 +19,7 @@ def purge_expired_files():
         controlled_path(a.storage_name).unlink(missing_ok=True)
 
 
-def run_one():
+def run_one(ocr_session=None):
     ready = Q(status='pending') | Q(status='processing', lease_until__lt=now())
     if not InvestigationJob.objects.filter(ready).exists():
         return False
@@ -33,6 +33,8 @@ def run_one():
         job.status='processing';job.lease_until=now()+timedelta(minutes=10);job.save()
     try:
         if job.kind=='parse':
+            if ocr_session is not None and job.artifact.artifact_type!='image':
+                ocr_session.close()
             profile,_=UserProfile.objects.get_or_create(user=job.case.owner)
             trace=TraceRecorder(user=profile,message=f'Parse artifact={job.artifact_id}',durable=True,resume_trace_id=job.trace_id)
             job.trace_id=trace.trace_id;job.save(update_fields=['trace_id','updated_at'])
@@ -43,7 +45,7 @@ def run_one():
                     job.artifact.refresh_from_db()
                     if job.artifact.extraction_status=='completed':
                         result={'segments':job.artifact.segments.count(),'engine':job.artifact.extraction_engine,'replayed_committed':True}
-                    else:result=parse_artifact(job.artifact,trace,sp.span_id)
+                    else:result=parse_artifact(job.artifact,trace,sp.span_id,ocr_session=ocr_session)
                     if job.artifact.artifact_type=='image':
                         from web.scamcheck import mcp_bridge, internal_tools
                         from web.models.scamcheck import Evidence
@@ -97,16 +99,22 @@ class Command(BaseCommand):
             purge_expired_files()
             run_one()
             return
+        from web.scamcheck.mcp_bridge import OCRSession
+        ocr_session=OCRSession()
         next_cleanup = 0.0
-        while True:
-            now = time.monotonic()
-            if now >= next_cleanup:
-                purge_expired_files()
-                next_cleanup = now + 60
-            try:
-                if run_one():
-                    continue
-            except OperationalError as exc:
-                if 'database is locked' not in str(exc).lower():
-                    raise
-            time.sleep(0.35)
+        try:
+            while True:
+                ocr_session.expire()
+                now = time.monotonic()
+                if now >= next_cleanup:
+                    purge_expired_files()
+                    next_cleanup = now + 60
+                try:
+                    if run_one(ocr_session):
+                        continue
+                except OperationalError as exc:
+                    if 'database is locked' not in str(exc).lower():
+                        raise
+                time.sleep(0.35)
+        finally:
+            ocr_session.close()

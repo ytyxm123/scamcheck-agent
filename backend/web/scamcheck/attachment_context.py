@@ -15,7 +15,7 @@ QUERY_GROUPS = (
 GENERIC = {'看看', '这个', '一下', '可以', '怎么', '一下', '是不是', '有没', '没有', '帮我', '第几'}
 
 
-def select_evidence(case, question, attached_ids, message_id):
+def select_evidence(case, question, attached_ids, message_id, *, current_only=False):
     page = PAGE.search(question)
     page_number = int(page[1]) if page else None
     words = set()
@@ -31,6 +31,8 @@ def select_evidence(case, question, attached_ids, message_id):
             related.update(group)
     query = case.evidence.filter(active=True).exclude(content='')
     query = query.filter(artifact__case_id=case.pk) | query.filter(artifact__isnull=True)
+    if current_only:
+        query = query.filter(artifact_id__in=attached_ids)
     candidates = query.order_by('created_at', 'pk').values(
         'pk', 'artifact_id', 'artifact__original_filename', 'source_location',
         'confidence', 'content', 'extraction_method', 'verification_status', 'invocation_id',

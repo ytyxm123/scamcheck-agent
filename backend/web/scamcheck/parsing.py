@@ -17,7 +17,7 @@ def sanitized(value):
     return value
 
 
-def parse_artifact(artifact,trace=None,parent_span_id=None):
+def parse_artifact(artifact,trace=None,parent_span_id=None,*,ocr_session=None):
     path=controlled_path(artifact.storage_name)
     worker=settings.BASE_DIR/'document_processing/parse_local.py'
     default=settings.BASE_DIR.parent/('.venv-parsing/Scripts/python.exe' if os.name=='nt' else '.venv-parsing/bin/python')
@@ -32,9 +32,10 @@ def parse_artifact(artifact,trace=None,parent_span_id=None):
             sp.parent_span_id=parent_span_id
             trace.flush(sp)
         try:
-            data=ocr_artifact(artifact)
+            data=ocr_artifact(artifact,reuse=ocr_session)
             if trace:trace.end_span(sp,output='Local OCR via real MCP; text omitted.')
         except Exception as exc:
+            if ocr_session is not None:ocr_session.close()
             from .mcp_registry import MCPDisabledError
             if isinstance(exc,MCPDisabledError):
                 if trace:trace.end_span(sp,status='failed',error='admin_disabled')

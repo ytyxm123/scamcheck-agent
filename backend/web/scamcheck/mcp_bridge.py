@@ -1,14 +1,14 @@
 """Reuse AIFriends connection building and real SDK sessions, scoped to this case."""
 import asyncio
 import json
+import logging
 import os
 from pathlib import Path
 import sys
 import time
-import logging
 from contextlib import ExitStack
-from anyio.from_thread import start_blocking_portal
 from datetime import timedelta
+from anyio.from_thread import start_blocking_portal
 from langchain_mcp_adapters.sessions import create_session
 from web.mcp.client import build_connection
 from web.models.mcp import McpServer
@@ -16,7 +16,6 @@ from .files import private_root
 from .mcp_registry import (SECURITY_TOOLS, SECURITY_SERVER, OCR_SERVER,
                           require_enabled, security_tool_names, runtime_success,
                           runtime_failure, MCPDisabledError)
-
 
 logger = logging.getLogger(__name__)
 
@@ -64,6 +63,76 @@ async def call_session_tool(session,name,arguments,schema,server_name):
         texts=[c.text for c in result.content if getattr(c,'type','')=='text']
         structured=json.loads('\n'.join(texts)) if texts else {}
     return {'server':server_name,'tool':name,'input_schema':schema,'result':structured}
+
+
+def ocr_memory_pressure(min_available_mib=256):
+    # Keep an idle OCR model only while the host has enough room for other requests.
+    if sys.platform != 'linux':
+        return False
+    try:
+        with Path('/proc/meminfo').open(encoding='ascii') as info:
+            for line in info:
+                if line.startswith('MemAvailable:'):
+                    return int(line.split()[1]) < min_available_mib * 1024
+    except (OSError, ValueError, IndexError):
+        pass
+    return False
+
+
+class OCRSession:
+    """One worker-owned OCR process, with an idle deadline and no saved input."""
+
+    def __init__(self, idle_seconds=1200):
+        self.idle_seconds=idle_seconds
+        self.last_pressure_check=0.0
+        self.resources=ExitStack()
+        self.session=None
+        self.last_use=None
+
+    def close(self):
+        try:
+            self.resources.close()
+        except Exception as exc:
+            logger.warning('OCR session close failed: %s',type(exc).__name__)
+        finally:
+            self.session=None
+            self.last_use=None
+
+    def expire(self):
+        if self.last_use is None:
+            return
+        now = time.monotonic()
+        if now-self.last_use >= self.idle_seconds:
+            self.close()
+        elif now-self.last_pressure_check >= 10:
+            self.last_pressure_check = now
+            if ocr_memory_pressure():
+                self.close()
+
+    async def schema_for_ocr(self):
+        await self.session.initialize()
+        tools=(await self.session.list_tools()).tools
+        schema=next((item.inputSchema for item in tools if item.name=='ocr'),None)
+        if schema is None:raise ValueError('OCR工具未被服务发现')
+        return schema
+
+    def call(self,connection,arguments):
+        self.expire()
+        deadline=time.monotonic()+180
+        try:
+            if self.session is None:
+                self.portal=self.resources.enter_context(start_blocking_portal())
+                self.session=self.resources.enter_context(
+                    self.portal.wrap_async_context_manager(create_session(connection)))
+                self.schema=self.portal.call(asyncio.wait_for,self.schema_for_ocr(),deadline-time.monotonic())
+            output=self.portal.call(asyncio.wait_for,call_session_tool(
+                self.session,'ocr',arguments,self.schema,OCR_SERVER),deadline-time.monotonic())
+        except Exception:
+            # Discard transport state after timeouts, tool failures or EOF.
+            self.close()
+            raise
+        self.last_use=time.monotonic()
+        return output
 
 
 class SecuritySession:
@@ -177,11 +246,15 @@ def call(case,domains,name,arguments,*,session=None):
                 return {'server':'ScamCheck Security','tool':name,'status':'unknown','error':type(exc).__name__,'retry_count':attempt,'duration_ms':int((time.monotonic()-start)*1000)}
 
 
-def ocr_artifact(artifact):
+def ocr_artifact(artifact,*,reuse=None):
     started=time.monotonic()
     from django.conf import settings
     from .files import controlled_path
-    registry_server=require_enabled(OCR_SERVER,'ocr')
+    try:
+        registry_server=require_enabled(OCR_SERVER,'ocr')
+    except MCPDisabledError:
+        if reuse is not None:reuse.close()
+        raise
     base=settings.BASE_DIR.parent
     python=base/('.venv-parsing/Scripts/python.exe' if os.name=='nt' else '.venv-parsing/bin/python')
     config=base/'deploy/ocr-mobile.yaml'
@@ -195,9 +268,11 @@ def ocr_artifact(artifact):
     # budget. Match it explicitly; keep the outer 180s bound unchanged.
     connection['session_kwargs']={'read_timeout_seconds':timedelta(seconds=180)}
     try:
-        result=asyncio.run(asyncio.wait_for(session_call(connection,'ocr',
-            {'input_data':str(controlled_path(artifact.storage_name)),'output_mode':'detailed','return_images':False},
-            server_name='PaddleOCR local'),timeout=180))
+        arguments={'input_data':str(controlled_path(artifact.storage_name)),'output_mode':'detailed','return_images':False}
+        if reuse is None:
+            result=asyncio.run(asyncio.wait_for(session_call(connection,'ocr',arguments,server_name=OCR_SERVER),timeout=180))
+        else:
+            result=reuse.call(connection,arguments)
     except Exception as exc:
         runtime_failure(registry_server,exc)
         raise
