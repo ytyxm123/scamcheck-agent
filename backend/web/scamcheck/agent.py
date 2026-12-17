@@ -129,6 +129,18 @@ class Investigation:
         latest = self.case.messages.filter(role='user').order_by('-id').values_list('content', flat=True).first()
         return latest or '', tools.retrieve_case_memory(self.case, tools.EmptyArgs()), tools.current_text(self.case)
 
+    def planner_fallback(self, state):
+        if state['loop'] != 0:
+            return Decision(finish=True)
+        return Decision(actions=[
+            Action(name='extract_entities'),
+            Action(name='classify_scenario'),
+            Action(name='search_anti_fraud_knowledge', arguments={
+                'query': tools.current_text(self.case)[:500] or '信息核验',
+            }),
+            Action(name='evaluate_risk_signals'),
+        ])
+
     def plan(self,state):
         assert_state_scope(self.case,state,self.job)
         from .control import check_cancel
@@ -155,11 +167,7 @@ class Investigation:
             except Exception as exc:
                 # Honest deterministic fallback, never presented as a successful LLM planner.
                 sp.error=type(exc).__name__;sp.metadata={'fallback':'deterministic_business_rules'}
-                if state['loop']==0:
-                    decision=Decision(actions=[Action(name='extract_entities'),Action(name='classify_scenario'),
-                        Action(name='search_anti_fraud_knowledge',arguments={'query':tools.current_text(self.case)[:500] or '信息核验'}),
-                        Action(name='evaluate_risk_signals')]).model_dump()
-                else:decision=Decision(finish=True).model_dump()
+                decision = self.planner_fallback(state).model_dump()
                 degraded=True
             update = {'decision':decision,'degraded':state.get('degraded',False) or degraded,'loop':state['loop']+1}
             return {**update, 'stop_reason': self.stop_reason({**state, **update})}

@@ -90,7 +90,7 @@ class ChatIsolationTests(TestCase):
         context = agent.context({})
         self.assertNotIn('PRIVATE_A', json.dumps(context))
         self.assertEqual(context['memory_summary'], '')
-        self.assertEqual(context['evidence'][0]['content'], '我是谁？')
+        self.assertEqual(context['evidence'], [])
 
     def test_foreign_checkpoint_rejected_before_load(self):
         agent = ChatInvestigation(self.turn(self.a))
