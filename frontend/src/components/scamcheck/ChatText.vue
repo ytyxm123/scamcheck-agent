@@ -32,3 +32,10 @@ function click(event){const id=event.target.closest('[data-evidence-id]')?.getAt
 <style scoped>
 .answer-content{min-width:0;max-width:100%}.chat-prose :deep(p){margin:.55em 0}.chat-prose :deep(li){margin:.35em 0}.chat-prose :deep(th){background:#faf9fc;font-weight:600}.chat-prose :deep(.source-chip){display:inline-flex;justify-content:center;align-items:center;vertical-align:super;min-width:16px;height:17px;line-height:1;padding:0 4px;margin:0 1px;border:0;border-radius:4px;color:#79628f;background:#f1edf6;font-size:10px;font-weight:600;cursor:pointer}.chat-prose :deep(.source-chip:hover),.source-numbers button:hover{background:#e8e0f1}.chat-prose :deep(.source-chip:focus-visible){outline:2px solid #9b80b6;outline-offset:2px}.answer-sources{margin-top:12px;color:#928599;font-size:11px}.answer-sources summary{display:inline-flex;align-items:center;gap:7px;cursor:pointer;list-style:none;padding:5px 0}.answer-sources summary::-webkit-details-marker{display:none}.answer-sources summary::before{content:'›';font-size:15px}.answer-sources[open] summary::before{transform:rotate(90deg)}.answer-sources summary span{color:#aa9eb4}.source-group{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #efecf3}.source-name{min-width:0;display:grid;gap:3px}.source-name strong{font-weight:500;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.source-name small{font-size:10px;color:#a59aaa}.source-numbers{display:flex;flex-wrap:wrap;gap:4px;flex-shrink:0;max-width:55%}.source-numbers button{width:22px;height:22px;background:#f4f0f8;color:#806794;border-radius:5px;cursor:pointer}
 </style>
+<style scoped>
+.chat-prose :deep(.source-chip){min-width:23px;height:23px;vertical-align:middle;margin-inline:2px;color:#594070;font-size:12px}
+.answer-sources,.source-name strong{font-size:13px;color:#665377}
+.answer-sources summary{min-height:32px}
+.answer-sources summary span,.source-name small{color:#72617d}
+.source-numbers button{width:30px;height:30px;color:#594070}
+</style>
