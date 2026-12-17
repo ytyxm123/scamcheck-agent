@@ -4,6 +4,7 @@ No configured learned reranker is silently invented: return its availability.
 """
 import json
 import re
+from functools import lru_cache
 from pathlib import Path
 from rank_bm25 import BM25Okapi
 from web.views.friend.message.memory.retrieval import embed_texts, trim_tokens
@@ -26,9 +27,15 @@ def index_knowledge():
     return PGVectorStore.configured().replace(docs,vectors)
 
 
+@lru_cache(maxsize=4)
+def keyword_index(texts):
+    return BM25Okapi([tokenize(text) for text in texts])
+
+
 def search(query,top_k=3):
-    docs=documents();tokens=[tokenize(d['content']) for d in docs]
-    bm=BM25Okapi(tokens);scores=bm.get_scores(tokenize(query))
+    docs=documents()
+    bm=keyword_index(tuple(d['content'] for d in docs))
+    scores=bm.get_scores(tokenize(query))
     lexical=sorted(range(len(docs)),key=lambda i:float(scores[i]),reverse=True)
     ranks={docs[i]['document_id']:1/(60+r) for r,i in enumerate(lexical,1)}
     mode='bm25';error=None

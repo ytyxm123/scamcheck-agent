@@ -10,7 +10,7 @@ from web.views.friend.message.memory.config import setting
 
 class MemoryGraph:
     @staticmethod
-    def create_app():
+    def create_app(*, extra_body=None):
         llm = ChatOpenAI(
             model=setting('MODEL'),
             openai_api_key=os.getenv('MEMORY_API_KEY') or os.getenv('API_KEY'),
@@ -20,6 +20,7 @@ class MemoryGraph:
             max_retries=0,
             max_tokens=2000,
             model_kwargs={'response_format': {'type': 'json_object'}},
+            extra_body=extra_body,
         )
 
         class AgentState(TypedDict):

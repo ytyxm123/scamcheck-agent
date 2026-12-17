@@ -21,7 +21,7 @@ def invoke(job, trace, parent_span_id, name, arguments, domains):
     return item.result, replayed
 
 
-def dispatch(job, trace, parent_span_id, name, arguments, domains):
+def dispatch(job, trace, parent_span_id, name, arguments, domains, *, security_session=None):
     from . import internal_tools, mcp_bridge
     sig=signature(name,arguments)
     existing=ToolInvocation.objects.filter(job=job,signature=sig).first()
@@ -34,7 +34,11 @@ def dispatch(job, trace, parent_span_id, name, arguments, domains):
     trace.flush(sp)
     start=time.monotonic()
     try:
-        result=mcp_bridge.call(job.case,domains,name,arguments) if kind=='mcp' else internal_tools.execute(job.case,name,arguments)
+        if kind == 'mcp':
+            options = {'session': security_session} if security_session is not None else {}
+            result = mcp_bridge.call(job.case, domains, name, arguments, **options)
+        else:
+            result = internal_tools.execute(job.case, name, arguments)
         status='unknown' if result.get('status')=='unknown' else 'completed'
         error=result.get('error','') if status=='unknown' else ''
     except Exception as exc:

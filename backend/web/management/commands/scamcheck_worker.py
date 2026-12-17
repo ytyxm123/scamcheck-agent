@@ -2,7 +2,8 @@
 from datetime import timedelta
 import time
 from django.core.management.base import BaseCommand
-from django.db import transaction
+from django.db import OperationalError, transaction
+from django.db.models import Q
 from django.utils.timezone import now
 from web.models.scamcheck import InvestigationJob, Artifact
 from web.models.user import UserProfile
@@ -19,6 +20,9 @@ def purge_expired_files():
 
 
 def run_one():
+    ready = Q(status='pending') | Q(status='processing', lease_until__lt=now())
+    if not InvestigationJob.objects.filter(ready).exists():
+        return False
     with transaction.atomic():
         InvestigationJob.objects.filter(status='processing',lease_until__lt=now(),retry_count__gte=2).update(status='failed',error='lease_exhausted')
         expired=InvestigationJob.objects.filter(status='processing',lease_until__lt=now(),retry_count__lt=2)
@@ -89,8 +93,20 @@ class Command(BaseCommand):
     help='Process ScamCheck parsing/investigation jobs. Run one worker per SQLite deployment.'
     def add_arguments(self,parser):parser.add_argument('--once',action='store_true')
     def handle(self,*args,**options):
-        while True:
+        if options['once']:
             purge_expired_files()
-            worked=run_one()
-            if options['once']:break
-            if not worked:time.sleep(1)
+            run_one()
+            return
+        next_cleanup = 0.0
+        while True:
+            now = time.monotonic()
+            if now >= next_cleanup:
+                purge_expired_files()
+                next_cleanup = now + 60
+            try:
+                if run_one():
+                    continue
+            except OperationalError as exc:
+                if 'database is locked' not in str(exc).lower():
+                    raise
+            time.sleep(0.35)

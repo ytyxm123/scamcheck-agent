@@ -1,6 +1,7 @@
 """Bounded LangGraph investigation with real persistent interrupts/checkpoints."""
 from contextlib import contextmanager
 from datetime import datetime, timezone
+from functools import cached_property
 import hashlib
 import json
 import os
@@ -39,6 +40,7 @@ class Decision(BaseModel):
     needs_input:bool=False
     questions:list[str]=Field(default_factory=list,max_length=3)
     finish:bool=False
+    answer_after_tools:bool=False
     answer_scope:Literal['auto','material','conversation']='auto'
 
 
@@ -141,6 +143,13 @@ class Investigation:
             Action(name='evaluate_risk_signals'),
         ])
 
+    def planner_options(self):
+        return {}
+
+    @cached_property
+    def planner_app(self):
+        return MemoryGraph.create_app(**self.planner_options())
+
     def plan(self,state):
         assert_state_scope(self.case,state,self.job)
         from .control import check_cancel
@@ -151,7 +160,7 @@ class Investigation:
             catalog=tools.schemas()+[{'name':n,'description':n,'input_schema':{'type':'object','properties':{'domain':{'type':'string'},**({'claimed_brand':{'type':'string'}} if n=='domain_similarity_check' else {})},'required':['domain'], 'additionalProperties':False}}
                 for n in sorted(mcp_bridge.security_tool_names()-{'qr_payload_decode'})]
             try:
-                output=MemoryGraph.create_app().invoke({'messages':[SystemMessage(getattr(self,'prompt',PROMPT)),HumanMessage(json.dumps({
+                output=self.planner_app.invoke({'messages':[SystemMessage(getattr(self,'prompt',PROMPT)),HumanMessage(json.dumps({
                     'latest_user_message':trim_tokens(latest,800),
                     'memory':trim_tokens(json.dumps(memory,ensure_ascii=False,default=str),2200),
                     'material':trim_tokens(material,2500),
@@ -188,15 +197,18 @@ class Investigation:
             # A node can replay after a worker crash. The durable ledger is authoritative.
             committed=self.job.tool_invocations.filter(signature=signature).exclude(status='running').exists()
             if not committed and (calls>=12 or time.monotonic()-self.started>180):break
-            if name in mcp_bridge.SECURITY_TOOLS and not any(x.get('discovery') for x in observations):
+            if name in mcp_bridge.SECURITY_TOOLS and not committed and not any(x.get('discovery') for x in observations):
                 try:
                     with self.span('mcp','mcp_tool_discovery',{'server':'ScamCheck Security'}) as sp:
-                        discovered=mcp_bridge.discover(self.case,state['domains'])
+                        discovered=mcp_bridge.discover(self.case,state['domains'], session=self.security_session)
                         sp.metadata={'tool_count':len(discovered),'server':'ScamCheck Security'}
                     observations.append({'tool':'mcp_tool_discovery','discovery':True,'names':[d['name'] for d in discovered]})
                 except Exception as exc:
                     observations.append({'tool':'mcp_tool_discovery','status':'unknown','error':type(exc).__name__})
-            item,replayed=dispatch(self.job,self.trace,self.root.span_id,name,args,state['domains'])
+            item,replayed=dispatch(
+                self.job,self.trace,self.root.span_id,name,args,state['domains'],
+                security_session=self.security_session if name in mcp_bridge.SECURITY_TOOLS else None,
+            )
             signatures.append(signature);calls+=1
             result = item.result
             status = item.status
@@ -288,12 +300,22 @@ class Investigation:
             return 'ask'
         return 'report' if reason else 'execute'
 
+    @cached_property
+    def security_session(self):
+        return mcp_bridge.SecuritySession()
+
+    def after_tools(self, state):
+        if state['decision'].get('answer_after_tools') and state['observations']:
+            return 'report'
+        return 'plan'
+
     def run(self):
         graph=StateGraph(State)
         for name in ['load','plan','execute','ask','report','persist']:graph.add_node(name,getattr(self,name))
         graph.add_edge(START,'load');graph.add_edge('load','plan')
         graph.add_conditional_edges('plan',self.route)
-        graph.add_edge('execute','plan');graph.add_edge('ask','load')
+        graph.add_conditional_edges('execute',self.after_tools,{'report':'report','plan':'plan'})
+        graph.add_edge('ask','load')
         graph.add_edge('report','persist');graph.add_edge('persist',END)
         try:
             with SqliteSaver.from_conn_string(str(private_root()/'checkpoints.sqlite3')) as saver:
@@ -318,3 +340,7 @@ class Investigation:
         except Exception as exc:
             self.trace.finish(status='failed',error=type(exc).__name__)
             raise
+        finally:
+            session = self.__dict__.get('security_session')
+            if session is not None:
+                session.close()

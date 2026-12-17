@@ -15,6 +15,7 @@ from .privacy import redact
 from .scope import assert_state_scope
 from .attachment_context import material_excerpt, select_evidence
 from .link_explanation import link_explanation
+from .network import domain_name
 from .conversation_memory import budgets, encode, prepare_history, user_preferences
 
 ANSWER_PROMPT='''你的名称是“可疑信息核验助手”，用中文自然、简洁地回答用户本轮需求。
@@ -36,7 +37,13 @@ this_turn_files是本轮附件清单，status=completed且segments>0就是已收
 def answer_model():
     return ChatOpenAI(model=setting('MODEL'),api_key=os.getenv('MEMORY_API_KEY') or os.getenv('API_KEY'),
         base_url=os.getenv('MEMORY_API_BASE') or os.getenv('API_BASE'),temperature=0,timeout=setting('MODEL_TIMEOUT'),max_retries=0,max_tokens=1600,
-        stream_usage=True)
+        stream_usage=True, extra_body=chat_reasoning_options())
+
+
+def chat_reasoning_options():
+    if setting('MODEL').lower() in {'glm-5.4', 'zhipu/glm-5.4'}:
+        return {'reasoning_effort': 'low'}
+    return None
 
 
 def conversation_summary_model():
@@ -100,7 +107,7 @@ def fit_answer_context(context, budget=None):
 class ChatInvestigation(Investigation):
     prompt=PROMPT+'''\n先理解本轮用户的意图。普通问候、概念解释、代码问题、解释已有结论等请求直接finish=true，使用conversation。
 用户要分析/核验/对比时按需选择工具；要求防骗知识才检索，要求网址核验且有域名才使用MCP，不要每次重复全部工具。
-材料足以给出部分帮助时finish=true，让回答阶段自然说明未知，不要反复索要已经存在的附件。'''
+材料足以给出部分帮助时finish=true。如果本次列出的工具能满足请求，返回answer_after_tools=true，直接用工具结果回答。'''
     prompt+='''\n额外返回answer_scope：回答当前材料或继续核验为material；问候、概念解释、能力咨询及与旧材料无关的新任务为conversation。最新问题优先，历史里有材料不代表本轮仍要核验。'''
 
     @cached_property
@@ -134,9 +141,12 @@ class ChatInvestigation(Investigation):
             r'(?:什么是[^？?。\n]{1,40}|[^？?。\n]{1,40}(?:是什么意思|有什么区别))[？?。]?', text,
         ):
             return 'conversation'
+        if not document_reference and re.search(r'(?<![A-Za-z])(?:SQL|Python|JavaScript|TypeScript|HTML|CSS)(?![A-Za-z])', text, re.I):
+            if re.search(r'怎么(?:用|写|学)|用法|举.{0,5}例|解释|是什么', text):
+                return 'conversation'
         explicit_risk = re.search(
             r'有风险吗|有什么风险|有没有风险|是否有风险|诈骗|钓鱼|真假|核验|靠谱吗|可信吗|安全吗|'
-            r'收费|培训费|押金|退款|转账|验证码', text,
+            r'收费|培训费|押金|退款|转账|验证码|(?:查|检查|查询)[^。！？\n]{0,12}(?:DNS|TLS|RDAP)', text, re.I,
         )
         if explicit_risk:
             return 'material'
@@ -158,10 +168,41 @@ class ChatInvestigation(Investigation):
             'material' if state.get('decision', {}).get('answer_scope') == 'material' else 'conversation'
         )
 
+    def planner_options(self):
+        return {'extra_body': chat_reasoning_options()}
+
     def planner_fallback(self, state):
-        if self.explicit_scope() == 'material':
-            return super().planner_fallback(state)
-        return Decision(finish=True, answer_scope='conversation')
+        if self.explicit_scope() != 'material':
+            return Decision(finish=True, answer_scope='conversation')
+        decision = super().planner_fallback(state)
+        # The answer already receives material and concrete observations.
+        # Fetch general knowledge only when the user asks for it.
+        if not re.search(r'防骗知识|知识库|有哪些常见|防范知识', self.job.message.content):
+            decision.actions = [action for action in decision.actions if action.name == 'evaluate_risk_signals']
+        decision.answer_after_tools = bool(decision.actions)
+        return decision
+
+    def requested_domain_checks(self, state):
+        text = self.job.message.content
+        if re.search(r'不要|不用|无需|别查|不查|跳过|禁止|不必', text):
+            return []
+        urls = re.findall(r'https?://[^\s<>，。；！？]+', text)
+        if len(urls) != 1:
+            return []
+        try:
+            domain = domain_name(urls[0])
+        except (ValueError, UnicodeError):
+            return []
+        if domain not in state['domains']:
+            return []
+        return [
+            {'name': name, 'arguments': {'domain': domain}}
+            for label, name in (
+                ('DNS', 'dns_lookup'), ('TLS', 'tls_certificate_inspect'), ('RDAP', 'rdap_lookup'),
+            )
+            if re.search(r'(?<![A-Za-z])' + label + r'(?![A-Za-z])', text, re.I)
+            and re.search(r'核验|查询|检查|验证|查一下', text)
+        ]
 
     def lacks_attachment_evidence(self, attachments):
         return bool(attachments) and not self.case.evidence.filter(
@@ -180,12 +221,23 @@ class ChatInvestigation(Investigation):
                 return {'decision':Decision(finish=True,answer_scope='material').model_dump(),
                         'stop_reason':'no_attachment_evidence',
                         'loop':state['loop']+1}
+        if state['loop'] == 0:
+            actions = self.requested_domain_checks(state)
+            if actions:
+                with self.span('tool', 'route_current_turn', {'reason': 'explicit_domain_checks'}):
+                    decision = Decision(actions=actions, answer_scope='material', answer_after_tools=True)
+                    return {'decision': decision.model_dump(), 'stop_reason': '', 'loop': 1}
         result=super().plan(state)
         if self.explicit_scope() == 'material':
             result['decision']['answer_scope'] = 'material'
         elif result['decision']['answer_scope'] == 'conversation' and result['decision']['actions']:
             result['decision'] = Decision(finish=True, answer_scope='conversation').model_dump()
             result['stop_reason'] = 'conversation'
+        return result
+
+    def execute(self, state):
+        result = super().execute(state)
+        self.__dict__.pop('_chat_evidence', None)
         return result
 
     def conversation_context(self):
@@ -263,22 +315,45 @@ class ChatInvestigation(Investigation):
             ids = set(re.findall(r'\[证据:([^\]]+)\]', text))
             return bool(ids & (attachment_refs if attached_ids else valid))
         grounded = context['response_scope'] == 'material'
-        content='';started=time.monotonic()
+        content = ''
+        started = last_cancel = time.monotonic()
+        last_saved = None
+        truncated = False
+
+        def flush_visible():
+            visible = re.sub(r'\[证据:([^\]]*)\]', lambda m: m.group(0) if m[1] in valid else '', redact(content))
+            if '[证据:' in visible and visible.rfind('[证据:') > visible.rfind(']'):
+                visible = visible[:visible.rfind('[证据:')]
+            visible = visible[:16000]
+            if visible and visible != message.content and (not grounded or grounded_citation(visible)):
+                message.content = visible
+                message.save(update_fields=['content'])
+                return True
+            return False
+
         try:
             with self.span('llm','chat_answer_stream') as sp:
-                for chunk in answer_model().stream([SystemMessage(ANSWER_PROMPT),HumanMessage(prompt_content)]):
-                    check_cancel(self.job)
-                    if time.monotonic()-started>90:raise TimeoutError('answer_budget')
-                    if isinstance(chunk.content,str):content+=chunk.content
-                    # Persist real model deltas. Hide incomplete citation tokens and validate IDs.
-                    visible=re.sub(r'\[证据:([^\]]*)\]',lambda m:m.group(0) if m[1] in valid else '',redact(content))
-                    if '[证据:' in visible and visible.rfind('[证据:')>visible.rfind(']'):visible=visible[:visible.rfind('[证据:')]
-                    # Material-specific claims must not be streamed as unsupported facts.
-                    # Buffer until the model supplies an actual case citation. If it never
-                    # does, replace its draft with exact, traceable excerpts below.
-                    if not grounded or grounded_citation(visible):
-                        message.content=visible[:16000];message.save(update_fields=['content'])
-                    usage=getattr(chunk,'usage_metadata',None) or {};sp.input_tokens+=usage.get('input_tokens',0);sp.output_tokens+=usage.get('output_tokens',0)
+                for chunk in answer_model().stream([SystemMessage(ANSWER_PROMPT), HumanMessage(prompt_content)]):
+                    now = time.monotonic()
+                    if now-last_cancel >= 0.25:
+                        check_cancel(self.job)
+                        last_cancel = now
+                    if now-started > 90:
+                        raise TimeoutError('answer_budget')
+                    if chunk.response_metadata.get('finish_reason') == 'length':
+                        truncated = True
+                        sp.metadata = {**sp.metadata, 'finish_reason': 'length'}
+                    usage = getattr(chunk, 'usage_metadata', None) or {}
+                    sp.input_tokens += usage.get('input_tokens', 0)
+                    sp.output_tokens += usage.get('output_tokens', 0)
+                    if isinstance(chunk.content, str) and chunk.content:
+                        content += chunk.content
+                        if (last_saved is None or now-last_saved >= 0.20) and flush_visible():
+                            if last_saved is None:
+                                sp.metadata = {**sp.metadata, 'first_content_ms': int((now-started)*1000)}
+                            last_saved = now
+                check_cancel(self.job)
+                flush_visible()
         except GenerationCancelled:raise
         except Exception as exc:
             # Explicit conservative failure; never impersonate a successful model reply.
@@ -330,7 +405,7 @@ class ChatInvestigation(Investigation):
     def report(self,state):
         content=self.stream_answer(state)
         metadata = self.job.response_message.metadata
-        reason = state.get('stop_reason') or self.stop_reason(state)
+        reason = state.get('stop_reason') or self.stop_reason(state) or 'tools_completed'
         scope = self.response_scope(state)
         gaps = []
         if scope == 'material':

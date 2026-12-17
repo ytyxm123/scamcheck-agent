@@ -5,6 +5,9 @@ import os
 from pathlib import Path
 import sys
 import time
+import logging
+from contextlib import ExitStack
+from anyio.from_thread import start_blocking_portal
 from datetime import timedelta
 from langchain_mcp_adapters.sessions import create_session
 from web.mcp.client import build_connection
@@ -13,6 +16,9 @@ from .files import private_root
 from .mcp_registry import (SECURITY_TOOLS, SECURITY_SERVER, OCR_SERVER,
                           require_enabled, security_tool_names, runtime_success,
                           runtime_failure, MCPDisabledError)
+
+
+logger = logging.getLogger(__name__)
 
 
 def validate_security_result(name,value):
@@ -47,19 +53,79 @@ async def session_call(connection,name,arguments,server_name='ScamCheck Security
         schema=next((t.inputSchema for t in tools if t.name==name),None)
         if schema is None:raise ValueError('工具未被服务发现')
         # SDK server validates schema too; allowlist is independent of model output.
-        result=await session.call_tool(name,arguments)
-        if result.isError:raise RuntimeError('MCP工具执行失败')
-        structured=getattr(result,'structuredContent',None)
-        if structured is None:
-            texts=[c.text for c in result.content if getattr(c,'type','')=='text']
-            structured=json.loads('\n'.join(texts)) if texts else {}
-        return {'server':server_name,'tool':name,'input_schema':schema,'result':structured}
+        return await call_session_tool(session,name,arguments,schema,server_name)
 
 
-def discover(case,domains):
+async def call_session_tool(session,name,arguments,schema,server_name):
+    result=await session.call_tool(name,arguments)
+    if result.isError:raise RuntimeError('MCP工具执行失败')
+    structured=getattr(result,'structuredContent',None)
+    if structured is None:
+        texts=[c.text for c in result.content if getattr(c,'type','')=='text']
+        structured=json.loads('\n'.join(texts)) if texts else {}
+    return {'server':server_name,'tool':name,'input_schema':schema,'result':structured}
+
+
+class SecuritySession:
+    """One investigation's authorized connection and tool schemas."""
+
+    def __init__(self):
+        self.resources = ExitStack()
+        self.session = None
+        self.scope = None
+
+    def close(self):
+        try:
+            self.resources.close()
+        except Exception as exc:
+            logger.warning('Security session close failed: %s', type(exc).__name__)
+        finally:
+            self.session = None
+            self.scope = None
+
+    async def load_tools(self):
+        await self.session.initialize()
+        return (await self.session.list_tools()).tools
+
+    def request(self, case, domains, name, arguments, timeout):
+        deadline = time.monotonic() + timeout
+        scope = (case.pk, tuple(sorted(set(domains))))
+        try:
+            if self.session is not None and self.scope != scope:
+                self.close()
+            if self.session is None:
+                connection = security_connection(case, domains)
+                self.portal = self.resources.enter_context(start_blocking_portal())
+                self.session = self.resources.enter_context(
+                    self.portal.wrap_async_context_manager(create_session(connection)),
+                )
+                self.tools = self.portal.call(asyncio.wait_for, self.load_tools(), deadline-time.monotonic())
+                self.scope = scope
+            if name is None:
+                return [{'name': tool.name, 'description': tool.description, 'input_schema': tool.inputSchema}
+                        for tool in self.tools]
+            schema = next((tool.inputSchema for tool in self.tools if tool.name == name), None)
+            if schema is None:
+                raise ValueError('工具未被服务发现')
+            return self.portal.call(
+                asyncio.wait_for, call_session_tool(self.session, name, arguments, schema, SECURITY_SERVER),
+                deadline-time.monotonic(),
+            )
+        except Exception:
+            self.close()
+            raise
+
+
+def security_request(case, domains, name, arguments, timeout, session):
+    if session is not None:
+        return session.request(case, domains, name, arguments, timeout)
+    return asyncio.run(asyncio.wait_for(session_call(security_connection(case, domains), name, arguments), timeout))
+
+
+def discover(case,domains,*,session=None):
     server=require_enabled(SECURITY_SERVER)
     try:
-        tools=asyncio.run(asyncio.wait_for(session_call(security_connection(case,domains),None,{}),timeout=15))
+        tools=security_request(case, domains, None, {}, 15, session)
         runtime_success(server)
         enabled=security_tool_names()
         return [t for t in tools if t['name'] in enabled]
@@ -68,7 +134,7 @@ def discover(case,domains):
         raise
 
 
-def call(case,domains,name,arguments):
+def call(case,domains,name,arguments,*,session=None):
     if name not in SECURITY_TOOLS:raise ValueError('工具未授权')
     if os.getenv('SCAMCHECK_NETWORK_MODE')=='offline' and name in {'dns_lookup','tls_certificate_inspect','rdap_lookup'}:
         return {'server':'ScamCheck Security','tool':name,'status':'unknown','protocol_status':'blocked_by_policy',
@@ -82,7 +148,10 @@ def call(case,domains,name,arguments):
     start=time.monotonic()
     for attempt in range(2):
         try:
-            result=asyncio.run(asyncio.wait_for(session_call(security_connection(case,domains),name,arguments),timeout=25))
+            remaining = 25 - (time.monotonic() - start)
+            if remaining <= 0:
+                raise TimeoutError('security_tool_deadline')
+            result = security_request(case, domains, name, arguments, remaining, session)
             validate_security_result(name,result.get('result'))
             runtime_success(server)
             verification_unknown=isinstance(result.get('result'),dict) and result['result'].get('status')=='unknown'
