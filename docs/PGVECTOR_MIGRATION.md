@@ -52,6 +52,16 @@ cd /home/acs/scamcheck-agent/backend
 
 独立运行数据库专项测试时，先在当前进程设置 `SCAMCHECK_PGVECTOR_TEST_DSN` 为专用数据库连接，再执行 `manage.py test web.test_pgvector`。每项测试使用随机独立集合并清理，只保留应用的 `anti_fraud` 集合；没有配置 DSN 时 8 项集成测试会明确跳过。
 
+## 会话附件的语义检索
+
+附件复用同一个 PostgreSQL 实例和现有 Embedding 配置。附件索引表只保存会话归属、证据 ID、片段位置和向量。检索按用户和会话限制范围，再用业务库重新校验活跃证据和引用位置。已删除文件的向量由索引进程定期清理。
+
+- 默认沿用关键词和页码排序。启用附件语义检索时，在聊天 Worker 和独立索引进程中设置 `SCAMCHECK_ATTACHMENT_VECTORS=1`。启用后，已解析并脱敏的附件片段会送到现有 Embedding 服务，因此需要该服务可以处理附件数据。
+- 从后端目录启动 `python manage.py index_scamcheck_attachments --watch`，也可使用 `deploy/scamcheck-attachment-index.service`。进程扫描最近 24 小时内上传且已解析完成的文档。首次上线可在 `/etc/scamcheck/attachment-index.env` 设置带时区的 `SCAMCHECK_ATTACHMENT_INDEX_FROM`，只索引该时刻之后上传的文档。历史会话可用 `python manage.py index_scamcheck_attachments --case-id <UUID>` 刷新缺失索引。OCR、短文档和明确指定页码的查询继续走现有路径。
+- 文档索引未就绪、Embedding 请求失败或数据库不可用时，回复继续使用词法候选。已完成向量化的会话才会为本轮问题请求一次向量，随后用 RRF 合并排名。
+
+参考了 [Open WebUI 的混合检索](https://github.com/open-webui/open-webui/blob/main/backend/open_webui/retrieval/utils.py) 和 [pgvector 的精确近邻](https://github.com/pgvector/pgvector#querying)。
+
 ## 回滚与边界
 
 仅删除 DSN 配置会明确降级为 BM25，不会自动切回 LanceDB。如需恢复旧向量后端，使用本次更新前的 Git 提交和私有备份恢复旧 `rag.py`，保留相应 LanceDB 依赖及旧索引，再于空闲时重启 web/worker；业务 SQLite 不需要恢复或覆盖。不要用历史数据库备份覆盖新增用户数据。

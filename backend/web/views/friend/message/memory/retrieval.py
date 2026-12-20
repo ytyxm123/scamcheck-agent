@@ -36,12 +36,14 @@ def embedding_client(api_key, base_url):
     return OpenAI(api_key=api_key, base_url=base_url, timeout=5, max_retries=0)
 
 
-def embed_texts(texts):
+def embed_texts(texts, *, timeout=None):
     if not texts or not setting('USE_EMBEDDINGS'):
         return []
     client = embedding_client(
         os.getenv('MEMORY_EMBEDDING_API_KEY') or os.getenv('API_KEY'),
         os.getenv('MEMORY_EMBEDDING_API_BASE') or os.getenv('API_BASE'))
+    if timeout is not None:
+        client = client.with_options(timeout=timeout)
     vectors = []
     # Match the provider's batch limit, as in the existing knowledge-base embedding code.
     for start in range(0, len(texts), 10):

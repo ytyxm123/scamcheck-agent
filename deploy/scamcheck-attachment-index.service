@@ -1,0 +1,25 @@
+[Unit]
+Description=ScamCheck document embedding index
+After=network-online.target scamcheck-worker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=acs
+Group=acs
+WorkingDirectory=/home/acs/scamcheck-agent/backend
+EnvironmentFile=/home/acs/scamcheck-agent/backend/.env
+EnvironmentFile=-/etc/scamcheck/attachment-index.env
+Environment=PYTHONUNBUFFERED=1
+Environment=SCAMCHECK_ATTACHMENT_VECTORS=1
+ExecStart=/home/acs/scamcheck-agent/.venv/bin/python -u manage.py index_scamcheck_attachments --watch
+Restart=on-failure
+RestartSec=15
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+MemoryHigh=220M
+MemoryMax=320M
+
+[Install]
+WantedBy=multi-user.target

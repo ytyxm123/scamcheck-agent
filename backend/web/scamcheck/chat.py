@@ -14,6 +14,7 @@ from .control import check_cancel,GenerationCancelled
 from .privacy import redact
 from .scope import assert_state_scope
 from .attachment_context import material_excerpt, select_evidence
+from .attachment_vectors import enabled as attachment_vectors_enabled, semantic_hits
 from .link_explanation import link_explanation
 from .network import domain_name
 from .conversation_memory import budgets, encode, prepare_history, user_preferences
@@ -267,12 +268,22 @@ class ChatInvestigation(Investigation):
         preferences = user_preferences(self.case.state.get('conversation_preferences', {}), self.job.message)
         return summary, history, preferences
 
+    @cached_property
+    def _semantic_attachment_hits(self):
+        if not attachment_vectors_enabled():
+            return {}
+        with self.span('retrieval', 'attachment_semantic_search') as span:
+            hits = semantic_hits(self.case, self.job.message.content)
+            span.metadata = {'matched_evidence': len(hits)}
+            return hits
+
     def attachment_evidence(self):
         if not hasattr(self, '_chat_evidence'):
             attachment_ids = {str(pk) for pk in self.job.message.artifacts.values_list('pk', flat=True)}
             self._chat_evidence = select_evidence(
                 self.case, self.job.message.content, attachment_ids, self.job.message_id,
                 current_only=self.image_review_only,
+                semantic_lookup=lambda: self._semantic_attachment_hits,
             )
         return self._chat_evidence
 
