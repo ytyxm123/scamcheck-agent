@@ -7,7 +7,7 @@ from django.test import TestCase
 
 from web.models.scamcheck import Artifact, Evidence, InvestigationCase
 from web.scamcheck.attachment_context import select_evidence
-from web.scamcheck.attachment_vectors import AttachmentVectorStore, chunks, semantic_hits
+from web.scamcheck.attachment_vectors import AttachmentVectorStore, chunks, embedding_question, semantic_hits
 
 
 class AttachmentRetrievalTests(TestCase):
@@ -67,3 +67,10 @@ class AttachmentRetrievalTests(TestCase):
         pieces = list(chunks([(key, '文字' * 250)]))
         self.assertEqual([(pk, offset, len(text)) for pk, offset, text in pieces],
                          [(key, 0, 480), (key, 400, 100)])
+
+    def test_embedding_query_drops_response_directives_but_keeps_the_topic(self):
+        self.assertEqual(embedding_question(
+            '请核验刚刚上传的文件。中途不做了，之前交的钱还能拿回来吗？请用两句话回答，并引用相关原文。'
+        ), '中途不做了，之前交的钱还能拿回来吗')
+        self.assertEqual(embedding_question('请核验合同中不能退款的条件，引用原文。'), '请核验合同中不能退款的条件')
+        self.assertEqual(embedding_question('请核验上传的附件。'), '请核验上传的附件。')

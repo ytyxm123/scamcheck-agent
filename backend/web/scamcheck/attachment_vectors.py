@@ -1,6 +1,7 @@
 """Optional semantic retrieval for private, parsed documents in a single case."""
 import logging
 import os
+import re
 from itertools import islice
 
 from web.models.scamcheck import Artifact, Evidence
@@ -12,10 +13,30 @@ logger = logging.getLogger(__name__)
 MIN_SEGMENTS = 10
 MAX_CHUNKS = 1200
 QUERY_TIMEOUT = 1.2
+ATTACHMENT_REQUEST = re.compile(
+    r'^(?:请|麻烦)?(?:帮我)?(?:核验|分析|检查|看看|看一下|阅读|读取)'
+    r'(?:一下)?(?:刚刚|刚才|之前|本轮)?(?:我)?(?:上传的)?'
+    r'(?:这个|这一份|这份|这篇|这张|上述|上面|本次|本|该|这)?'
+    r'(?:文件|附件|文档|材料|合同|协议|截图|图片)(?:一下)?'
+    r'[，,。.!！：:\s]+'
+)
+OUTPUT_REQUEST = re.compile(
+    r'(?:[，,。.!！；;？?]\s*|^)'
+    r'(?:请)?(?:用[一二两三四五六七八九十0-9]+句话(?:回答|说明)|简要回答|简短回答|'
+    r'(?:并)?(?:引用|标注)(?:相关|对应)?(?:原文|条款|证据|出处))'
+    r'(?=\s*([，,。.!！；;？?]|$))'
+)
 
 
 def enabled():
     return os.getenv('SCAMCHECK_ATTACHMENT_VECTORS', '').lower() in {'1', 'true'}
+
+
+def embedding_question(question):
+    """Keep the retrieval topic while preserving the original prompt for the Agent."""
+    topic = ATTACHMENT_REQUEST.sub('', question.strip())
+    topic = OUTPUT_REQUEST.sub('', topic).strip(' ，,。.!！；;？?')
+    return topic or question
 
 
 def source_rows(artifact):
@@ -113,7 +134,7 @@ class AttachmentVectorStore(PGVectorStore):
             ).fetchone()
             if not ready:
                 return {}
-            vectors = embed_texts([trim_tokens(text, 384)], timeout=QUERY_TIMEOUT)
+            vectors = embed_texts([trim_tokens(embedding_question(text), 384)], timeout=QUERY_TIMEOUT)
             if not vectors:
                 return {}
             validate_vectors(vectors, self.dimensions)
